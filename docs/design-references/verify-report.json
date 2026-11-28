@@ -1,0 +1,182 @@
+{
+  "bundles": {
+    "/browse": {
+      "totalGzipKb": 175.2,
+      "jsCount": 11,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/report/lost": {
+      "totalGzipKb": 158.5,
+      "jsCount": 9,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/report/found": {
+      "totalGzipKb": 158.5,
+      "jsCount": 9,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/track": {
+      "totalGzipKb": 153.2,
+      "jsCount": 9,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/how-it-works": {
+      "totalGzipKb": 151.1,
+      "jsCount": 9,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/help": {
+      "totalGzipKb": 156,
+      "jsCount": 9,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/sign-in": {
+      "totalGzipKb": 154.2,
+      "jsCount": 9,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/signup": {
+      "totalGzipKb": 164.5,
+      "jsCount": 10,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/dashboard": {
+      "totalGzipKb": 171.3,
+      "jsCount": 11,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/manage": {
+      "totalGzipKb": 162.2,
+      "jsCount": 10,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    },
+    "/map": {
+      "totalGzipKb": 482.1,
+      "jsCount": 15,
+      "mediaCount": 0,
+      "hasHomeLibs": false
+    }
+  },
+  "fps": {
+    "frameCount": 86,
+    "avgFps": 60,
+    "maxFrameMs": 33.3
+  },
+  "axe": [
+    {
+      "routePath": "/browse",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/report/lost",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/report/found",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/track",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/how-it-works",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/help",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/sign-in",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/signup",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/dashboard",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/manage",
+      "severeCount": 0
+    },
+    {
+      "routePath": "/map",
+      "severeCount": 0
+    }
+  ],
+  "overflows": [],
+  "e2e": {
+    "reportedCode": "LF-2026-63894",
+    "claimedTitle": "Titanium Studio Flask VerifierTest",
+    "handoverPin": "545483",
+    "manageVerified": true
+  },
+  "links": [
+    {
+      "href": "/",
+      "status": 200
+    },
+    {
+      "href": "/browse",
+      "status": 200
+    },
+    {
+      "href": "/map",
+      "status": 200
+    },
+    {
+      "href": "/report/lost",
+      "status": 200
+    },
+    {
+      "href": "/report/found",
+      "status": 200
+    },
+    {
+      "href": "/track",
+      "status": 200
+    },
+    {
+      "href": "/how-it-works",
+      "status": 200
+    },
+    {
+      "href": "/help",
+      "status": 200
+    },
+    {
+      "href": "/sign-in",
+      "status": 200
+    },
+    {
+      "href": "/signup",
+      "status": 200
+    },
+    {
+      "href": "/dashboard",
+      "status": 200
+    },
+    {
+      "href": "/help?tab=privacy",
+      "status": 200
+    },
+    {
+      "href": "/help?tab=safety",
+      "status": 200
+    }
+  ]
+}

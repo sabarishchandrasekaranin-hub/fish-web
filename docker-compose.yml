@@ -1,4 +1,19 @@
 services:
+  mongodb:
+    image: mongo:8.0
+    container_name: campus-lost-and-found-mongodb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    volumes:
+      - campus-mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'quit(db.adminCommand(\"ping\").ok ? 0 : 1)' localhost:27017/admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
   app:
     build:
       context: .
@@ -7,11 +22,18 @@ services:
     image: ai-website-cloner:latest
     container_name: ai-website-cloner
     restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
     ports:
       - "${PORT:-3000}:3000"
     environment:
-      - NODE_ENV=production
-      - NEXT_TELEMETRY_DISABLED=1
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/campus-lost-and-found}
+      UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - campus-uploads:/app/data/uploads
     env_file:
       - path: .env.local
         required: false
@@ -31,11 +53,16 @@ services:
     image: ai-website-cloner:dev
     container_name: ai-website-cloner-dev
     restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
     ports:
       - "${DEV_PORT:-3001}:3000"
     environment:
-      - NODE_ENV=development
-      - NEXT_TELEMETRY_DISABLED=1
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/campus-lost-and-found}
+      UPLOAD_DIR: /app/data/uploads
     env_file:
       - path: .env.local
         required: false
@@ -45,9 +72,14 @@ services:
       - .:/app
       - /app/node_modules
       - /app/.next
+      - campus-uploads:/app/data/uploads
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 15s
+
+volumes:
+  campus-mongodb-data:
+  campus-uploads:

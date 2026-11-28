@@ -82,6 +82,8 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
+ENV DATABASE_URL="file:/data/campus.sqlite"
+ENV UPLOAD_DIR="/data/uploads"
 
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry
@@ -100,9 +102,20 @@ RUN chown node:node .next
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
+# Copy SQLite schema migrations and startup initializer for persistent volume boots
+COPY --from=builder --chown=node:node /app/prisma ./prisma
+COPY --from=builder --chown=node:node /app/scripts/docker-entrypoint.mjs ./scripts/docker-entrypoint.mjs
+COPY --from=builder --chown=node:node /app/scripts/setup-sqlite.mjs ./scripts/setup-sqlite.mjs
+COPY --from=builder --chown=node:node /app/scripts/seed-campus-lib.mjs ./scripts/seed-campus-lib.mjs
+COPY --from=builder --chown=node:node /app/scripts/sqlite-import-row.mjs ./scripts/sqlite-import-row.mjs
+COPY --from=builder --chown=node:node /app/src/lib/server/sqlite-url.mjs ./src/lib/server/sqlite-url.mjs
+
 # If you want to persist the fetch cache generated during the build so that
 # cached responses are available immediately on startup, uncomment this line:
 # COPY --from=builder --chown=node:node /app/.next/cache ./.next/cache
+
+# The persistent volume (SQLite + uploads) is mounted at /data in production.
+RUN mkdir -p /data/uploads /app/data/uploads && chown -R node:node /data /app/data
 
 # Switch to non-root user for security best practices
 USER node
@@ -110,5 +123,5 @@ USER node
 # Expose port 3000 to allow HTTP traffic
 EXPOSE 3000
 
-# Start Next.js standalone server
-CMD ["node", "server.js"]
+# Initialize persistent SQLite migrations (and synthetic demo seed if requested) then start standalone server
+CMD ["node", "scripts/docker-entrypoint.mjs"]

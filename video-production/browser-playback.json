@@ -1,0 +1,32 @@
+[
+  {
+    "file": "Campus-Lost-and-Found-Promo.mp4",
+    "duration": 90,
+    "width": 1920,
+    "height": 1080,
+    "videoFramesAfterSeeks": [
+      9.033333,
+      29.05,
+      53.066667,
+      75.05,
+      89.05
+    ],
+    "audioDecoded": true,
+    "error": null
+  },
+  {
+    "file": "Campus-Lost-and-Found-Vertical.mp4",
+    "duration": 90,
+    "width": 1080,
+    "height": 1920,
+    "videoFramesAfterSeeks": [
+      9.05,
+      29.066667,
+      53.066667,
+      75.05,
+      89.066667
+    ],
+    "audioDecoded": true,
+    "error": null
+  }
+]

@@ -45,5 +45,20 @@ next-env.d.ts
 .claude/skills/customize/
 .claude/skills/release/
 
-# Local temp files
+# Local temp, database, and backup files
 temp/
+data/
+.data/
+.restore-backups/
+originals/
+.campus-workflow-test-*/
+test-results/
+playwright-report/
+*.docx
+
+# Large locally generated promo video renders (host via YouTube / Drive instead)
+video-production/*.mp4
+video-production/*.wav
+video-production/raw/
+
+

@@ -1,0 +1,3744 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed",
+    "screenshot": "responsive-home-320x568.png"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/browse",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/report/lost",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., Space Gray MacBook Air 13-inch Sleeve",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Bags & Backpacks",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Electronics",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Water Bottles",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Afternoon (12:00–17:00)",
+        "left": 205,
+        "right": 366
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Possible Found Matches",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Bags & Backpacks",
+        "left": 261,
+        "right": 371,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Electronics",
+        "left": 261,
+        "right": 328,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Keys & Access Cards",
+        "left": 261,
+        "right": 388,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Outerwear",
+        "left": 261,
+        "right": 324,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Water Bottles",
+        "left": 261,
+        "right": 342,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Primary Color (optional)",
+        "left": 251,
+        "right": 397,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Library Security & Lost Desk",
+        "left": 162,
+        "right": 334,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "(",
+        "left": 334,
+        "right": 342,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Ground Atrium, Desk A1",
+        "left": 342,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Mon–Fri 08:00–22:00 · Sat–Sun 10:00–18:00",
+        "left": 135,
+        "right": 404,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Afternoon (12:00–17:00)",
+        "left": 218,
+        "right": 353,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/report/found",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Drop-off with QR codeGenerate label & drop off today",
+        "left": 250,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., Navy Zip Wallet found near food court",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "IDs & Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Books & Notes",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lab & Sports Gear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Afternoon (12:00–17:00)",
+        "left": 205,
+        "right": 366
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Related Lost Reports",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Drop-off with QR code",
+        "left": 263,
+        "right": 409,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Generate label & drop off today",
+        "left": 263,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Keys & Access Cards",
+        "left": 261,
+        "right": 388,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "IDs & Cards",
+        "left": 261,
+        "right": 330,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Outerwear",
+        "left": 261,
+        "right": 324,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Books & Notes",
+        "left": 261,
+        "right": 348,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Lab & Sports Gear",
+        "left": 261,
+        "right": 369,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Primary Color (optional)",
+        "left": 251,
+        "right": 397,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Library Security & Lost Desk",
+        "left": 162,
+        "right": 334,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "(",
+        "left": 334,
+        "right": 342,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Ground Atrium, Desk A1",
+        "left": 342,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/track",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/help",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/how-it-works",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/map",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/sign-in",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/signup",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      },
+      {
+        "tag": "H2",
+        "text": "Student Registration",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "Computer Science",
+        "left": 229,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "[synthetic address redacted]",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "10+ characters with at least one number",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Show password",
+        "left": 376,
+        "right": 393
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Create campus account",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "A",
+        "text": "Sign in",
+        "left": 283,
+        "right": 326
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Distinctive item marks and ownership answers are encrypted at rest and isolated from public pages.",
+        "left": 35,
+        "right": 355,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Distinctive item marks and ownership answers are encrypted at rest and isolated from public pages.",
+        "left": 35,
+        "right": 348,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Supervised desk handovers verify one-time passes; optional TOTP 2FA keeps every account protected.",
+        "left": 35,
+        "right": 367,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Supervised desk handovers verify one-time passes; optional TOTP 2FA keeps every account protected.",
+        "left": 35,
+        "right": 359,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Department (optional)",
+        "left": 229,
+        "right": 364,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "We collect your name, campus email, and submitted reports solely for matching lost belongings, verif",
+        "left": 302,
+        "right": 367,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "We collect your name, campus email, and submitted reports solely for matching lost belongings, verif",
+        "left": 79,
+        "right": 368,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "We collect your name, campus email, and submitted reports solely for matching lost belongings, verif",
+        "left": 79,
+        "right": 344,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "We collect your name, campus email, and submitted reports solely for matching lost belongings, verif",
+        "left": 79,
+        "right": 359,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Account holder is under 18 (requires guardian email consent record)",
+        "left": 79,
+        "right": 383,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Sign in",
+        "left": 283,
+        "right": 326,
+        "clipLeft": 0,
+        "clipRight": 320,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/dashboard",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/manage",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 320,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Open navigation",
+        "left": 300,
+        "right": 329
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n    - waiting for \"http://127.0.0.1:3217/items/6b0b044e32445a2e60349c94\" navigation to finish...\n    - navigated to \"http://127.0.0.1:3217/items/6b0b044e32445a2e60349c94\"\n"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/browse",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/report/lost",
+    "scrollWidth": 375,
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "text": "e.g., Space Gray MacBook Air 13-inch Sleeve",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Bags & Backpacks",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Electronics",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Water Bottles",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Possible Found Matches",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Keys & Access Cards",
+        "left": 261,
+        "right": 388,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Primary Color (optional)",
+        "left": 251,
+        "right": 397,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Ground Atrium, Desk A1",
+        "left": 342,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Mon–Fri 08:00–22:00 · Sat–Sun 10:00–18:00",
+        "left": 135,
+        "right": 404,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Click to attach or drag photo (JPG / PNG / WebP · max 5 MB)",
+        "left": 64,
+        "right": 425,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "EXIF location & camera metadata are stripped cleanly on upload.",
+        "left": 69,
+        "right": 420,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Private ownership details (AES-256-GCM encrypted, hidden from board)",
+        "left": 61,
+        "right": 406,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "I consent under the Campus DPDP Privacy Notice (",
+        "left": 76,
+        "right": 378,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "DPDP-2026.1",
+        "left": 378,
+        "right": 417,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 114,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 76,
+        "right": 408,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/report/found",
+    "scrollWidth": 375,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Drop-off with QR codeGenerate label & drop off today",
+        "left": 250,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., Navy Zip Wallet found near food court",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Bags & Backpacks",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Electronics",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Water Bottles",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Related Lost Reports",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Drop-off with QR code",
+        "left": 263,
+        "right": 409,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Generate label & drop off today",
+        "left": 263,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Keys & Access Cards",
+        "left": 261,
+        "right": 388,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Primary Color (optional)",
+        "left": 251,
+        "right": 397,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Ground Atrium, Desk A1",
+        "left": 342,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Mon–Fri 08:00–22:00 · Sat–Sun 10:00–18:00",
+        "left": 135,
+        "right": 404,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Click to attach or drag photo (JPG / PNG / WebP · max 5 MB)",
+        "left": 64,
+        "right": 425,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "EXIF location & camera metadata are stripped cleanly on upload.",
+        "left": 69,
+        "right": 420,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Private ownership details (AES-256-GCM encrypted, hidden from board)",
+        "left": 61,
+        "right": 406,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "I consent under the Campus DPDP Privacy Notice (",
+        "left": 76,
+        "right": 378,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "DPDP-2026.1",
+        "left": 378,
+        "right": 417,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/track",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/help",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/how-it-works",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/map",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/sign-in",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/signup",
+    "scrollWidth": 375,
+    "clipped": [
+      {
+        "tag": "H2",
+        "text": "Student Registration",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "Computer Science",
+        "left": 229,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "[synthetic address redacted]",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "10+ characters with at least one number",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Show password",
+        "left": 376,
+        "right": 393
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Create campus account",
+        "left": 43,
+        "right": 403
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Account holder is under 18 (requires guardian email consent record)",
+        "left": 79,
+        "right": 383,
+        "clipLeft": 0,
+        "clipRight": 375,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/dashboard",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/manage",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 375,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/browse",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/report/lost",
+    "scrollWidth": 390,
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "text": "e.g., Space Gray MacBook Air 13-inch Sleeve",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "IDs & Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Books & Notes",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lab & Sports Gear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Possible Found Matches",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Primary Color (optional)",
+        "left": 251,
+        "right": 397,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Ground Atrium, Desk A1",
+        "left": 342,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Mon–Fri 08:00–22:00 · Sat–Sun 10:00–18:00",
+        "left": 135,
+        "right": 404,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Click to attach or drag photo (JPG / PNG / WebP · max 5 MB)",
+        "left": 64,
+        "right": 425,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "EXIF location & camera metadata are stripped cleanly on upload.",
+        "left": 69,
+        "right": 420,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Private ownership details (AES-256-GCM encrypted, hidden from board)",
+        "left": 61,
+        "right": 406,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "DPDP-2026.1",
+        "left": 378,
+        "right": 417,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 114,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 76,
+        "right": 408,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Updates automatically while you type so you can claim an already-reported item immediately.",
+        "left": 35,
+        "right": 429,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Start entering the item title to check existing campus reports.",
+        "left": 35,
+        "right": 395,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/report/found",
+    "scrollWidth": 390,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Drop-off with QR codeGenerate label & drop off today",
+        "left": 250,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., Navy Zip Wallet found near food court",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "IDs & Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Books & Notes",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lab & Sports Gear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Related Lost Reports",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Drop-off with QR code",
+        "left": 263,
+        "right": 409,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Generate label & drop off today",
+        "left": 263,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Primary Color (optional)",
+        "left": 251,
+        "right": 397,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Ground Atrium, Desk A1",
+        "left": 342,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Mon–Fri 08:00–22:00 · Sat–Sun 10:00–18:00",
+        "left": 135,
+        "right": 404,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Click to attach or drag photo (JPG / PNG / WebP · max 5 MB)",
+        "left": 64,
+        "right": 425,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "EXIF location & camera metadata are stripped cleanly on upload.",
+        "left": 69,
+        "right": 420,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Private ownership details (AES-256-GCM encrypted, hidden from board)",
+        "left": 61,
+        "right": 406,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "DPDP-2026.1",
+        "left": 378,
+        "right": 417,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 114,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 76,
+        "right": 408,
+        "clipLeft": 0,
+        "clipRight": 390,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/track",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/help",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/how-it-works",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/map",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/sign-in",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/signup",
+    "scrollWidth": 390,
+    "clipped": [
+      {
+        "tag": "H2",
+        "text": "Student Registration",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "Computer Science",
+        "left": 229,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "[synthetic address redacted]",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "INPUT",
+        "text": "10+ characters with at least one number",
+        "left": 43,
+        "right": 403
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Show password",
+        "left": 376,
+        "right": 393
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Create campus account",
+        "left": 43,
+        "right": 403
+      }
+    ],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/manage",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 390,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/browse",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/report/lost",
+    "scrollWidth": 430,
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "text": "e.g., Space Gray MacBook Air 13-inch Sleeve",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "IDs & Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Books & Notes",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lab & Sports Gear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Possible Found Matches",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 430,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 114,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 430,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/report/found",
+    "scrollWidth": 430,
+    "clipped": [
+      {
+        "tag": "BUTTON",
+        "text": "Drop-off with QR codeGenerate label & drop off today",
+        "left": 250,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., Navy Zip Wallet found near food court",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Keys & Access Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "IDs & Cards",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Outerwear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Books & Notes",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lab & Sports Gear",
+        "left": 249,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "Navy, Silver, Olive...",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "INPUT",
+        "text": "e.g., 2nd floor quiet carrels",
+        "left": 257,
+        "right": 448
+      },
+      {
+        "tag": "SELECT",
+        "text": "Good conditionMinor wear / scratchesDamaged / Cracked",
+        "left": 251,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "Share visible characteristics so others can recognize it without revealing secret ownership marks...",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "TEXTAREA",
+        "text": "One clue per line:\nWhat lock-screen wallpaper or engraving is visible?\nMention case color, sticker m",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sign in to submit report",
+        "left": 41,
+        "right": 448
+      },
+      {
+        "tag": "H2",
+        "text": "Related Lost Reports",
+        "left": 35,
+        "right": 454
+      }
+    ],
+    "textClipping": [
+      {
+        "text": "Generate label & drop off today",
+        "left": 263,
+        "right": 432,
+        "clipLeft": 0,
+        "clipRight": 430,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": "Exact spot / floor (optional)",
+        "left": 257,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 430,
+        "cls": "Campus_site__F9e6H"
+      },
+      {
+        "text": ") to store public item descriptors for campus matching and encrypted verification details for owners",
+        "left": 114,
+        "right": 434,
+        "clipLeft": 0,
+        "clipRight": 430,
+        "cls": "Campus_site__F9e6H"
+      }
+    ],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/track",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/help",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/how-it-works",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/map",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/sign-in",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/signup",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/dashboard",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/manage",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 430,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/browse",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [
+      {
+        "src": "/images/items/keys.svg",
+        "alt": "Titanium Keyring with Hostel Access Fob"
+      }
+    ],
+    "headingCovered": false,
+    "status": "failed",
+    "screenshot": "responsive-browse-768x1024.png"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/report/lost",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/report/found",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/track",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/help",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/how-it-works",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/map",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/sign-in",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/signup",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/dashboard",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/manage",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 768,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n    - waiting for \"http://127.0.0.1:3217/items/6b0b044e32445a2e60349c94\" navigation to finish...\n    - navigated to \"http://127.0.0.1:3217/items/6b0b044e32445a2e60349c94\"\n"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/browse",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [
+      {
+        "src": "/images/items/keys.svg",
+        "alt": "Titanium Keyring with Hostel Access Fob"
+      },
+      {
+        "src": "/images/items/bags.svg",
+        "alt": "Canvas Tote Bag with Physics Notebooks"
+      }
+    ],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/report/lost",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/report/found",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/track",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/help",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/how-it-works",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/map",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/sign-in",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/signup",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/dashboard",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/manage",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 1024,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/browse",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [
+      {
+        "src": "/images/items/keys.svg",
+        "alt": "Titanium Keyring with Hostel Access Fob"
+      },
+      {
+        "src": "/images/items/bags.svg",
+        "alt": "Canvas Tote Bag with Physics Notebooks"
+      }
+    ],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/report/lost",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/report/found",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/track",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/help",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/how-it-works",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/map",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/sign-in",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/signup",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/dashboard",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/manage",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 1280,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/browse",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [
+      {
+        "src": "/images/items/keys.svg",
+        "alt": "Titanium Keyring with Hostel Access Fob"
+      },
+      {
+        "src": "/images/items/bags.svg",
+        "alt": "Canvas Tote Bag with Physics Notebooks"
+      }
+    ],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/report/lost",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/report/found",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/track",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/help",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/how-it-works",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/map",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/sign-in",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/signup",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/manage",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 1440,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/browse",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [
+      {
+        "src": "/images/items/keys.svg",
+        "alt": "Titanium Keyring with Hostel Access Fob"
+      },
+      {
+        "src": "/images/items/bags.svg",
+        "alt": "Canvas Tote Bag with Physics Notebooks"
+      },
+      {
+        "src": "/images/items/ids.svg",
+        "alt": "Student ID Badge & Transit SmartCard Holder"
+      }
+    ],
+    "headingCovered": false,
+    "status": "failed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/report/lost",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/report/found",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/track",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/help",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/how-it-works",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/map",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/sign-in",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/signup",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/dashboard",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/manage",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 1920,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/browse",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/report/lost",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/report/found",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/track",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/help",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/how-it-works",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/map",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/sign-in",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/signup",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/dashboard",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/manage",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 2560,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/browse",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/report/lost",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/report/found",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/track",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/help",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/how-it-works",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/map",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/sign-in",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/signup",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/dashboard",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/manage",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 667,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/browse",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/report/lost",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/report/found",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/track",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/help",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/how-it-works",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/map",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/sign-in",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/signup",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/dashboard",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/manage",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 844,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/browse",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/report/lost",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/report/found",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/track",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/track/LF-2026-10401",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/help",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/how-it-works",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/map",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/sign-in",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/signup",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/dashboard",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/manage",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/qa-guaranteed-page-not-found",
+    "scrollWidth": 932,
+    "clipped": [],
+    "textClipping": [],
+    "badImages": [],
+    "headingCovered": false,
+    "status": "passed"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "route": "/items/[itemId]",
+    "status": "blocked",
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  }
+]

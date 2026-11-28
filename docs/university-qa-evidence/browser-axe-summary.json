@@ -1,0 +1,2760 @@
+[
+  {
+    "name": "desktop home",
+    "status": "failed",
+    "ms": 420,
+    "passRuleCount": 23,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "div[aria-hidden=\"true\"]:nth-child(3)"
+          ],
+          [
+            ".CampusExperience_heroEyebrow__d_qnP"
+          ],
+          [
+            "#campus-hero-title"
+          ],
+          [
+            ".CampusExperience_heroCopy__jOPvL > p"
+          ],
+          [
+            ".CampusExperience_heroSecondary__ka0ii"
+          ],
+          [
+            ".CampusExperience_scrollHint__GJ_UZ"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .Campus_sectionHeading__whFtd > .Campus_eyebrow__OZps7"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .Campus_sectionHeading__whFtd > h2"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .Campus_sectionHeading__whFtd > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop browse",
+    "status": "failed",
+    "ms": 795,
+    "passRuleCount": 24,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div:nth-child(1) > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div:nth-child(1) > p"
+          ],
+          [
+            "div:nth-child(2) > .Campus_buttonSecondary__UxkCr[type=\"button\"]"
+          ],
+          [
+            ".Campus_button__GRdSe[href$=\"lost\"]"
+          ],
+          [
+            "input"
+          ],
+          [
+            "div:nth-child(1) > .Campus_buttonSecondary__UxkCr[type=\"button\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop lost report",
+    "status": "failed",
+    "ms": 266,
+    "passRuleCount": 26,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "li:nth-child(1) > span"
+          ],
+          [
+            "li:nth-child(2) > span"
+          ],
+          [
+            "li:nth-child(3) > span"
+          ],
+          [
+            "form > div:nth-child(1) > label"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop found report",
+    "status": "failed",
+    "ms": 269,
+    "passRuleCount": 26,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "li:nth-child(1) > span"
+          ],
+          [
+            "li:nth-child(2) > span"
+          ],
+          [
+            "li:nth-child(3) > span"
+          ],
+          [
+            "form > div:nth-child(1) > div:nth-child(1)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop map",
+    "status": "failed",
+    "ms": 263,
+    "passRuleCount": 21,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".maplibregl-map"
+          ]
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div:nth-child(1) > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div:nth-child(1) > p"
+          ],
+          [
+            "div:nth-child(2) > .Campus_buttonSecondary__UxkCr[type=\"button\"]"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(1) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(1) > span:nth-child(3)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(2) > span:nth-child(2)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop track",
+    "status": "failed",
+    "ms": 209,
+    "passRuleCount": 22,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "input"
+          ],
+          [
+            "button[type=\"submit\"]"
+          ],
+          [
+            ".Campus_contentShell__yUQTB > div:nth-child(3) > h3"
+          ],
+          [
+            "div:nth-child(3) > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop valid tracking code",
+    "status": "failed",
+    "ms": 216,
+    "passRuleCount": 24,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "input[aria-label=\"Reference code\"]"
+          ],
+          [
+            ".Campus_button__GRdSe[type=\"submit\"]"
+          ],
+          [
+            "div:nth-child(1) > span"
+          ],
+          [
+            "h2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop help",
+    "status": "failed",
+    "ms": 410,
+    "passRuleCount": 26,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "#tab-faq"
+          ],
+          [
+            "#tab-privacy"
+          ],
+          [
+            "#tab-safety"
+          ],
+          [
+            "#tab-contact"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop privacy help",
+    "status": "failed",
+    "ms": 238,
+    "passRuleCount": 23,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "#tab-faq"
+          ],
+          [
+            "#tab-privacy"
+          ],
+          [
+            "#tab-safety"
+          ],
+          [
+            "#tab-contact"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop safety help",
+    "status": "failed",
+    "ms": 239,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "#tab-faq"
+          ],
+          [
+            "#tab-privacy"
+          ],
+          [
+            "#tab-safety"
+          ],
+          [
+            "#tab-contact"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop contact help",
+    "status": "failed",
+    "ms": 539,
+    "passRuleCount": 26,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "#tab-faq"
+          ],
+          [
+            "#tab-privacy"
+          ],
+          [
+            "#tab-safety"
+          ],
+          [
+            "#tab-contact"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop guide",
+    "status": "failed",
+    "ms": 364,
+    "passRuleCount": 18,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div:nth-child(1) > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div:nth-child(1) > p"
+          ],
+          [
+            ".Campus_button__GRdSe[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_buttonSecondary__UxkCr[href$=\"help\"]"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > div > span"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > h2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop sign in",
+    "status": "failed",
+    "ms": 316,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            "button[aria-label=\"Show password\"]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop signup",
+    "status": "failed",
+    "ms": 379,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            "button[aria-label=\"Show password\"]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop guest dashboard",
+    "status": "failed",
+    "ms": 182,
+    "passRuleCount": 18,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            ".Campus_contentShell__yUQTB > div > h3"
+          ],
+          [
+            ".Campus_contentShell__yUQTB > div > p"
+          ],
+          [
+            "a[href=\"/sign-in?next=%2Fdashboard\"]"
+          ],
+          [
+            ".PeachFooter_footerBrandLink__eReg5 > span:nth-child(2)"
+          ],
+          [
+            ".PeachFooter_footerBrandTagline__GISZd"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > h3"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > a[href$=\"browse\"]"
+          ],
+          [
+            "a[href=\"/browse?sort=newest\"]"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > a[href$=\"how-it-works\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop guest management",
+    "status": "failed",
+    "ms": 335,
+    "passRuleCount": 18,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            ".Campus_contentShell__yUQTB > div > h3"
+          ],
+          [
+            ".Campus_contentShell__yUQTB > div > p"
+          ],
+          [
+            "a[href=\"/sign-in?next=%2Fmanage\"]"
+          ],
+          [
+            ".PeachFooter_footerBrandLink__eReg5 > span:nth-child(2)"
+          ],
+          [
+            ".PeachFooter_footerBrandTagline__GISZd"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > h3"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > a[href$=\"browse\"]"
+          ],
+          [
+            "a[href=\"/browse?sort=newest\"]"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > a[href$=\"how-it-works\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop item",
+    "status": "blocked",
+    "violations": [],
+    "incomplete": [],
+    "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('main h1, main h2').first() to be visible\n"
+  },
+  {
+    "name": "desktop not found",
+    "status": "failed",
+    "ms": 217,
+    "passRuleCount": 18,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "h1"
+          ],
+          [
+            ".Campus_contentShell__yUQTB > p"
+          ],
+          [
+            ".Campus_button__GRdSe[href=\"/\"]"
+          ],
+          [
+            ".Campus_buttonSecondary__UxkCr[href$=\"browse\"]"
+          ],
+          [
+            ".PeachFooter_footerBrandLink__eReg5 > span:nth-child(2)"
+          ],
+          [
+            ".PeachFooter_footerBrandTagline__GISZd"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > h3"
+          ],
+          [
+            ".PeachFooter_linkGroup__5DyXv:nth-child(1) > a[href$=\"browse\"]"
+          ],
+          [
+            "a[href=\"/browse?sort=newest\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "desktop command dialog",
+    "status": "passed",
+    "ms": 262,
+    "passRuleCount": 14,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            "dialog[open=\"\"] > div:nth-child(1) > h2"
+          ],
+          [
+            "div[data-lenis-prevent=\"true\"] > div > div:nth-child(1) > input"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(1) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(2) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(2) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(3) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(3) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(4) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(4) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(5) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(5) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(6) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(6) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(7) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(7) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(8) > span:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(8) > span:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(9) > span:nth-child(1)"
+          ]
+        ]
+      },
+      {
+        "id": "duplicate-id-aria",
+        "impact": "critical",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_contentShell__yUQTB > dialog > div:nth-child(1) > h2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile home",
+    "status": "failed",
+    "ms": 425,
+    "passRuleCount": 24,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "div[aria-hidden=\"true\"]:nth-child(3)"
+          ],
+          [
+            ".CampusExperience_heroEyebrow__d_qnP"
+          ],
+          [
+            "#campus-hero-title"
+          ],
+          [
+            ".CampusExperience_heroCopy__jOPvL > p"
+          ],
+          [
+            ".CampusExperience_heroSecondary__ka0ii"
+          ],
+          [
+            ".CampusExperience_scrollHint__GJ_UZ"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .Campus_sectionHeading__whFtd > .Campus_eyebrow__OZps7"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .Campus_sectionHeading__whFtd > h2"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .Campus_sectionHeading__whFtd > p"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .CampusExperience_howGrid__f9hpa > .CampusExperience_howCard__mXqVP:nth-child(1) > .CampusExperience_stepNumber__Hgl3v"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .CampusExperience_howGrid__f9hpa > .CampusExperience_howCard__mXqVP:nth-child(1) > h3"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .CampusExperience_howGrid__f9hpa > .CampusExperience_howCard__mXqVP:nth-child(1) > p"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .CampusExperience_howGrid__f9hpa > .CampusExperience_howCard__mXqVP:nth-child(2) > .CampusExperience_stepNumber__Hgl3v"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .CampusExperience_howGrid__f9hpa > .CampusExperience_howCard__mXqVP:nth-child(2) > h3"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .CampusExperience_howGrid__f9hpa > .CampusExperience_howCard__mXqVP:nth-child(2) > p"
+          ],
+          [
+            "#how-it-works > .Campus_contentShell__yUQTB > .CampusExperience_howGrid__f9hpa > .CampusExperience_howCard__mXqVP:nth-child(3) > .CampusExperience_stepNumber__Hgl3v"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile browse",
+    "status": "failed",
+    "ms": 359,
+    "passRuleCount": 24,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div:nth-child(1) > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div:nth-child(1) > p"
+          ],
+          [
+            "div:nth-child(2) > .Campus_buttonSecondary__UxkCr[type=\"button\"]"
+          ],
+          [
+            ".Campus_button__GRdSe[href$=\"lost\"]"
+          ],
+          [
+            "input"
+          ],
+          [
+            "div:nth-child(1) > .Campus_buttonSecondary__UxkCr[type=\"button\"]"
+          ],
+          [
+            "div[role=\"group\"] > button[type=\"button\"]:nth-child(1)"
+          ],
+          [
+            "div[role=\"group\"] > button[type=\"button\"]:nth-child(2)"
+          ],
+          [
+            "div[role=\"group\"] > button[type=\"button\"]:nth-child(3)"
+          ],
+          [
+            "form > div:nth-child(2) > button[type=\"button\"]:nth-child(1)"
+          ],
+          [
+            "div:nth-child(2) > button[type=\"button\"]:nth-child(2)"
+          ],
+          [
+            "div:nth-child(2) > button[type=\"button\"]:nth-child(3)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(4)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile found report",
+    "status": "failed",
+    "ms": 301,
+    "passRuleCount": 26,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "li:nth-child(1) > span"
+          ],
+          [
+            "li:nth-child(2) > span"
+          ],
+          [
+            "li:nth-child(3) > span"
+          ],
+          [
+            "form > div:nth-child(1) > div:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(1) > div:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(1) > div:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(2) > div:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(2) > div:nth-child(2)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(3) > div:nth-child(1)"
+          ],
+          [
+            "button[type=\"button\"]:nth-child(3) > div:nth-child(2)"
+          ],
+          [
+            "div:nth-child(2) > label"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile sign in",
+    "status": "failed",
+    "ms": 344,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            "button[aria-label=\"Show password\"]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > p"
+          ],
+          [
+            "h2"
+          ],
+          [
+            "form > label"
+          ],
+          [
+            "input[type=\"email\"]"
+          ],
+          [
+            "label[for=\"auth-password\"]"
+          ],
+          [
+            "#auth-password"
+          ],
+          [
+            "button[type=\"submit\"]"
+          ],
+          [
+            "form > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile signup",
+    "status": "failed",
+    "ms": 949,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            "button[aria-label=\"Show password\"]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > p"
+          ],
+          [
+            "h2"
+          ],
+          [
+            "div:nth-child(2) > label:nth-child(1)"
+          ],
+          [
+            "input[minlength=\"2\"]"
+          ],
+          [
+            "div:nth-child(2) > label:nth-child(2)"
+          ],
+          [
+            "input[placeholder=\"Computer Science\"]"
+          ],
+          [
+            "form > label"
+          ],
+          [
+            "input[type=\"email\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile help",
+    "status": "failed",
+    "ms": 1883,
+    "passRuleCount": 27,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "#tab-faq"
+          ],
+          [
+            "#tab-privacy"
+          ],
+          [
+            "#tab-safety"
+          ],
+          [
+            "#tab-contact"
+          ],
+          [
+            "input"
+          ],
+          [
+            "details:nth-child(1) > summary"
+          ],
+          [
+            "details:nth-child(1) > p"
+          ],
+          [
+            "details:nth-child(2) > summary"
+          ],
+          [
+            "details:nth-child(2) > p"
+          ],
+          [
+            "details:nth-child(3) > summary"
+          ],
+          [
+            "details:nth-child(3) > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile signup minor",
+    "status": "failed",
+    "ms": 746,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            "button[aria-label=\"Show password\"]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(1) > p"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > div > strong"
+          ],
+          [
+            ".campus-spotlight:nth-child(2) > p"
+          ],
+          [
+            "h2"
+          ],
+          [
+            "div:nth-child(2) > label:nth-child(1)"
+          ],
+          [
+            "input[minlength=\"2\"]"
+          ],
+          [
+            "div:nth-child(2) > label:nth-child(2)"
+          ],
+          [
+            "input[placeholder=\"Computer Science\"]"
+          ],
+          [
+            "form > label"
+          ],
+          [
+            "input[autocomplete=\"email\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mobile open navigation",
+    "status": "failed",
+    "ms": 360,
+    "passRuleCount": 27,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            ".Campus_mobileNav__FIOnq > a[href=\"/\"]"
+          ],
+          [
+            ".Campus_mobileNav__FIOnq > a[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_mobileNav__FIOnq > a[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_mobileNav__FIOnq > a[href$=\"found\"]"
+          ],
+          [
+            ".Campus_mobileNav__FIOnq > a[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_mobileNav__FIOnq > a[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_buttonSecondary__UxkCr[type=\"button\"]:nth-child(1)"
+          ],
+          [
+            ".Campus_buttonSecondary__UxkCr[type=\"button\"]:nth-child(2)"
+          ],
+          [
+            ".Campus_buttonSecondary__UxkCr[href$=\"sign-in\"]"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            "#tab-faq"
+          ],
+          [
+            "#tab-privacy"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "student dashboard",
+    "status": "failed",
+    "ms": 246,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div:nth-child(1) > div"
+          ],
+          [
+            "header > div > div:nth-child(1) > div > span"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div:nth-child(1) > p"
+          ],
+          [
+            "header > div > div:nth-child(2) > .Campus_buttonSecondary__UxkCr[type=\"button\"]"
+          ],
+          [
+            "a[href$=\"#profile\"]"
+          ],
+          [
+            ".Campus_button__GRdSe"
+          ],
+          [
+            "section:nth-child(2) > h2"
+          ],
+          [
+            "section:nth-child(2) > div > h3"
+          ],
+          [
+            "section:nth-child(2) > div > p"
+          ],
+          [
+            "section:nth-child(2) > div > a[href$=\"browse\"]"
+          ],
+          [
+            "section:nth-child(3) > h2"
+          ],
+          [
+            "section:nth-child(3) > div > h3"
+          ],
+          [
+            "section:nth-child(3) > div > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "student notifications",
+    "status": "passed",
+    "ms": 301,
+    "passRuleCount": 13,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 2,
+        "targets": [
+          [
+            "#campus-modal-title"
+          ],
+          [
+            "div[data-lenis-prevent=\"true\"] > div > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin overview",
+    "status": "failed",
+    "ms": 348,
+    "passRuleCount": 22,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            "div[data-lenis-prevent=\"true\"]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "header > div > div > div > span"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(1)"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(2)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin submissions",
+    "status": "failed",
+    "ms": 470,
+    "passRuleCount": 27,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "header > div > div > div > span"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(1)"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(2)"
+          ]
+        ]
+      },
+      {
+        "id": "duplicate-id-aria",
+        "impact": "critical",
+        "count": 1,
+        "targets": [
+          [
+            "dialog:nth-child(3) > div:nth-child(1) > h2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin operations",
+    "status": "failed",
+    "ms": 416,
+    "passRuleCount": 22,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "header > div > div > div > span"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(1)"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(2)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin privacy",
+    "status": "failed",
+    "ms": 290,
+    "passRuleCount": 22,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "header > div > div > div > span"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(1)"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(2)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin audit",
+    "status": "failed",
+    "ms": 251,
+    "passRuleCount": 25,
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 18,
+        "targets": [
+          [
+            ".Campus_brand__Vq6pV > span:nth-child(2)"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href=\"/\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"browse\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"lost\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"found\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"dashboard\"]"
+          ],
+          [
+            ".Campus_navLink__SO8uH[href$=\"how-it-works\"]"
+          ],
+          [
+            ".Campus_activeNav__bhGRM"
+          ],
+          [
+            ".Campus_headerButton__gcVy2"
+          ],
+          [
+            ".Campus_headerPrimary__d_d25"
+          ],
+          [
+            "span:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "span[aria-current=\"page\"]"
+          ],
+          [
+            "header > div > div > div"
+          ],
+          [
+            "header > div > div > div > span"
+          ],
+          [
+            "h1"
+          ],
+          [
+            "header > div > div > p"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(1)"
+          ],
+          [
+            ".campus-tab[role=\"tab\"][type=\"button\"]:nth-child(2)"
+          ]
+        ]
+      },
+      {
+        "id": "th-has-data-cells",
+        "impact": "serious",
+        "count": 1,
+        "targets": [
+          [
+            "table"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Admin People & Roles WCAG axe scan",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "details": [
+          {
+            "target": [
+              ".Campus_brand__Vq6pV"
+            ],
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "details": [
+          {
+            "target": [
+              "form > select"
+            ],
+            "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Production item details axe WCAG A/AA",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "details": [
+          {
+            "target": [
+              ".A2dJCq_brand"
+            ],
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+  }
+]

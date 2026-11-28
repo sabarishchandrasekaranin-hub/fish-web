@@ -1,161 +1,113 @@
-<div align="center">
+# What the Fish Man — Lost and Found Management System
 
-# AI Website Cloner Template
-
-### Clone any website with one command
-
-Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.
-
-**Best results with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) + Opus 5.5. Also supports Codex, Cursor, and OpenCode.**
-
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate) [![Discord](https://img.shields.io/badge/Join_the_community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hrTSX5yTpB)
-
-[Quick Start](#quick-start) · [Watch Demo](#demo) · [Supported Platforms](#supported-platforms)
-
-<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/badges/token-badge.json" alt="tokens" />
-
-  <a href="https://trendshift.io/repositories/24302?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-24302" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/24302" alt="JCodesMore%2Fai-website-cloner-template | Trendshift" width="250" height="55" /></a> <a href="https://www.star-history.com/jcodesmore/ai-website-cloner-template/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" /><img alt="Star History Global Rank" src="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" width="216" height="55" /></picture></a>
-
-<br />
-<sub><strong>SPONSORED BY</strong></sub>
-<br /><br />
-<a href="https://www.swiftproxy.net/?ref=JCodesMore"><img src="docs/assets/sponsors/swiftproxy-banner.webp" alt="Swiftproxy residential proxies for inspecting websites from 195+ locations" width="680" /></a>
-<br />
-<sub>Inspect and compare websites from any region with rotating or static residential IPs in 195+ locations, over HTTP(S) and SOCKS5. Free testing, plus 10% off with code <code>PROXY90</code>. <a href="https://www.swiftproxy.net/?ref=JCodesMore">Try&nbsp;Swiftproxy&nbsp;→</a></sub>
-
-</div>
+> **Lovely Professional University · CSE 326 · Team NDH**
+> Centralized, privacy-preserving Campus Lost & Found Management System featuring an interactive 3D scroll-diving ocean hero scene, Warp Speed browse experience, AES-256-GCM encrypted verification proofs, automated matching, role-governed staff review & handover workflows, and SQLite + Prisma persistence.
 
 ---
 
-## Demo
+## Project Objectives
 
-[![Watch the demo](docs/design-references/comparison.png)](https://youtu.be/O669pVZ_qr0)
+1. **Centralize lost & found reporting** across campus buildings with photo upload (EXIF metadata stripped server-side via `sharp`), category taxonomy, and location picking.
+2. **Protect ownership privacy** by isolating private distinguishing details and claim verification answers in separate AES-256-GCM encrypted tables that are never exposed in public board endpoints.
+3. **Accelerate discovery & recovery** via full-text/category/location search, automated similarity match suggestions, an interactive MapLibre GeoJSON campus map, and claim status tracking (`LF-2026-XXXXX`).
+4. **Enforce auditable campus governance** with role-based access control (`student`, `staff`, `verifier`, `manager`, `admin`), immutable audit trails, dual-admin unclaimed expiry/disposal approval, and one-time OTP + QR supervised handovers.
+5. **Preserve institutional data consent** with DPDP notice consent versioning, minor guardian consent records, self-service 2FA (TOTP), and anonymisation/deletion request workflows.
 
-> Click the image above to watch the full demo on YouTube.
+---
 
-## Quick Start
+## Core Features
 
-### 1. Set up your project
+- **3D Scroll-Diving Fish Hero & Ocean Footer**: Shared Three.js WebGL stage with GLB models (`fish.glb`, `jellyfish.glb`), HDR lighting (`environment.hdr`), scrubbed & looping underwater footage, and `prefers-reduced-motion` support.
+- **Public Board & Warp Speed Starfield (`/browse`)**: Canvas-based `BrowseWarpBackground` animation paired with keyword, kind (`lost`/`found`), category, building, date preset, and sort filters, grid/list/map views, Quick Preview modal, and Saved Search Alerts.
+- **Interactive Campus Map (`/map`)**: Offline-capable MapLibre GL vector campus map with extruded building footprints, density hotspots, and clustered item markers.
+- **Lost & Found Intake (`/report/lost`, `/report/found`)**: Multi-step intake with local draft autosave, center 1:1 image crop, EXIF stripping, live Possible Found Match suggestions while typing, and instant QR confirmation.
+- **Claim Verification & Tracking (`/items/[id]`, `/track`, `/dashboard`)**: Encrypted ownership challenge submission, tracking code lookup, student active-claim pipeline tracker, notifications, and 2FA/privacy management.
+- **Management & Operations Console (`/manage`)**: Role-scoped KPI overview, unified submission inbox with internal notes & tags, side-by-side match review, audit-logged secret unmasking with reason, OTP handover confirmation, CSV/XLSX/PDF exports, retention settings, and catalog management.
 
-**Recommended: ask your agent.** Paste this into Codex, Claude Code, or your coding agent:
+---
 
-```text
-Set up https://github.com/JCodesMore/ai-website-cloner-template
-as a standalone project in a new folder on my computer.
-Ask me where to put it. Clone the repository, remove its origin remote,
-install dependencies, and run npm run check. Leave it ready for me
-to clone a website.
-```
+## Technology Stack
 
-**Or create your own GitHub repository:**
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router, Standalone Build), React 19, TypeScript |
+| UI & Styling | CSS Modules, Tailwind CSS v4, shadcn/ui / Base UI primitives, Lucide Icons |
+| 3D & Animations | Three.js (`GLTFLoader`, `RGBELoader`), GSAP, Lenis Smooth Scroll, 2D Canvas (`BrowseWarpBackground`) |
+| Mapping & Media | MapLibre GL JS (inline offline GeoJSON style), `sharp` (WebP conversion & EXIF stripping), `qrcode.react` |
+| Backend & Security | Next.js Route Handlers, Zod validation, `scrypt` password hashes, AES-256-GCM field encryption, HTTP-only session cookies, TOTP 2FA |
+| Database | SQLite via Prisma Client + SQL migrations (`prisma/schema.prisma`) |
+| Testing | Vitest unit tests, Node startup/workflow integration tests, Playwright E2E + `@axe-core/playwright` accessibility checks |
 
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate)
+---
 
-Give it a name and click **Create repository**. Then give your agent the new repository's link and ask it to clone it onto your computer, install dependencies, and run `npm run check`.
+## Screenshots
 
-### 2. Clone a website
+| Home Hero & 3D Fish | Public Browse Board & Warp Speed |
+|---|---|
+| ![Home Hero](docs/design-references/verify-home-1440.png) | ![Browse Board](docs/design-references/verify-browse-1440.png) |
 
-Open the project in your agent with browser access enabled. In Claude Code or Cursor, run:
+| Interactive Campus Map | Management Console |
+|---|---|
+| ![Campus Map](docs/design-references/verify-map-1440.png) | ![Management Console](docs/design-references/verify-manage-1440.png) |
 
-```text
-/clone-website https://example.com
-```
+---
 
-Replace the URL with the website you want to recreate. Once it's built, ask your agent for any changes you want.
+## Local Installation & Setup
 
-## Supported Platforms
+### Prerequisites
+- Node.js `>= 24` (`npm >= 11`)
 
-| Agent                                                         | Status                     |
-| ------------------------------------------------------------- | -------------------------- |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **Recommended** — Opus 5.5 |
-| [Codex CLI](https://github.com/openai/codex)                  | Supported                  |
-| [OpenCode](https://opencode.ai/)                              | Supported                  |
-| [Cursor](https://cursor.com/)                                 | Supported                  |
+### Steps
+1. **Install dependencies**:
+   ```bash
+   npm ci
+   ```
+2. **Create local environment configuration**:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Generate local secrets (`openssl rand -hex 32`) for `AUTH_SECRET` and `DATA_ENCRYPTION_KEY`, and set `DATABASE_URL=file:./.data/campus.sqlite`.
+3. **Initialize the SQLite database & run synthetic demo seed (optional isolated demo DB)**:
+   ```bash
+   npm run db:setup
+   npm run db:setup -- --demo
+   npm run seed:campus
+   ```
+   To create a local administrator account via environment variables:
+   ```bash
+   CAMPUS_ADMIN_EMAIL="admin@campus.example" CAMPUS_ADMIN_PASSWORD="<10+chars-with-number>" npm run seed:admin
+   ```
+4. **Run in development or production mode**:
+   ```bash
+   npm run dev     # Development server (http://localhost:3000)
+   npm run check   # ESLint + tsc --noEmit + next build
+   npm run start   # Production server
+   ```
 
-## Prerequisites
+---
 
-- [Node.js](https://nodejs.org/) 24+
-- An AI coding agent (see [Supported Platforms](#supported-platforms))
+## Persistent Docker Deployment
 
-## Tech Stack
+For platforms with a persistent storage volume mounted at `/data`:
+- `Dockerfile` packages the Next.js standalone server together with `prisma/migrations/` and `scripts/docker-entrypoint.mjs`.
+- On startup, `scripts/docker-entrypoint.mjs` automatically creates the database/upload directories, applies pending SQLite migrations idempotently (`scripts/setup-sqlite.mjs`), optionally seeds synthetic demo records when `SEED_DEMO_ON_EMPTY=1` on an empty database, and starts `server.js`.
+- `/api/health` verifies active SQLite connectivity and returns HTTP `200` only when the database is initialized.
 
-- **Next.js 16** — App Router, React 19, TypeScript strict
-- **shadcn/ui** — Base UI primitives + Tailwind CSS v4
-- **Tailwind CSS v4** — oklch design tokens
-- **Lucide React** — default icons (replaced by extracted SVGs during cloning)
+---
 
-## How It Works
-
-The `/clone-website` skill follows four steps:
-
-1. **Map** — map source URLs to local routes and preserve existing work.
-2. **Observe** — inspect desktop/mobile pages, extract real assets and fonts, and exercise alternate states.
-3. **Build** — implement editable components and working interactions; delegate independent sections when useful.
-4. **Compare** — review source and local pages at matched sizes/states, repair visible differences, and run the production check.
-
-Framer pages and animated sites have focused inspection guidance for responsive variants, media, sticky scenes, and scroll/time-driven motion. Direct HTTP or asset tools handle extraction where practical; browser comparisons establish appearance and behavior. Deliverables include route mappings, run instructions, comparison screenshots, and any remaining gaps.
-
-## Use Cases
-
-- **Platform migration** — rebuild a site you own from WordPress/Webflow/Squarespace into a modern Next.js codebase
-- **Lost source code** — your site is live but the repo is gone, the developer left, or the stack is legacy. Get the code back in a modern format
-- **Learning** — deconstruct how production sites achieve specific layouts, animations, and responsive behavior by working with real code
-
-## Not Intended For
-
-- **Phishing or impersonation** — this project must not be used for deceptive purposes, impersonation, or any activity that breaks the law.
-- **Passing off someone's design as your own** — logos, brand assets, and original copy belong to their owners.
-- **Violating terms of service** — some sites explicitly prohibit scraping or reproduction. Check first.
-
-## Project Structure
-
-```
-src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components and extracted SVGs
-  lib/utils.ts      # cn() utility
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  sites/<site>/     # Source-specific images, fonts, videos, and other assets
-docs/
-  research/<site>/  # Page brief, asset map, and inspection evidence
-  design-references/ # Screenshots
-.agents/skills/
-  clone-website/    # Canonical skill and inspection reference
-.claude/commands/
-  clone-website.md  # Thin Claude Code bridge
-AGENTS.md           # Agent instructions (single source of truth)
-CLAUDE.md           # Claude Code config (imports AGENTS.md)
-```
-
-## Commands
+## Verification & Testing
 
 ```bash
-npm run dev    # Start dev server
-npm run build  # Production build
-npm run lint   # ESLint check
-npm run typecheck # TypeScript check
-npm run check  # Run lint + typecheck + build
+npm run check           # Lint + TypeScript + Next.js production build
+npm test                # Vitest unit tests (RBAC, workflows, matching, exports)
+npm run test:startup    # Startup sequence & catalog parser tests
+npm run test:workflows  # Isolated end-to-end API, auth, RBAC, and handover tests
 ```
 
-### If using docker
+---
 
-```bash
-docker compose up app --build # build and run the app
-docker compose up dev --build # run the app in dev mode on port 3001
-```
+## Asset Attribution & Distribution Notes
 
-## Agent Support
-
-The project keeps one portable Agent Skill at `.agents/skills/clone-website/`. Codex, Cursor, and OpenCode read it directly. Claude Code uses the small command bridge at `.claude/commands/clone-website.md` so `/clone-website` and its arguments continue to work without exposing a duplicate skill to the other agents.
-
-## Star History
-
-![Star History Chart](docs/assets/star-history.png)
-
-## License
-
-MIT
+- **Open-Source Libraries**: See `package.json` and `LICENSE` (MIT). Includes Three.js (MIT), MapLibre GL JS (BSD-3-Clause), GSAP (Standard No-Charge License), Lenis (MIT), Lucide Icons (ISC), Prisma (Apache-2.0), Next.js (MIT), Zod (MIT), Sharp (Apache-2.0).
+- **Typography**: Inter variable webfont (`public/sites/peachweb/fonts/inter-latin.woff2`), licensed under the SIL Open Font License 1.1.
+- **Visual & 3D Assets (`public/`)**: Category SVG icons (`public/images/items/*.svg`) are original geometric SVGs authored for this project; `fish.glb`, `jellyfish.glb`, `environment.hdr`, `scene-main-bg.webp`, and local ocean video loops in `public/videos/`, `public/media/`, and `public/Subject_performing_slow_action_*` are bundled strictly for academic demonstration and project evaluation.

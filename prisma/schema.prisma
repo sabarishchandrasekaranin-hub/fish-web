@@ -1,0 +1,369 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String    @id
+  name               String
+  email              String    @unique
+  passwordHash       String
+  role               String    @default("student")
+  department         String?
+  phone              String?
+  disabledAt         DateTime?
+  twoFactorEnabled   Boolean   @default(false)
+  twoFactorSecretEnc String?
+  lastLoginAt        DateTime?
+  consentVersion     String?   @default("DPDP-2026.1")
+  consentAcceptedAt  DateTime?
+  isMinor            Boolean   @default(false)
+  guardianEmail      String?
+  guardianConsentAt  DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model Session {
+  id             String   @id
+  userId         String
+  tokenHash      String   @unique
+  expiresAt      DateTime
+  lastActivityAt DateTime @default(now())
+  createdAt      DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Item {
+  id              String    @id
+  referenceCode   String    @unique
+  title           String
+  category        String
+  kind            String
+  status          String    @default("listed")
+  brand           String?
+  color           String?
+  tags            Json
+  location        String
+  building        String
+  spot            String?
+  occurredAt      DateTime
+  approximateTime String?
+  description     String
+  condition       String?
+  finderMode      String?
+  shelfCode       String?
+  imageId         String?
+  createdBy       String
+  assignedStaffId String?
+  approvedClaimId String?
+  custodyLocation String?
+  slaDueAt        DateTime?
+  expiresAt       DateTime?
+  returnedAt      DateTime?
+  internalNotes   Json
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([createdBy])
+  @@index([occurredAt])
+  @@index([status, kind, category, building, occurredAt])
+  @@map("items")
+}
+
+model ItemPrivateDetails {
+  id             String   @id
+  itemId         String   @unique
+  encryptedFacts String
+  iv             String
+  authTag        String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("item_private_details")
+}
+
+model Claim {
+  id                String    @id
+  referenceCode     String    @unique
+  itemId            String
+  claimantId        String
+  status            String    @default("submitted")
+  verificationScore Int       @default(0)
+  reviewerId        String?
+  reviewNote        String?
+  reviewedAt        DateTime?
+  slaDueAt          DateTime?
+  tags              Json
+  internalNotes     Json
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([claimantId])
+  @@index([itemId, claimantId, status])
+  @@map("claims")
+}
+
+model ClaimPrivateDetails {
+  id               String   @id
+  claimId          String   @unique
+  encryptedAnswers String
+  iv               String
+  authTag          String
+  proofImageIds    Json
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("claim_private_details")
+}
+
+model MatchSuggestion {
+  id          String   @id
+  itemId      String
+  matchItemId String
+  score       Int
+  reasons     Json
+  state       String   @default("suggested")
+  reviewerId  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([itemId, matchItemId])
+  @@index([matchItemId])
+  @@map("match_suggestions")
+}
+
+model ImageAsset {
+  id          String   @id
+  assetId     String   @unique
+  filePath    String
+  ownerId     String
+  contentType String   @default("image/webp")
+  bytes       Int
+  public      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("images")
+}
+
+model Notification {
+  id        String    @id
+  userId    String
+  kind      String
+  message   String
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("notifications")
+}
+
+model AuditEntry {
+  id         String   @id
+  actorId    String?
+  actorEmail String?
+  actorRole  String?
+  action     String
+  targetType String
+  targetId   String?
+  reason     String?
+  metadata   Json
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("audit_entries")
+}
+
+model Handover {
+  id                     String    @id
+  claimId                String
+  itemId                 String
+  claimantId             String
+  assignedSecurityId     String
+  claimantAcknowledgedAt DateTime?
+  scheduledAt            DateTime
+  custodyLocation        String
+  qrToken                String    @unique
+  otpHash                String
+  otpCiphertext          String
+  otpIv                  String
+  otpAuthTag             String
+  otpExpiresAt           DateTime
+  status                 String    @default("scheduled")
+  confirmedBy            String?
+  confirmedAt            DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@index([itemId])
+  @@index([assignedSecurityId])
+  @@map("handovers")
+}
+
+model CustodyRecord {
+  id         String   @id
+  itemId     String
+  action     String
+  location   String
+  actorId    String
+  handoverId String?
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@index([itemId])
+  @@map("custody_records")
+}
+
+model DisposalRecord {
+  id          String    @id
+  itemId      String
+  requestedBy String
+  reason      String
+  approvals   Json
+  status      String    @default("requested")
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([itemId])
+  @@map("disposal_records")
+}
+
+model Category {
+  id        String   @id
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("categories")
+}
+
+model CampusLocation {
+  id        String   @id
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("campus_locations")
+}
+
+model RetentionConfig {
+  id                      String    @id
+  key                     String    @unique @default("default")
+  days                    Int       @default(180)
+  sessionTimeoutMinutes   Int       @default(480)
+  weeklySummaryEnabled    Boolean   @default(true)
+  weeklySummaryLastSentAt DateTime?
+  updatedBy               String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  @@map("retention_config")
+}
+
+model SavedAlert {
+  id              String    @id
+  userId          String
+  email           String
+  query           String    @default("")
+  kind            String    @default("")
+  category        String    @default("")
+  building        String    @default("")
+  active          Boolean   @default(true)
+  lastTriggeredAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("saved_alerts")
+}
+
+model TrackSubscription {
+  id            String   @id
+  referenceCode String
+  email         String
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([referenceCode, email])
+  @@map("track_subscriptions")
+}
+
+model HelpMessage {
+  id            String   @id
+  referenceCode String   @unique
+  userId        String?
+  name          String
+  email         String
+  category      String
+  subject       String
+  message       String
+  status        String   @default("open")
+  assignedTo    String?
+  tags          Json
+  internalNotes Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("help_messages")
+}
+
+model ConsentRecord {
+  id               String    @id
+  userId           String
+  email            String
+  noticeVersion    String
+  purposes         Json
+  isMinor          Boolean   @default(false)
+  guardianEmail    String?
+  guardianApproved Boolean   @default(true)
+  acceptedAt       DateTime  @default(now())
+  withdrawnAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("consent_records")
+}
+
+model DeletionRequest {
+  id          String    @id
+  userId      String
+  email       String
+  reason      String
+  scope       String    @default("anonymize")
+  status      String    @default("pending")
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("deletion_requests")
+}
+
+model RateLimitBucket {
+  id        String   @id
+  bucketKey String   @unique
+  count     Int      @default(0)
+  resetAt   DateTime
+
+  @@index([resetAt])
+  @@map("rate_limit_buckets")
+}

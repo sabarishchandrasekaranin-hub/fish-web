@@ -44,6 +44,16 @@ Dockerfile
 docker-compose.yml
 .dockerignore
 
+# Local data, uploads, backups, and media production outputs
+.data
+data
+.restore-backups
+originals
+video-production
+playwright-report
+test-results
+*.docx
+
 # Misc
 *.tsbuildinfo
 README.md

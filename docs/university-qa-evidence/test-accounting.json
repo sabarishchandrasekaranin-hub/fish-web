@@ -1,0 +1,71 @@
+{
+  "countingUnit": "Named case or grouped scenario",
+  "groups": {
+    "Supplemental API and database": {
+      "passed": 113,
+      "failed": 22,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "Browser interactions": {
+      "passed": 40,
+      "failed": 10,
+      "blocked": 1,
+      "skipped": 0
+    },
+    "Development responsiveness": {
+      "passed": 155,
+      "failed": 27,
+      "blocked": 13,
+      "skipped": 0
+    },
+    "Optimized item responsiveness": {
+      "passed": 12,
+      "failed": 1,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "Browser accessibility scans": {
+      "passed": 2,
+      "failed": 33,
+      "blocked": 1,
+      "skipped": 0
+    },
+    "Repository tooling and existing integration": {
+      "passed": 21,
+      "failed": 1,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "Standalone startup and authentication": {
+      "passed": 5,
+      "failed": 4,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "3D and motion": {
+      "passed": 6,
+      "failed": 3,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "Security and packaging": {
+      "passed": 1,
+      "failed": 4,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "Synthetic recovery": {
+      "passed": 2,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0
+    }
+  },
+  "totals": {
+    "passed": 357,
+    "failed": 105,
+    "blocked": 15,
+    "skipped": 0
+  }
+}

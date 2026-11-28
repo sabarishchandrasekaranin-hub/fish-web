@@ -1,0 +1,18 @@
+CAMPUS LOST & FOUND — GOOGLE FLOW / VEO SHOT PROMPTS
+
+Generate each shot separately. Use a Veo video model available under the existing plan. Start with one 8-second output per prompt and use only included credits. Frame the key action in the central third so the video can also be reframed to 9:16. Natural cinematic motion, realistic hands and human continuity. No spoken dialogue. Add all titles in editing. Never ask Veo to render, recreate, or alter the software UI.
+
+01 — CAMPUS ESTABLISHING SHOT | Opening at 00:00
+Eight seconds, 16:9. A modern university campus shortly after sunrise. A wide, low gimbal push through a planted courtyard toward a glass library and sandstone academic buildings. Small groups of university-age adults cross naturally with backpacks. Keep the campus fictional and free of legible signage. Warm pale sunlight, soft blue shadow, quiet documentary realism, wide 28 mm lens, subtle lens softness, no logos, no subtitles. End on a gentle shaft of light crossing the path, suitable for a match cut to the underwater homepage.
+
+02 — REALIZING THE LOSS | Opening before 00:08
+Eight seconds, 16:9. Inside a fictional campus library, a university-age student with dark curly hair, a light blue overshirt and charcoal backpack reaches into the front pocket for a navy zip wallet. They pause, glance at the study table and realize the wallet is missing. Empathetic, restrained facial reaction. Start on hands, then rack focus to their face. Midshot at 50 mm, natural window light, shallow depth of field. Keep the hands and face in the center third. Avoid visible IDs, text, logos and any readable screen.
+
+03 — DISCOVERING THE PLATFORM | Before the 00:08 reveal
+Eight seconds, 16:9. Same student, light blue overshirt and charcoal backpack, seated on a campus library bench. Start tight on their hand lifting a phone, then cut or rack focus to their face as they see a promising way to find the wallet. The display is out of focus, angled away and never readable. No webpage, screen graphics, brand logos, composited text or fake UI. Hold the last two seconds as a motion-matched bridge into the real browser recording of Campus Lost & Found. Gentle cream and navy palette, 50 mm lens, controlled handheld movement.
+
+04 — REUNION AT THE CAMPUS DESK | Before the 01:22 end card
+Eight seconds, 16:9. Same student visits a fictional campus help desk with warm sunlight across a pale wood counter. A staff member returns the navy zip wallet with a small relieved smile. Include a centered insert of the wallet changing hands and a natural reaction from the student. Focus on a believable object return with no visible ID, codes, facility logos or personal information. No screens or text. Premium documentary grade, calm gimbal movement, optically plausible hands and wallet throughout.
+
+05 — UNDERWATER LIGHT TRANSITION | Between screen chapters
+Eight seconds, 16:9. Atmospheric slow glide a few meters underwater, moving through a nearly clear stream of pale cyan bubbles and narrow caustic beams. Color moves from turquoise near the top to inky midnight at the edges with restrained violet highlights. Soft particulate depth and an increasing veil of light create a natural dissolve point in the middle. No fish, cartoon, typography, app screens, logos or people. Keep exposure restrained and movement cinematic. This is supplemental atmosphere. Use the original animated fish and water from the actual website wherever they are shown in the promo.

@@ -1,0 +1,145 @@
+{
+  "dependencyAudits": {
+    "full": {
+      "high": 4,
+      "other": 0
+    },
+    "omitDev": {
+      "high": 4,
+      "other": 0
+    },
+    "productionTreePath": "@prisma/client optional peer -> prisma -> @prisma/config -> deepmerge-ts and effect",
+    "advisories": [
+      {
+        "package": "deepmerge-ts",
+        "version": "7.1.5",
+        "id": "GHSA-ggr8-5vv4-36mx",
+        "cve": "CVE-2026-40345"
+      },
+      {
+        "package": "effect",
+        "version": "3.21.0",
+        "id": "GHSA-7589-6fvf-x4pw",
+        "cve": "CVE-2026-121707"
+      }
+    ],
+    "localStandalone": {
+      "included": [
+        "@prisma/client",
+        ".prisma/client"
+      ],
+      "absent": [
+        "prisma",
+        "@prisma/config",
+        "deepmerge-ts",
+        "effect"
+      ]
+    }
+  },
+  "dockerSyntheticContext": {
+    "dockerVersion": "29.4.0",
+    "includedMarkers": [
+      ".data/synthetic-sqlite-marker",
+      "data/uploads/synthetic-upload-marker",
+      ".restore-backups/synthetic-backup-marker"
+    ],
+    "excludedMarkers": [
+      ".env.local"
+    ],
+    "context": "Synthetic fixture using project .dockerignore, network disabled"
+  },
+  "sqliteSyntheticRestore": {
+    "idempotentMigration": true,
+    "freshAccountCount": 0,
+    "databaseIntegrity": "ok",
+    "pairedUploadChecksumMatched": true,
+    "durableApplicationTables": 22,
+    "foreignKeys": 0
+  },
+  "baselineHeaders": [
+    {
+      "server": "standalone",
+      "path": "/",
+      "status": 200,
+      "presentHeaders": [],
+      "checkedHeaders": [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "strict-transport-security"
+      ]
+    },
+    {
+      "server": "standalone",
+      "path": "/api/catalogs",
+      "status": 200,
+      "presentHeaders": [],
+      "checkedHeaders": [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "strict-transport-security"
+      ]
+    },
+    {
+      "server": "standalone",
+      "path": "/api/auth/me",
+      "status": 200,
+      "presentHeaders": [],
+      "checkedHeaders": [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "strict-transport-security"
+      ]
+    },
+    {
+      "server": "development",
+      "path": "/",
+      "status": 200,
+      "presentHeaders": [],
+      "checkedHeaders": [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "strict-transport-security"
+      ]
+    },
+    {
+      "server": "development",
+      "path": "/api/catalogs",
+      "status": 200,
+      "presentHeaders": [],
+      "checkedHeaders": [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "strict-transport-security"
+      ]
+    },
+    {
+      "server": "development",
+      "path": "/api/auth/me",
+      "status": 200,
+      "presentHeaders": [],
+      "checkedHeaders": [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "strict-transport-security"
+      ]
+    }
+  ]
+}

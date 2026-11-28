@@ -1,0 +1,376 @@
+[
+  {
+    "source": "browser-functional",
+    "name": "Home navigation CTA and expected board heading",
+    "status": "passed",
+    "ms": 4695,
+    "evidence": {
+      "destination": "/browse"
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Route /about lands on /how-it-works",
+    "status": "passed",
+    "ms": 507,
+    "evidence": {
+      "status": 200
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Route /admin lands on /manage",
+    "status": "passed",
+    "ms": 1723,
+    "evidence": {
+      "status": 200
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Route /claims lands on /dashboard",
+    "status": "passed",
+    "ms": 2624,
+    "evidence": {
+      "status": 200
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Route /create-account lands on /signup",
+    "status": "passed",
+    "ms": 638,
+    "evidence": {
+      "status": 200
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Route /qa-guaranteed-page-not-found lands on /qa-guaranteed-page-not-found",
+    "status": "passed",
+    "ms": 94,
+    "evidence": {
+      "status": 404
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /browse",
+    "status": "passed",
+    "ms": 2923
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /report/lost",
+    "status": "passed",
+    "ms": 2990
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /report/found",
+    "status": "passed",
+    "ms": 2883
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /dashboard",
+    "status": "passed",
+    "ms": 2299
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /how-it-works",
+    "status": "passed",
+    "ms": 2163
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /help",
+    "status": "passed",
+    "ms": 3320
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /signup",
+    "status": "passed",
+    "ms": 2394
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /browse?sort=newest",
+    "status": "passed",
+    "ms": 2955
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /claims",
+    "status": "passed",
+    "ms": 2333
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /about",
+    "status": "passed",
+    "ms": 2279
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /create-account",
+    "status": "passed",
+    "ms": 2359
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /sign-in",
+    "status": "passed",
+    "ms": 2216
+  },
+  {
+    "source": "browser-functional",
+    "name": "Rendered header/footer link /help?tab=privacy",
+    "status": "passed",
+    "ms": 3658
+  },
+  {
+    "source": "browser-functional",
+    "name": "Search seeded item title; show and recover from empty board",
+    "status": "passed",
+    "ms": 1990
+  },
+  {
+    "source": "browser-functional",
+    "name": "Board category, type, building, timeframe, sort and reset",
+    "status": "passed",
+    "ms": 4172
+  },
+  {
+    "source": "browser-functional",
+    "name": "Open list view, preview, close and open item detail",
+    "status": "passed",
+    "ms": 1833,
+    "evidence": {
+      "developmentDetailBug": true
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Browse pagination next/previous changes visible page",
+    "status": "passed",
+    "ms": 1409
+  },
+  {
+    "source": "browser-functional",
+    "name": "Embedded map and campus building selector",
+    "status": "passed",
+    "ms": 2211
+  },
+  {
+    "source": "browser-functional",
+    "name": "Campus map renders, keyboard selects building and toggles heatmap",
+    "status": "passed",
+    "ms": 1454
+  },
+  {
+    "source": "browser-functional",
+    "name": "Track seeded reference and unknown synthetic reference",
+    "status": "passed",
+    "ms": 1559
+  },
+  {
+    "source": "browser-functional",
+    "name": "FAQ filters, collapses, and opens privacy, safety and contact",
+    "status": "passed",
+    "ms": 728
+  },
+  {
+    "source": "browser-functional",
+    "name": "Touch opens menu, navigates and closes menu",
+    "status": "passed",
+    "ms": 1347
+  },
+  {
+    "source": "browser-functional",
+    "name": "Landscape mobile menu actions are reachable by touch",
+    "status": "failed",
+    "ms": 652,
+    "error": "mobile-landscape-menu-844x390.png {\"y\":482,\"bottom\":536,\"height\":390,\"navScroll\":536,\"targetHeight\":390,\"overflowY\":\"visible\",\"reachable\":false}"
+  },
+  {
+    "source": "browser-functional",
+    "name": "Quick palette filtering and keyboard-confirmed navigation",
+    "status": "passed",
+    "ms": 1402
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "Help tabs support ArrowRight and a single tab stop",
+    "status": "failed",
+    "ms": 559,
+    "error": "{\"active\":\"Instant FAQ\",\"tabs\":[[\"Instant FAQ\",0],[\"Privacy & DPDP\",0],[\"Safety & Desk Hours\",0],[\"Contact Desk\",0]]}\n+ actual - expected\n\n+ 'Instant FAQ'\n- 'Privacy & DPDP'\n"
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "Mobile menu Escape closes overlay",
+    "status": "failed",
+    "ms": 583,
+    "error": "menu still visible after Escape\n\ntrue !== false\n"
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "Mobile menu never sends sequential focus behind fullscreen overlay",
+    "status": "failed",
+    "ms": 667,
+    "error": "mobile-menu-focus-behind.png [{\"text\":\"Home\",\"href\":\"/\",\"behind\":true},{\"text\":\"Instant FAQ\",\"href\":null,\"behind\":true},{\"text\":\"Privacy & DPDP\",\"href\":null,\"behind\":true},{\"text\":\"Safety & Desk Hours\",\"href\":null,\"behind\":true},{\"text\":\"Contact Desk\",\"href\":null,\"behind\":true},{\"text\":\"\",\"href\":null,\"behind\":true},{\"text\":\"What makes a verification clue strong?\",\"href\":null,\"behind\":true}]"
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "Keyboard users can open the photo file picker",
+    "status": "failed",
+    "ms": 755,
+    "error": "report-photo-picker-no-keyboard.png {\"display\":\"none\",\"tabIndex\":0,\"wrapper\":\"LABEL\",\"wrapperTabIndex\":-1,\"buttons\":0}"
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "Preview dialog is named and Escape returns focus to opener",
+    "status": "passed",
+    "ms": 1460
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "Quick command dialog has its own correct accessible name on Browse",
+    "status": "failed",
+    "ms": 1390,
+    "error": "browse-quick-palette-wrong-dialog-name.png {\"snapshot\":\"- dialog \\\"Item Quick Preview\\\":\",\"ids\":[\"Item Quick Preview\",\"Quick Command Palette\",\"Keyboard Shortcuts\"]}"
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "Keyboard focus has a visible outline",
+    "status": "passed",
+    "ms": 654
+  },
+  {
+    "source": "browser-manual-accessibility",
+    "name": "There is a way to bypass repeated navigation early in keyboard order",
+    "status": "passed",
+    "ms": 669,
+    "evidence": {
+      "earlySkipLink": false,
+      "firstFocusable": [
+        "Campus Lost & Found",
+        "Home",
+        "Browse items",
+        "Report lost",
+        "Report found",
+        "My claims",
+        "About",
+        "Sign in"
+      ],
+      "mainLandmarks": 1
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Signup required validation, password reveal and synthetic registration",
+    "status": "passed",
+    "ms": 10135
+  },
+  {
+    "source": "browser-functional",
+    "name": "Student session shows restricted management state",
+    "status": "passed",
+    "ms": 10076
+  },
+  {
+    "source": "browser-functional",
+    "name": "Edit student profile and persist after reload",
+    "status": "failed",
+    "ms": 9081,
+    "error": "PATCH returned 500, browser showed update failed, reloaded name was saved"
+  },
+  {
+    "source": "browser-functional",
+    "name": "Notifications opens a named inbox and shows empty state",
+    "status": "passed",
+    "ms": 1689
+  },
+  {
+    "source": "browser-functional",
+    "name": "Synthetic ID photo publication and listing navigation in development",
+    "status": "failed",
+    "ms": 10447,
+    "error": "Crop, remove, reattach and publication succeeded. Opening the published listing hit the existing development detail abort."
+  },
+  {
+    "source": "browser-functional",
+    "name": "Student submits synthetic ownership claim on seeded found report",
+    "status": "blocked",
+    "ms": 10540,
+    "error": "Development item detail failed before the claim UI mounted. The API claim and production item-detail UI were covered separately."
+  },
+  {
+    "source": "browser-functional",
+    "name": "Mobile student logs out and dashboard requires sign-in again",
+    "status": "passed",
+    "ms": 1746
+  },
+  {
+    "source": "browser-functional",
+    "name": "Invalid password error then valid sign-in with intended route",
+    "status": "failed",
+    "ms": 1464,
+    "error": "Valid seed sign-in HTTP 500 and UI message The request could not be completed."
+  },
+  {
+    "source": "browser-functional",
+    "name": "Management tabs render with role on an isolated synthetic signup session",
+    "status": "passed",
+    "ms": 1896,
+    "evidence": {
+      "tabs": [
+        " Overview & Analytics",
+        " Submissions Inbox",
+        " Operations & Claims",
+        " People & Roles",
+        " Privacy Controls",
+        " Audit Log"
+      ],
+      "promotedSyntheticRoleFixture": true
+    }
+  },
+  {
+    "source": "browser-functional",
+    "name": "Admin opens seeded submission drawer, closes, and exports CSV",
+    "status": "passed",
+    "ms": 1951
+  },
+  {
+    "source": "browser-targeted",
+    "name": "Shared browser logout clears report drafts between users",
+    "status": "failed",
+    "ms": 3695,
+    "error": "shared-browser-synthetic-report-draft.png: preceding synthetic title and description repopulated for account 2; private clue field blank=true"
+  },
+  {
+    "source": "browser-targeted",
+    "name": "Offline report submission retains form and retry reaches server",
+    "status": "passed",
+    "ms": 1328,
+    "evidence": {
+      "errorText": "Failed to fetch",
+      "status": 201,
+      "controlsPreserved": true,
+      "screenshot": "report-offline-error-retained-draft.png"
+    }
+  },
+  {
+    "source": "browser-targeted",
+    "name": "Browser uploaded synthetic photo decodes after publication",
+    "status": "passed",
+    "ms": 53,
+    "evidence": {
+      "contentType": "image/webp",
+      "width": 48,
+      "height": 32
+    }
+  }
+]

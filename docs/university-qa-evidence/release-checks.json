@@ -1,0 +1,217 @@
+{
+  "Repository tooling and existing integration": [
+    {
+      "name": "Vitest: grants granular least-privilege capabilities per role",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest: masks private verification secrets and emails by role and reveal flag",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest: rejects illegal item and claim transitions",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest: identifies expired items past retention days cleanly",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest: keeps claim approval, pickup and disposal in their dedicated workflows",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest: scores matching lost and found pairs strongly while preserving low overlap on unrelated items",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest: enforces DPDP consent and minor guardian rules on signup and reason on unmask",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest: generates sanitized CSV, OOXML XLSX zip, and ISO PDF buffers",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Intro readiness resolves",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Intro readiness rejects",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Intro readiness times out",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Unmount clears intro timers",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Empty catalogue parses",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Catalogue filters unsupported members",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Null catalogue rejects",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Array catalogue rejects",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Null categories reject",
+      "status": "passed"
+    },
+    {
+      "name": "Startup: Missing locations reject",
+      "status": "passed"
+    },
+    {
+      "name": "npm run lint",
+      "status": "passed"
+    },
+    {
+      "name": "npm run typecheck",
+      "status": "passed"
+    },
+    {
+      "name": "npm run build",
+      "status": "passed"
+    },
+    {
+      "name": "Existing isolated integration suite",
+      "status": "failed",
+      "observed": "Valid admin login HTTP 500; fail-fast suite stopped"
+    }
+  ],
+  "Standalone startup and authentication": [
+    {
+      "name": "Production registration issues a session",
+      "status": "passed",
+      "observed": "201 with session cookie"
+    },
+    {
+      "name": "Production registered session resolves",
+      "status": "passed",
+      "observed": "200, current user available"
+    },
+    {
+      "name": "Production logout invalidates the session",
+      "status": "passed",
+      "observed": "200, prior cookie resolves to no user"
+    },
+    {
+      "name": "Production valid login issues a session",
+      "status": "failed",
+      "observed": "500, no cookie"
+    },
+    {
+      "name": "Production wrong password returns 401",
+      "status": "passed",
+      "observed": "401, no cookie"
+    },
+    {
+      "name": "Clean standalone homepage responds",
+      "status": "passed",
+      "observed": "200"
+    },
+    {
+      "name": "Clean standalone responds with ready data for /api/catalogs",
+      "status": "failed",
+      "observed": "503 without schema, 200 once initialized"
+    },
+    {
+      "name": "Clean standalone responds with ready data for /api/items",
+      "status": "failed",
+      "observed": "503 without schema, 200 once initialized"
+    },
+    {
+      "name": "Clean standalone responds with ready data for /api/public/stats",
+      "status": "failed",
+      "observed": "503 without schema, 200 once initialized"
+    }
+  ],
+  "3D and motion": [
+    {
+      "name": "Normal home renders WebGL and receives both GLBs and the HDR",
+      "status": "passed"
+    },
+    {
+      "name": "No Three.js material deprecation emitted",
+      "status": "failed",
+      "observed": "iridescenceThicknessRange warning"
+    },
+    {
+      "name": "No embedded texture loading error in sampled Chrome scenes",
+      "status": "passed"
+    },
+    {
+      "name": "Reduced motion pauses video and stops idle drawing",
+      "status": "passed"
+    },
+    {
+      "name": "Reduced motion avoids a full decorative scrub download",
+      "status": "failed",
+      "observed": "11.02 MB range transfer completed"
+    },
+    {
+      "name": "Home provides usable no-WebGL navigation",
+      "status": "passed"
+    },
+    {
+      "name": "Campus map provides building list without WebGL",
+      "status": "passed"
+    },
+    {
+      "name": "Three same-document home/Browse cycles remove and restore a single canvas",
+      "status": "passed"
+    },
+    {
+      "name": "Early development navigation avoids full Fast Refresh reload",
+      "status": "failed",
+      "observed": "One server log warning, precise trigger unverified"
+    }
+  ],
+  "Security and packaging": [
+    {
+      "name": "Full dependency audit has no highs",
+      "status": "failed",
+      "observed": "Four high package entries"
+    },
+    {
+      "name": "Runtime dependency audit has no highs",
+      "status": "failed",
+      "observed": "Four high package entries"
+    },
+    {
+      "name": "Built standalone artifact excludes the advisory chain",
+      "status": "passed"
+    },
+    {
+      "name": "Local app returns baseline hardening headers",
+      "status": "failed",
+      "observed": "None of the six checked headers in the sampled responses; edge controls unverified"
+    },
+    {
+      "name": "Docker build context excludes writable DB, uploads and backup locations",
+      "status": "failed",
+      "observed": "All three synthetic marker classes copied"
+    }
+  ],
+  "Synthetic recovery": [
+    {
+      "name": "Migration bootstrap is idempotent on a fresh fixture",
+      "status": "passed"
+    },
+    {
+      "name": "SQLite online copy reopens, counts match and synthetic paired upload checksum matches",
+      "status": "passed"
+    }
+  ]
+}

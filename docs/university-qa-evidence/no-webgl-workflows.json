@@ -1,0 +1,13 @@
+{
+  "home": {
+    "canvas": 0,
+    "heading": true,
+    "boardClickReached": true
+  },
+  "map": {
+    "canvas": 0,
+    "heading": "Explore lost & found across campus.",
+    "fallbackLine": "The interactive map is unavailable in this browser. Use the building buttons to view reports.",
+    "buildingListVisible": true
+  }
+}

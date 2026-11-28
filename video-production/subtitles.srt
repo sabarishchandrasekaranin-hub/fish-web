@@ -1,0 +1,75 @@
+1
+00:00:00,610 --> 00:00:05,350
+Every day, valuable belongings go missing across university campuses.
+
+2
+00:00:05,410 --> 00:00:07,871
+Finding them shouldn’t be complicated.
+
+3
+00:00:08,110 --> 00:00:10,595
+Introducing Campus Lost & Found.
+
+4
+00:00:11,310 --> 00:00:14,607
+A simpler way for your campus to recover what matters.
+
+5
+00:00:17,210 --> 00:00:19,285
+Report a lost or found item.
+
+6
+00:00:20,210 --> 00:00:24,403
+Describe it, add a photo, and select a campus location.
+
+7
+00:00:25,210 --> 00:00:27,894
+Your report gets a reference you can follow.
+
+8
+00:00:30,260 --> 00:00:32,131
+Explore the campus board.
+
+9
+00:00:33,060 --> 00:00:36,824
+Search by keyword and filter by category or location.
+
+10
+00:00:39,160 --> 00:00:41,148
+Find the details that matter.
+
+11
+00:00:42,210 --> 00:00:45,267
+Discover possible matches between reports.
+
+12
+00:00:46,310 --> 00:00:51,139
+Think an item is yours? Submit a claim with private ownership details.
+
+13
+00:00:54,310 --> 00:00:57,310
+Follow your claim through the tracking timeline.
+
+14
+00:00:58,510 --> 00:01:02,055
+See updates and in-app notifications in your dashboard.
+
+15
+00:01:05,260 --> 00:01:08,975
+Campus staff can review submissions and verify ownership.
+
+16
+00:01:11,160 --> 00:01:13,943
+Then they can arrange a supervised handover.
+
+17
+00:01:18,360 --> 00:01:20,559
+Less searching. More finding.
+
+18
+00:01:22,010 --> 00:01:23,725
+Campus Lost & Found.
+
+19
+00:01:25,260 --> 00:01:27,680
+Reconnecting people with what matters.

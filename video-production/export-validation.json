@@ -1,0 +1,36 @@
+[
+  {
+    "file": "Campus-Lost-and-Found-Promo.mp4",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "durationSeconds": 90,
+    "fps": 60,
+    "contiguousDecodedFrames": 5400,
+    "blackIntervalsOver140ms": 0,
+    "captionCues": 19,
+    "audioHz": 48000,
+    "audioChannels": 2,
+    "integratedLoudnessLUFS": -16.4,
+    "truePeakDBFS": -3.9,
+    "silencesOverOneSecond": []
+  },
+  {
+    "file": "Campus-Lost-and-Found-Vertical.mp4",
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "durationSeconds": 90,
+    "fps": 60,
+    "contiguousDecodedFrames": 5400,
+    "blackIntervalsOver140ms": 0,
+    "captionCues": 19,
+    "audioHz": 48000,
+    "audioChannels": 2,
+    "integratedLoudnessLUFS": -16.4,
+    "truePeakDBFS": -3.9,
+    "silencesOverOneSecond": []
+  }
+]

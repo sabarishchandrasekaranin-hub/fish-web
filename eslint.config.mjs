@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Temporary integration app & static third-party worker vendor file:
+    ".campus-workflow-test-*/**",
+    "public/vendor/**",
+    "video-production/**",
   ]),
 ]);
 

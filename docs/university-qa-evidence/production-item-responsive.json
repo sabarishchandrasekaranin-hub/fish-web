@@ -1,0 +1,141 @@
+[
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 320x568",
+    "status": "failed",
+    "ms": 3935,
+    "error": "production-item-clipped-320x568.png {\"width\":320,\"scrollWidth\":320,\"clipped\":[{\"text\":\"Open navigation\",\"left\":300,\"right\":329}]}"
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 375x667",
+    "status": "passed",
+    "ms": 174,
+    "evidence": {
+      "width": 375,
+      "scrollWidth": 375,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 390x844",
+    "status": "passed",
+    "ms": 246,
+    "evidence": {
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 430x932",
+    "status": "passed",
+    "ms": 162,
+    "evidence": {
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 768x1024",
+    "status": "passed",
+    "ms": 384,
+    "evidence": {
+      "width": 768,
+      "scrollWidth": 768,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 1024x768",
+    "status": "passed",
+    "ms": 199,
+    "evidence": {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 1280x800",
+    "status": "passed",
+    "ms": 274,
+    "evidence": {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 1440x900",
+    "status": "passed",
+    "ms": 195,
+    "evidence": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 1920x1080",
+    "status": "passed",
+    "ms": 1429,
+    "evidence": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 2560x1440",
+    "status": "passed",
+    "ms": 436,
+    "evidence": {
+      "width": 2560,
+      "scrollWidth": 2560,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 667x375",
+    "status": "passed",
+    "ms": 285,
+    "evidence": {
+      "width": 667,
+      "scrollWidth": 667,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 844x390",
+    "status": "passed",
+    "ms": 173,
+    "evidence": {
+      "width": 844,
+      "scrollWidth": 844,
+      "clipped": []
+    }
+  },
+  {
+    "source": "browser-cross-check",
+    "name": "Production item detail 932x430",
+    "status": "passed",
+    "ms": 173,
+    "evidence": {
+      "width": 932,
+      "scrollWidth": 932,
+      "clipped": []
+    }
+  }
+]

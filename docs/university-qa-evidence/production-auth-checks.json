@@ -1,0 +1,33 @@
+[
+  {
+    "test": "Registration issues a session",
+    "expected": 201,
+    "observed": 201,
+    "sessionHeader": true
+  },
+  {
+    "test": "Session resolves before logout",
+    "expected": 200,
+    "observed": 200,
+    "userPresent": true
+  },
+  {
+    "test": "Logout clears session",
+    "expected": 200,
+    "observed": 200,
+    "oldSessionResolves": false
+  },
+  {
+    "test": "Valid sign-in issues a new session",
+    "expected": 200,
+    "observed": 500,
+    "sessionHeader": false,
+    "message": "The request could not be completed."
+  },
+  {
+    "test": "Wrong password rejected",
+    "expected": 401,
+    "observed": 401,
+    "sessionHeader": false
+  }
+]

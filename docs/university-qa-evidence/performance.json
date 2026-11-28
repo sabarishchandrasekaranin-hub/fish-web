@@ -1,0 +1,1029 @@
+{
+  "browser": "158.0.8127.88",
+  "gpu": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 27.2.1 (Build 26B131))",
+    "webgl": "enabled",
+    "deviceCount": 1
+  },
+  "runs": [
+    {
+      "name": "normal-home",
+      "base": "http://127.0.0.1:3218",
+      "path": "/",
+      "issues": [
+        "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\"."
+      ],
+      "failed": [
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        },
+        {
+          "path": "/media/water-scrub-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 215362,
+          "finishedEncoded": 215646
+        },
+        {
+          "path": "/media/underwater-loop-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 223224,
+          "finishedEncoded": 223508
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2516815
+        },
+        {
+          "path": "/media/water-scrub.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 11017028,
+          "finishedEncoded": 11017369
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 26447,
+          "finishedEncoded": 26789
+        },
+        {
+          "path": "/sites/peachweb/environment.hdr",
+          "type": "Fetch",
+          "status": 200,
+          "declared": 26068,
+          "finishedEncoded": 26364
+        },
+        {
+          "path": "/sites/peachweb/fish.glb",
+          "type": "Fetch",
+          "status": 200,
+          "finishedEncoded": 481021
+        },
+        {
+          "path": "/sites/peachweb/jellyfish.glb",
+          "type": "Fetch",
+          "status": 200,
+          "finishedEncoded": 954259
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 515,
+      "introHiddenMs": 590,
+      "firstDrawWaitMs": 750,
+      "scene": {
+        "sceneCanvases": 1,
+        "headingVisible": true,
+        "backgroundLayers": 3,
+        "playingVideos": 0,
+        "created": 1,
+        "lost": 0,
+        "draws": 1218,
+        "idleDraws": 1120,
+        "rafFrames": 80,
+        "rafElapsedMs": 1309,
+        "rafP95Ms": 16.8
+      },
+      "metrics": {
+        "lcp": {
+          "start": 2000
+        },
+        "cls": 0.016408073276681992,
+        "interactionEventMax": null,
+        "interactionEvents": [],
+        "longTasks": 4,
+        "longTaskMax": 1432
+      },
+      "timing": {
+        "responseStart": 473,
+        "domContentLoaded": 504,
+        "load": 579
+      },
+      "heapBytes": 15546656,
+      "network": {
+        "jsRequests": 15,
+        "jsEncodedComplete": 436648,
+        "doneEncoded": 13481389,
+        "pendingResponses": 1,
+        "imageResponses": [
+          {
+            "path": "/images/items/electronics.svg",
+            "status": 200,
+            "encoded": 1262
+          },
+          {
+            "path": "/images/items/accessories.svg",
+            "status": 200,
+            "encoded": 1229
+          },
+          {
+            "path": "/images/items/outerwear.svg",
+            "status": 200,
+            "encoded": 1189
+          },
+          {
+            "path": "/media/water-scrub-poster.jpg",
+            "status": 200,
+            "encoded": 215646
+          },
+          {
+            "path": "/media/underwater-loop-poster.jpg",
+            "status": 200,
+            "encoded": 223508
+          }
+        ]
+      },
+      "remount": [
+        {
+          "canvas": 1,
+          "heap": 12579944
+        },
+        {
+          "off": {
+            "canvas": 0,
+            "heap": 8429104
+          },
+          "home": {
+            "canvas": 1,
+            "heap": 13194792
+          },
+          "additionalDocuments": 0
+        },
+        {
+          "off": {
+            "canvas": 0,
+            "heap": 8932904
+          },
+          "home": {
+            "canvas": 1,
+            "heap": 13503376
+          },
+          "additionalDocuments": 0
+        },
+        {
+          "off": {
+            "canvas": 0,
+            "heap": 9275876
+          },
+          "home": {
+            "canvas": 1,
+            "heap": 13668548
+          },
+          "additionalDocuments": 0
+        }
+      ]
+    },
+    {
+      "name": "normal-browse",
+      "base": "http://127.0.0.1:3218",
+      "path": "/browse",
+      "issues": [],
+      "failed": [],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 24,
+      "metrics": {
+        "lcp": {
+          "start": 592,
+          "tag": "IMG"
+        },
+        "cls": 0.007803885352366255,
+        "interactionEventMax": 48,
+        "interactionEvents": [
+          {
+            "name": "keydown",
+            "id": 4811,
+            "duration": 24
+          },
+          {
+            "name": "keyup",
+            "id": 4811,
+            "duration": 24
+          },
+          {
+            "name": "keydown",
+            "id": 4818,
+            "duration": 16
+          },
+          {
+            "name": "keypress",
+            "id": 4818,
+            "duration": 16
+          },
+          {
+            "name": "pointerdown",
+            "id": 4825,
+            "duration": 48
+          },
+          {
+            "name": "pointerup",
+            "id": 4825,
+            "duration": 48
+          },
+          {
+            "name": "click",
+            "id": 4825,
+            "duration": 48
+          }
+        ],
+        "longTasks": 0,
+        "longTaskMax": 0
+      },
+      "timing": {
+        "responseStart": 5,
+        "domContentLoaded": 17,
+        "load": 40
+      },
+      "heapBytes": 7545460,
+      "network": {
+        "jsRequests": 11,
+        "jsEncodedComplete": 190461,
+        "doneEncoded": 304032,
+        "pendingResponses": 0,
+        "imageResponses": [
+          {
+            "path": "/images/items/electronics.svg",
+            "status": 200,
+            "encoded": 1262
+          },
+          {
+            "path": "/images/items/accessories.svg",
+            "status": 200,
+            "encoded": 1229
+          },
+          {
+            "path": "/images/items/outerwear.svg",
+            "status": 200,
+            "encoded": 1189
+          },
+          {
+            "path": "/images/items/keys.svg",
+            "status": 200,
+            "encoded": 1271
+          },
+          {
+            "path": "/images/items/bags.svg",
+            "status": 200,
+            "encoded": 1282
+          },
+          {
+            "path": "/images/items/keys.svg",
+            "status": 200,
+            "encoded": 1271
+          },
+          {
+            "path": "/images/items/bags.svg",
+            "status": 200,
+            "encoded": 1282
+          }
+        ]
+      }
+    },
+    {
+      "name": "normal-map",
+      "base": "http://127.0.0.1:3218",
+      "path": "/map",
+      "issues": [],
+      "failed": [],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 24,
+      "metrics": {
+        "lcp": {
+          "start": 76,
+          "tag": "H1"
+        },
+        "cls": 0.028299310378086417,
+        "interactionEventMax": null,
+        "interactionEvents": [],
+        "longTasks": 2,
+        "longTaskMax": 472
+      },
+      "timing": {
+        "responseStart": 7,
+        "domContentLoaded": 22,
+        "load": 45
+      },
+      "heapBytes": 9670976,
+      "network": {
+        "jsRequests": 14,
+        "jsEncodedComplete": 505884,
+        "doneEncoded": 620442,
+        "pendingResponses": 0,
+        "imageResponses": []
+      }
+    },
+    {
+      "name": "mobile-slow-home",
+      "base": "http://127.0.0.1:3218",
+      "path": "/",
+      "issues": [],
+      "failed": [
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        },
+        {
+          "path": "/media/water-scrub-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 215362,
+          "finishedEncoded": 215646
+        },
+        {
+          "path": "/media/underwater-loop-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 223224
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2516815
+        },
+        {
+          "path": "/media/water-scrub.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 11017028
+        },
+        {
+          "path": "/sites/peachweb/environment.hdr",
+          "type": "Fetch",
+          "status": 200,
+          "declared": 26068,
+          "finishedEncoded": 26364
+        },
+        {
+          "path": "/sites/peachweb/fish.glb",
+          "type": "Fetch",
+          "status": 200
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 26447,
+          "finishedEncoded": 26789
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2484047
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 718,
+      "introHiddenMs": 750,
+      "firstDrawWaitMs": 3825,
+      "scene": {
+        "sceneCanvases": 1,
+        "headingVisible": true,
+        "backgroundLayers": 3,
+        "playingVideos": 0,
+        "created": 1,
+        "lost": 0,
+        "draws": 46,
+        "idleDraws": 0,
+        "rafFrames": 79,
+        "rafElapsedMs": 1310,
+        "rafP95Ms": 16.7
+      },
+      "metrics": {
+        "lcp": {
+          "start": 1672,
+          "tag": "H1"
+        },
+        "cls": 4.541030613830177e-05,
+        "interactionEventMax": null,
+        "interactionEvents": [],
+        "longTasks": 3,
+        "longTaskMax": 62
+      },
+      "timing": {
+        "responseStart": 154,
+        "domContentLoaded": 715,
+        "load": 1597
+      },
+      "heapBytes": 10390440,
+      "network": {
+        "jsRequests": 15,
+        "jsEncodedComplete": 436648,
+        "doneEncoded": 802814,
+        "pendingResponses": 5,
+        "imageResponses": [
+          {
+            "path": "/images/items/electronics.svg",
+            "status": 200,
+            "encoded": 1262
+          },
+          {
+            "path": "/media/water-scrub-poster.jpg",
+            "status": 200,
+            "encoded": 215646
+          },
+          {
+            "path": "/media/underwater-loop-poster.jpg",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-slow-browse",
+      "base": "http://127.0.0.1:3218",
+      "path": "/browse",
+      "issues": [],
+      "failed": [],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 644,
+      "metrics": {
+        "lcp": {
+          "start": 1716,
+          "tag": "P"
+        },
+        "cls": 0.009295559312545679,
+        "interactionEventMax": 48,
+        "interactionEvents": [
+          {
+            "name": "keydown",
+            "id": 279,
+            "duration": 16
+          },
+          {
+            "name": "keydown",
+            "id": 286,
+            "duration": 16
+          },
+          {
+            "name": "keypress",
+            "id": 286,
+            "duration": 16
+          },
+          {
+            "name": "pointerdown",
+            "id": 293,
+            "duration": 48
+          },
+          {
+            "name": "pointerup",
+            "id": 293,
+            "duration": 48
+          },
+          {
+            "name": "click",
+            "id": 293,
+            "duration": 48
+          }
+        ],
+        "longTasks": 1,
+        "longTaskMax": 57
+      },
+      "timing": {
+        "responseStart": 152,
+        "domContentLoaded": 641,
+        "load": 1642
+      },
+      "heapBytes": 7507900,
+      "network": {
+        "jsRequests": 11,
+        "jsEncodedComplete": 190461,
+        "doneEncoded": 293372,
+        "pendingResponses": 0,
+        "imageResponses": [
+          {
+            "path": "/images/items/electronics.svg",
+            "status": 200,
+            "encoded": 1262
+          },
+          {
+            "path": "/images/items/accessories.svg",
+            "status": 200,
+            "encoded": 1229
+          },
+          {
+            "path": "/images/items/outerwear.svg",
+            "status": 200,
+            "encoded": 1189
+          }
+        ]
+      }
+    },
+    {
+      "name": "reduced-home",
+      "base": "http://127.0.0.1:3218",
+      "path": "/",
+      "issues": [
+        "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\"."
+      ],
+      "failed": [
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        },
+        {
+          "path": "/media/underwater-loop-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 223224,
+          "finishedEncoded": 223508
+        },
+        {
+          "path": "/media/water-scrub-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 215362,
+          "finishedEncoded": 215646
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2516815
+        },
+        {
+          "path": "/media/water-scrub.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 11017028,
+          "finishedEncoded": 11017369
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 26447,
+          "finishedEncoded": 26789
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2451279
+        },
+        {
+          "path": "/sites/peachweb/environment.hdr",
+          "type": "Fetch",
+          "status": 200,
+          "declared": 26068,
+          "finishedEncoded": 26364
+        },
+        {
+          "path": "/sites/peachweb/fish.glb",
+          "type": "Fetch",
+          "status": 200,
+          "finishedEncoded": 481021
+        },
+        {
+          "path": "/sites/peachweb/jellyfish.glb",
+          "type": "Fetch",
+          "status": 200,
+          "finishedEncoded": 954259
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 66,
+      "introHiddenMs": 113,
+      "firstDrawWaitMs": 227,
+      "scene": {
+        "sceneCanvases": 1,
+        "headingVisible": true,
+        "backgroundLayers": 3,
+        "playingVideos": 0,
+        "created": 1,
+        "lost": 0,
+        "draws": 90,
+        "idleDraws": 0,
+        "rafFrames": 79,
+        "rafElapsedMs": 1305,
+        "rafP95Ms": 16.7
+      },
+      "metrics": {
+        "lcp": {
+          "start": 76,
+          "tag": "H1"
+        },
+        "cls": 0.019325931125217015,
+        "interactionEventMax": null,
+        "interactionEvents": [],
+        "longTasks": 1,
+        "longTaskMax": 179
+      },
+      "timing": {
+        "responseStart": 11,
+        "domContentLoaded": 50,
+        "load": 86
+      },
+      "heapBytes": 15667368,
+      "network": {
+        "jsRequests": 15,
+        "jsEncodedComplete": 436648,
+        "doneEncoded": 13481389,
+        "pendingResponses": 2,
+        "imageResponses": [
+          {
+            "path": "/images/items/outerwear.svg",
+            "status": 200,
+            "encoded": 1189
+          },
+          {
+            "path": "/images/items/electronics.svg",
+            "status": 200,
+            "encoded": 1262
+          },
+          {
+            "path": "/images/items/accessories.svg",
+            "status": 200,
+            "encoded": 1229
+          },
+          {
+            "path": "/media/underwater-loop-poster.jpg",
+            "status": 200,
+            "encoded": 223508
+          },
+          {
+            "path": "/media/water-scrub-poster.jpg",
+            "status": 200,
+            "encoded": 215646
+          }
+        ]
+      }
+    },
+    {
+      "name": "dev-cold-home",
+      "base": "http://127.0.0.1:3217",
+      "path": "/",
+      "issues": [
+        "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\"."
+      ],
+      "failed": [
+        {
+          "path": "/api/auth/me",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/api/items",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/api/public/stats",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        },
+        {
+          "path": "/media/water-scrub-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 215362,
+          "finishedEncoded": 215646
+        },
+        {
+          "path": "/media/underwater-loop-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 223224,
+          "finishedEncoded": 223508
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2516815
+        },
+        {
+          "path": "/media/water-scrub.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 11017028,
+          "finishedEncoded": 11017369
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 26447,
+          "finishedEncoded": 26789
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2385743
+        },
+        {
+          "path": "/sites/peachweb/environment.hdr",
+          "type": "Fetch",
+          "status": 200,
+          "declared": 26068,
+          "finishedEncoded": 26364
+        },
+        {
+          "path": "/sites/peachweb/fish.glb",
+          "type": "Fetch",
+          "status": 200,
+          "finishedEncoded": 481021
+        },
+        {
+          "path": "/sites/peachweb/jellyfish.glb",
+          "type": "Fetch",
+          "status": 200,
+          "finishedEncoded": 954259
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 75,
+      "introHiddenMs": 132,
+      "firstDrawWaitMs": 822,
+      "scene": {
+        "sceneCanvases": 1,
+        "headingVisible": true,
+        "backgroundLayers": 3,
+        "playingVideos": 0,
+        "created": 2,
+        "lost": 0,
+        "draws": 1658,
+        "idleDraws": 1106,
+        "rafFrames": 79,
+        "rafElapsedMs": 1310,
+        "rafP95Ms": 16.8
+      },
+      "metrics": {
+        "lcp": {
+          "start": 536,
+          "tag": "H1"
+        },
+        "cls": 0.016417504338603287,
+        "interactionEventMax": null,
+        "interactionEvents": [],
+        "longTasks": 2,
+        "longTaskMax": 169
+      },
+      "timing": {
+        "responseStart": 54,
+        "domContentLoaded": 73,
+        "load": 531
+      },
+      "heapBytes": 28077508,
+      "network": {
+        "jsRequests": 9,
+        "jsEncodedComplete": 5804155,
+        "doneEncoded": 18881359,
+        "pendingResponses": 2,
+        "imageResponses": [
+          {
+            "path": "/images/items/electronics.svg",
+            "status": 200,
+            "encoded": 1262
+          },
+          {
+            "path": "/images/items/outerwear.svg",
+            "status": 200,
+            "encoded": 1189
+          },
+          {
+            "path": "/images/items/accessories.svg",
+            "status": 200,
+            "encoded": 1229
+          },
+          {
+            "path": "/media/water-scrub-poster.jpg",
+            "status": 200,
+            "encoded": 215646
+          },
+          {
+            "path": "/media/underwater-loop-poster.jpg",
+            "status": 200,
+            "encoded": 223508
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-webgl-home",
+      "base": "http://127.0.0.1:3218",
+      "path": "/",
+      "issues": [
+        "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+        "THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."
+      ],
+      "failed": [
+        {
+          "path": "/media/underwater-loop.mp4",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "hotReload": [],
+      "assets": [
+        {
+          "path": "/sites/peachweb/fonts/inter-latin.woff2",
+          "type": "Font",
+          "status": 200,
+          "declared": 48256,
+          "finishedEncoded": 48538
+        },
+        {
+          "path": "/media/underwater-loop-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 223224,
+          "finishedEncoded": 223508
+        },
+        {
+          "path": "/media/water-scrub-poster.jpg",
+          "type": "Image",
+          "status": 200,
+          "declared": 215362,
+          "finishedEncoded": 215646
+        },
+        {
+          "path": "/media/water-scrub.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 11017028,
+          "finishedEncoded": 11017369
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 2516815
+        },
+        {
+          "path": "/media/underwater-loop.mp4",
+          "type": "Media",
+          "status": 206,
+          "declared": 26447,
+          "finishedEncoded": 26789
+        }
+      ],
+      "externalRequests": [],
+      "gotoDOMMs": 59,
+      "introHiddenMs": 99,
+      "scene": {
+        "sceneCanvases": 0,
+        "headingVisible": true,
+        "backgroundLayers": 3,
+        "playingVideos": 0,
+        "created": 0,
+        "lost": 0,
+        "draws": 0,
+        "idleDraws": 0,
+        "rafFrames": 79,
+        "rafElapsedMs": 1302,
+        "rafP95Ms": 16.7
+      },
+      "metrics": {
+        "lcp": {
+          "start": 1288,
+          "tag": "DIV"
+        },
+        "cls": 0.016408073276681992,
+        "interactionEventMax": null,
+        "interactionEvents": [],
+        "longTasks": 0,
+        "longTaskMax": 0
+      },
+      "timing": {
+        "responseStart": 14,
+        "domContentLoaded": 54,
+        "load": 68
+      },
+      "heapBytes": 7301272,
+      "network": {
+        "jsRequests": 15,
+        "jsEncodedComplete": 436648,
+        "doneEncoded": 12019745,
+        "pendingResponses": 1,
+        "imageResponses": [
+          {
+            "path": "/images/items/electronics.svg",
+            "status": 200,
+            "encoded": 1262
+          },
+          {
+            "path": "/images/items/outerwear.svg",
+            "status": 200,
+            "encoded": 1189
+          },
+          {
+            "path": "/images/items/accessories.svg",
+            "status": 200,
+            "encoded": 1229
+          },
+          {
+            "path": "/media/underwater-loop-poster.jpg",
+            "status": 200,
+            "encoded": 223508
+          },
+          {
+            "path": "/media/water-scrub-poster.jpg",
+            "status": 200,
+            "encoded": 215646
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2175 @@
+{
+  "scope": "Isolated loopback Next.js 16.4.6 webpack development instance, temporary seeded-at-start SQLite catalog only, synthetically authored workflow records, and disabled email delivery. Protected test users were assigned roles only inside the temporary SQLite fixture and used their legitimately issued signup session after credential login failed.",
+  "countMethod": "One nonredundant case per named final assertion or grouped functional scenario. The corrected ageing retest supersedes a harness expectation that incorrectly assumed disposed reports stay active. Setup, debugging passes and latency-only samples are excluded from case totals.",
+  "counts": {
+    "total": 135,
+    "passed": 113,
+    "failed": 22,
+    "skipped": 0,
+    "blocked": 0
+  },
+  "coverage": {
+    "routeFiles": 51,
+    "handlers": 67,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/admin/ageing",
+        "file": "src/app/api/admin/ageing/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-122"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/analytics",
+        "file": "src/app/api/admin/analytics/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-123"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/audit",
+        "file": "src/app/api/admin/audit/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-124"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/admin/catalogs/[type]/[catalogId]",
+        "file": "src/app/api/admin/catalogs/[type]/[catalogId]/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-115"
+        ],
+        "httpStatuses": [
+          500
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/catalogs",
+        "file": "src/app/api/admin/catalogs/route.ts",
+        "line": 9,
+        "testCases": [
+          "API-114"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/catalogs",
+        "file": "src/app/api/admin/catalogs/route.ts",
+        "line": 23,
+        "testCases": [
+          "API-113",
+          "API-117"
+        ],
+        "httpStatuses": [
+          500
+        ],
+        "requestObservations": 2
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/claims/[claimId]/review",
+        "file": "src/app/api/admin/claims/[claimId]/review/route.ts",
+        "line": 11,
+        "testCases": [
+          "API-069",
+          "API-073"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 2
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/claims",
+        "file": "src/app/api/admin/claims/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-070"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/custody",
+        "file": "src/app/api/admin/custody/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-125"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/dashboard",
+        "file": "src/app/api/admin/dashboard/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-126"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/admin/disposals/[disposalId]",
+        "file": "src/app/api/admin/disposals/[disposalId]/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-110",
+          "API-111",
+          "API-112"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 3
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/disposals",
+        "file": "src/app/api/admin/disposals/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-109"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/disposals",
+        "file": "src/app/api/admin/disposals/route.ts",
+        "line": 34,
+        "testCases": [
+          "API-108"
+        ],
+        "httpStatuses": [
+          201
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/handovers",
+        "file": "src/app/api/admin/handovers/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-127"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/items/[itemId]/custody",
+        "file": "src/app/api/admin/items/[itemId]/custody/route.ts",
+        "line": 10,
+        "testCases": [
+          "API-068"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/items",
+        "file": "src/app/api/admin/items/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-128"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/admin/matches/[matchId]",
+        "file": "src/app/api/admin/matches/[matchId]/route.ts",
+        "line": 10,
+        "testCases": [
+          "API-121"
+        ],
+        "httpStatuses": [
+          500
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/matches",
+        "file": "src/app/api/admin/matches/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-120"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/retention",
+        "file": "src/app/api/admin/retention/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-102"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "PUT",
+        "route": "/api/admin/retention",
+        "file": "src/app/api/admin/retention/route.ts",
+        "line": 19,
+        "testCases": [
+          "API-103"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/security-users",
+        "file": "src/app/api/admin/security-users/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-129"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/admin/users/[userId]",
+        "file": "src/app/api/admin/users/[userId]/route.ts",
+        "line": 11,
+        "testCases": [
+          "API-099"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/users",
+        "file": "src/app/api/admin/users/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-130"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/alerts",
+        "file": "src/app/api/alerts/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-035",
+          "API-085"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 2
+      },
+      {
+        "method": "POST",
+        "route": "/api/alerts",
+        "file": "src/app/api/alerts/route.ts",
+        "line": 30,
+        "testCases": [
+          "API-034"
+        ],
+        "httpStatuses": [
+          500
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/alerts",
+        "file": "src/app/api/alerts/route.ts",
+        "line": 69,
+        "testCases": [
+          "API-084"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/auth/login",
+        "file": "src/app/api/auth/login/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-016",
+          "API-017",
+          "API-018",
+          "API-019",
+          "API-020"
+        ],
+        "httpStatuses": [
+          401,
+          500
+        ],
+        "requestObservations": 5
+      },
+      {
+        "method": "POST",
+        "route": "/api/auth/logout",
+        "file": "src/app/api/auth/logout/route.ts",
+        "line": 4,
+        "testCases": [
+          "API-131"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/auth/me",
+        "file": "src/app/api/auth/me/route.ts",
+        "line": 11,
+        "testCases": [
+          "API-002",
+          "API-023",
+          "API-026",
+          "API-132"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 4
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/auth/me",
+        "file": "src/app/api/auth/me/route.ts",
+        "line": 19,
+        "testCases": [
+          "API-024",
+          "API-025"
+        ],
+        "httpStatuses": [
+          400,
+          500
+        ],
+        "requestObservations": 2
+      },
+      {
+        "method": "POST",
+        "route": "/api/auth/register",
+        "file": "src/app/api/auth/register/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-005",
+          "API-006",
+          "API-007",
+          "API-008",
+          "API-009",
+          "API-010",
+          "API-011",
+          "API-012",
+          "API-013",
+          "API-014",
+          "API-015",
+          "API-021"
+        ],
+        "httpStatuses": [
+          201,
+          400,
+          409,
+          500
+        ],
+        "requestObservations": 12
+      },
+      {
+        "method": "GET",
+        "route": "/api/catalogs",
+        "file": "src/app/api/catalogs/route.ts",
+        "line": 5,
+        "testCases": [
+          "API-001",
+          "API-116"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 10
+      },
+      {
+        "method": "POST",
+        "route": "/api/claims/[claimId]/handover/acknowledge",
+        "file": "src/app/api/claims/[claimId]/handover/acknowledge/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-075"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/claims/[claimId]/handover",
+        "file": "src/app/api/claims/[claimId]/handover/route.ts",
+        "line": 11,
+        "testCases": [
+          "API-074"
+        ],
+        "httpStatuses": [
+          201
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/claims/[claimId]/handover",
+        "file": "src/app/api/claims/[claimId]/handover/route.ts",
+        "line": 124,
+        "testCases": [
+          "API-076"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/claims/[claimId]/verify",
+        "file": "src/app/api/claims/[claimId]/verify/route.ts",
+        "line": 16,
+        "testCases": [
+          "API-071"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/claims",
+        "file": "src/app/api/claims/route.ts",
+        "line": 29,
+        "testCases": [
+          "API-067"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/claims",
+        "file": "src/app/api/claims/route.ts",
+        "line": 78,
+        "testCases": [
+          "API-063",
+          "API-064",
+          "API-065",
+          "API-066"
+        ],
+        "httpStatuses": [
+          201,
+          400,
+          404,
+          409
+        ],
+        "requestObservations": 4
+      },
+      {
+        "method": "POST",
+        "route": "/api/handovers/[handoverId]/confirm",
+        "file": "src/app/api/handovers/[handoverId]/confirm/route.ts",
+        "line": 10,
+        "testCases": [
+          "API-077"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/help",
+        "file": "src/app/api/help/route.ts",
+        "line": 9,
+        "testCases": [
+          "API-086"
+        ],
+        "httpStatuses": [
+          201
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/images/[imageId]",
+        "file": "src/app/api/images/[imageId]/route.ts",
+        "line": 9,
+        "testCases": [
+          "API-039",
+          "API-040",
+          "API-079"
+        ],
+        "httpStatuses": [
+          200,
+          404
+        ],
+        "requestObservations": 3
+      },
+      {
+        "method": "GET",
+        "route": "/api/items/[itemId]",
+        "file": "src/app/api/items/[itemId]/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-045",
+          "API-046"
+        ],
+        "httpStatuses": [
+          200,
+          404
+        ],
+        "requestObservations": 10
+      },
+      {
+        "method": "GET",
+        "route": "/api/items/preview-matches",
+        "file": "src/app/api/items/preview-matches/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-048"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/items",
+        "file": "src/app/api/items/route.ts",
+        "line": 12,
+        "testCases": [
+          "API-041",
+          "API-042",
+          "API-043",
+          "API-044",
+          "API-078"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 13
+      },
+      {
+        "method": "POST",
+        "route": "/api/items",
+        "file": "src/app/api/items/route.ts",
+        "line": 37,
+        "testCases": [
+          "API-003",
+          "API-029",
+          "API-030",
+          "API-031",
+          "API-032",
+          "API-033",
+          "API-036",
+          "API-037",
+          "API-038",
+          "API-056",
+          "API-057",
+          "API-059",
+          "API-060",
+          "API-061",
+          "API-107",
+          "API-118"
+        ],
+        "httpStatuses": [
+          201,
+          400,
+          401
+        ],
+        "requestObservations": 16
+      },
+      {
+        "method": "GET",
+        "route": "/api/manage/audit",
+        "file": "src/app/api/manage/audit/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-093"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/manage/export",
+        "file": "src/app/api/manage/export/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-092"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/manage/operations",
+        "file": "src/app/api/manage/operations/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-095"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/manage/overview",
+        "file": "src/app/api/manage/overview/route.ts",
+        "line": 6,
+        "testCases": [
+          "API-004",
+          "API-022",
+          "API-094"
+        ],
+        "httpStatuses": [
+          200,
+          401,
+          403
+        ],
+        "requestObservations": 11
+      },
+      {
+        "method": "GET",
+        "route": "/api/manage/people",
+        "file": "src/app/api/manage/people/route.ts",
+        "line": 11,
+        "testCases": [
+          "API-096"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/manage/people",
+        "file": "src/app/api/manage/people/route.ts",
+        "line": 75,
+        "testCases": [
+          "API-097"
+        ],
+        "httpStatuses": [
+          201
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/manage/people",
+        "file": "src/app/api/manage/people/route.ts",
+        "line": 117,
+        "testCases": [
+          "API-098"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/manage/privacy",
+        "file": "src/app/api/manage/privacy/route.ts",
+        "line": 9,
+        "testCases": [
+          "API-100"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/manage/privacy",
+        "file": "src/app/api/manage/privacy/route.ts",
+        "line": 62,
+        "testCases": [
+          "API-101",
+          "API-105"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 2
+      },
+      {
+        "method": "GET",
+        "route": "/api/manage/submissions",
+        "file": "src/app/api/manage/submissions/route.ts",
+        "line": 11,
+        "testCases": [
+          "API-087"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 9
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/manage/submissions",
+        "file": "src/app/api/manage/submissions/route.ts",
+        "line": 45,
+        "testCases": [
+          "API-088",
+          "API-089",
+          "API-090",
+          "API-091"
+        ],
+        "httpStatuses": [
+          200,
+          500
+        ],
+        "requestObservations": 4
+      },
+      {
+        "method": "POST",
+        "route": "/api/manage/unmask",
+        "file": "src/app/api/manage/unmask/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-072"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/map",
+        "file": "src/app/api/map/route.ts",
+        "line": 8,
+        "testCases": [
+          "API-047",
+          "API-119"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 2
+      },
+      {
+        "method": "GET",
+        "route": "/api/matches",
+        "file": "src/app/api/matches/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-054"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/my/items",
+        "file": "src/app/api/my/items/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-053"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/my/privacy",
+        "file": "src/app/api/my/privacy/route.ts",
+        "line": 9,
+        "testCases": [
+          "API-027"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "POST",
+        "route": "/api/my/privacy",
+        "file": "src/app/api/my/privacy/route.ts",
+        "line": 47,
+        "testCases": [
+          "API-104"
+        ],
+        "httpStatuses": [
+          500
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/notifications",
+        "file": "src/app/api/notifications/route.ts",
+        "line": 7,
+        "testCases": [
+          "API-055",
+          "API-081",
+          "API-083"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 3
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/notifications",
+        "file": "src/app/api/notifications/route.ts",
+        "line": 25,
+        "testCases": [
+          "API-082"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/public/stats",
+        "file": "src/app/api/public/stats/route.ts",
+        "line": 5,
+        "testCases": [
+          "API-080"
+        ],
+        "httpStatuses": [
+          200
+        ],
+        "requestObservations": 1
+      },
+      {
+        "method": "GET",
+        "route": "/api/track/[code]",
+        "file": "src/app/api/track/[code]/route.ts",
+        "line": 12,
+        "testCases": [
+          "API-049",
+          "API-050"
+        ],
+        "httpStatuses": [
+          200,
+          400
+        ],
+        "requestObservations": 2
+      },
+      {
+        "method": "POST",
+        "route": "/api/track/[code]",
+        "file": "src/app/api/track/[code]/route.ts",
+        "line": 50,
+        "testCases": [
+          "API-051"
+        ],
+        "httpStatuses": [
+          201
+        ],
+        "requestObservations": 1
+      }
+    ]
+  },
+  "builtInWorkflow": {
+    "command": "npm run test:workflows",
+    "status": "failed",
+    "exitCode": 1,
+    "scope": "Aggregate integration suite, in the repository-provided isolated loopback and SQLite setup.",
+    "observablePassedPrerequisites": [
+      "Development server responded",
+      "Cross-origin mutation control returned 403",
+      "Five synthetic registrations returned 201 and set a session cookie"
+    ],
+    "firstFailedAssertion": "Valid synthetic administrator login expected 200, got 500.",
+    "evidence": "Prisma auditEntry.create() rejected the write because metadata was missing. No valid-login session was issued.",
+    "source": "scripts/test-campus-workflows.mjs:145",
+    "unexecutedStages": "Staff login, access checks, lost/found reports, redacted search, claim submission, staff and verifier visibility, approval, handover, CSV export and audit checks did not execute in this fail-fast suite. The supplemental matrix exercises downstream paths with independently valid signup sessions."
+  },
+  "timing": {
+    "note": "Eight sequential warm local development GET samples per route. Timings include loopback fetch and body parsing. Cached compilation and small synthetic data. No throughput or production latency claim.",
+    "milliseconds": {
+      "catalogs": {
+        "n": 8,
+        "min": 2,
+        "median": 2.5,
+        "max": 6,
+        "samples": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "search": {
+        "n": 8,
+        "min": 4,
+        "median": 5,
+        "max": 10,
+        "samples": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          10
+        ]
+      },
+      "item": {
+        "n": 8,
+        "min": 3,
+        "median": 4,
+        "max": 12,
+        "samples": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          8,
+          12
+        ]
+      },
+      "overview": {
+        "n": 8,
+        "min": 6,
+        "median": 7,
+        "max": 9,
+        "samples": [
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          8,
+          9
+        ]
+      },
+      "submissions": {
+        "n": 8,
+        "min": 7,
+        "median": 8,
+        "max": 15,
+        "samples": [
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          9,
+          15
+        ]
+      }
+    }
+  },
+  "concurrentReports": {
+    "scenario": "Three independent signed-in synthetic users report concurrently",
+    "milliseconds": [
+      62,
+      85,
+      90
+    ],
+    "statuses": [
+      201,
+      201,
+      201
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "API-001",
+      "name": "Public catalog supplies editable categories and campus locations",
+      "status": "passed",
+      "handler": "GET /api/catalogs",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-002",
+      "name": "Fresh request has no signed-in account",
+      "status": "passed",
+      "handler": "GET /api/auth/me",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-003",
+      "name": "Unsigned student reports are rejected",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "caseId": "API-004",
+      "name": "Unsigned management access is rejected",
+      "status": "passed",
+      "handler": "GET /api/manage/overview",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "caseId": "API-005",
+      "name": "Reject malformed registration JSON as a client error",
+      "status": "failed",
+      "handler": "POST /api/auth/register",
+      "expected": 400,
+      "actual": 500,
+      "reason": "Expected HTTP 400, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-006",
+      "name": "Reject invalid registration values",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-007",
+      "name": "Reject registration if consent unchecked",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-008",
+      "name": "Register Student",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-009",
+      "name": "Register Finder",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-010",
+      "name": "Register StudentTwo",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-011",
+      "name": "Register TestAdmin",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-012",
+      "name": "Register TestVerifier",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-013",
+      "name": "Register TestAdminTwo",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-014",
+      "name": "Register TestManager",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-015",
+      "name": "Register TestMinor",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-016",
+      "name": "Login TestAdmin",
+      "status": "failed",
+      "handler": "POST /api/auth/login",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-017",
+      "name": "Login TestVerifier",
+      "status": "failed",
+      "handler": "POST /api/auth/login",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-018",
+      "name": "Login TestManager",
+      "status": "failed",
+      "handler": "POST /api/auth/login",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-019",
+      "name": "Login Student",
+      "status": "failed",
+      "handler": "POST /api/auth/login",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-020",
+      "name": "Try wrong password",
+      "status": "passed",
+      "handler": "POST /api/auth/login",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "caseId": "API-021",
+      "name": "Reject duplicate registration",
+      "status": "passed",
+      "handler": "POST /api/auth/register",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "caseId": "API-022",
+      "name": "Student prohibited from administrator console API",
+      "status": "passed",
+      "handler": "GET /api/manage/overview",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "caseId": "API-023",
+      "name": "Student profile resolves session",
+      "status": "passed",
+      "handler": "GET /api/auth/me",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-024",
+      "name": "Student profile updates name and department",
+      "status": "failed",
+      "handler": "PATCH /api/auth/me",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-025",
+      "name": "Validate short profile name",
+      "status": "passed",
+      "handler": "PATCH /api/auth/me",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-026",
+      "name": "Persist updated profile",
+      "status": "passed",
+      "handler": "GET /api/auth/me",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-027",
+      "name": "Student privacy shows persisted consent",
+      "status": "passed",
+      "handler": "GET /api/my/privacy",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-028",
+      "name": "Guardian approval remains pending until verified",
+      "status": "failed",
+      "reason": "Guardian timestamp and approval recorded without guardian contact"
+    },
+    {
+      "caseId": "API-029",
+      "name": "Reject item form with missing required fields",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-030",
+      "name": "Reject an inactive or unknown category",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-031",
+      "name": "Reject non-image text upload",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-032",
+      "name": "Reject a report without privacy acknowledgement",
+      "status": "failed",
+      "handler": "POST /api/items",
+      "expected": 400,
+      "actual": 201,
+      "reason": "Expected HTTP 400, got 201"
+    },
+    {
+      "caseId": "API-033",
+      "name": "Reject report explicitly declining consent",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-034",
+      "name": "Save search alert for matching wallet",
+      "status": "failed",
+      "handler": "POST /api/alerts",
+      "expected": 201,
+      "actual": 500,
+      "reason": "Expected HTTP 201, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-035",
+      "name": "Student can list saved alerts",
+      "status": "passed",
+      "handler": "GET /api/alerts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-036",
+      "name": "Submit lost wallet report",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-037",
+      "name": "Submit found wallet with synthetic 1800-pixel JPEG",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-038",
+      "name": "Report found synthetic identification card",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-039",
+      "name": "Uploaded JPEG is served as resized WebP",
+      "status": "passed",
+      "handler": "GET /api/images/[id]",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-040",
+      "name": "Missing image returns 404",
+      "status": "passed",
+      "handler": "GET /api/images/[id]",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "caseId": "API-041",
+      "name": "Search wallet with category, location, oldest and one result per page",
+      "status": "passed",
+      "handler": "GET /api/items",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-042",
+      "name": "Search wallet sorted newest with found-only filter",
+      "status": "passed",
+      "handler": "GET /api/items",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-043",
+      "name": "Search shows no results for a nonexistent item",
+      "status": "passed",
+      "handler": "GET /api/items",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-044",
+      "name": "Second page returns other wallet report",
+      "status": "passed",
+      "handler": "GET /api/items",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-045",
+      "name": "Retrieve public found wallet detail",
+      "status": "passed",
+      "handler": "GET /api/items/[id]",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-046",
+      "name": "Missing item detail returns 404",
+      "status": "passed",
+      "handler": "GET /api/items/[id]",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "caseId": "API-047",
+      "name": "Map filters show a matching Main Library item",
+      "status": "passed",
+      "handler": "GET /api/map",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-048",
+      "name": "Match preview returns the found wallet",
+      "status": "passed",
+      "handler": "GET /api/items/preview-matches",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-049",
+      "name": "Tracked report resolves by its supplied reference code",
+      "status": "passed",
+      "handler": "GET /api/track/[code]",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-050",
+      "name": "Invalid reference is rejected",
+      "status": "passed",
+      "handler": "GET /api/track/[code]",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-051",
+      "name": "Track status email subscription can be persisted",
+      "status": "passed",
+      "handler": "POST /api/track/[code]",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-052",
+      "name": "Track status subscription persists once in SQLite",
+      "status": "passed"
+    },
+    {
+      "caseId": "API-053",
+      "name": "Owner reports list includes their lost wallet",
+      "status": "passed",
+      "handler": "GET /api/my/items",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-054",
+      "name": "Owner match suggestions list found wallet",
+      "status": "passed",
+      "handler": "GET /api/matches",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-055",
+      "name": "Matching item triggers a saved alert notification",
+      "status": "passed",
+      "handler": "GET /api/notifications",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-056",
+      "name": "File original item before retry",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-057",
+      "name": "Duplicate retry is rejected or surfaces existing report",
+      "status": "failed",
+      "handler": "POST /api/items",
+      "expected": 409,
+      "actual": 201,
+      "reason": "Expected HTTP 409, got 201"
+    },
+    {
+      "caseId": "API-058",
+      "name": "Duplicate retry leaves exactly one stored report",
+      "status": "failed",
+      "reason": "Duplicate retry created a second item"
+    },
+    {
+      "caseId": "API-059",
+      "name": "Concurrent student report 1",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-060",
+      "name": "Concurrent student report 2",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-061",
+      "name": "Concurrent student report 3",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-062",
+      "name": "Three concurrent reports retain distinct IDs and related private records",
+      "status": "passed"
+    },
+    {
+      "caseId": "API-063",
+      "name": "Cannot claim a lost report",
+      "status": "passed",
+      "handler": "POST /api/claims",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "caseId": "API-064",
+      "name": "Claim answer required",
+      "status": "passed",
+      "handler": "POST /api/claims",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "caseId": "API-065",
+      "name": "Student submits ownership claim",
+      "status": "passed",
+      "handler": "POST /api/claims",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-066",
+      "name": "Duplicate active claim is rejected",
+      "status": "passed",
+      "handler": "POST /api/claims",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "caseId": "API-067",
+      "name": "Student lists claim with masked proof",
+      "status": "passed",
+      "handler": "GET /api/claims",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-068",
+      "name": "Move a found report to the campus desk",
+      "status": "passed",
+      "handler": "POST /api/admin/items/[id]/custody",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-069",
+      "name": "Administrator requests more evidence",
+      "status": "passed",
+      "handler": "POST /api/admin/claims/[id]/review",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-070",
+      "name": "Admin lists the in-review claim",
+      "status": "passed",
+      "handler": "GET /api/admin/claims",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-071",
+      "name": "Student adds verification evidence",
+      "status": "passed",
+      "handler": "POST /api/claims/[id]/verify",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-072",
+      "name": "Authorized verifier reveals proof for an audited purpose",
+      "status": "passed",
+      "handler": "POST /api/manage/unmask",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-073",
+      "name": "Verifier approves ownership claim",
+      "status": "passed",
+      "handler": "POST /api/admin/claims/[id]/review",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-074",
+      "name": "Verifier schedules a handover",
+      "status": "passed",
+      "handler": "POST /api/claims/[id]/handover",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-075",
+      "name": "Student acknowledges own scheduled handover",
+      "status": "passed",
+      "handler": "POST /api/claims/[id]/handover/acknowledge",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-076",
+      "name": "Student receives valid six-digit pickup pass",
+      "status": "passed",
+      "handler": "GET /api/claims/[id]/handover",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-077",
+      "name": "Officer confirms collection and final item state",
+      "status": "passed",
+      "handler": "POST /api/handovers/[id]/confirm",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-078",
+      "name": "Collected board includes collected wallet",
+      "status": "passed",
+      "handler": "GET /api/items",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-079",
+      "name": "Collected board can still display its referenced photograph",
+      "status": "failed",
+      "handler": "GET /api/images/[id]",
+      "expected": 200,
+      "actual": 404,
+      "reason": "Expected HTTP 200, got 404",
+      "appMessage": "Image not found."
+    },
+    {
+      "caseId": "API-080",
+      "name": "Collected status is present in public statistics",
+      "status": "passed",
+      "handler": "GET /api/public/stats",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-081",
+      "name": "Student receives workflow notifications",
+      "status": "passed",
+      "handler": "GET /api/notifications",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-082",
+      "name": "Student marks a notification read",
+      "status": "passed",
+      "handler": "PATCH /api/notifications",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-083",
+      "name": "Read state persists",
+      "status": "passed",
+      "handler": "GET /api/notifications",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-084",
+      "name": "Delete saved alert",
+      "status": "passed",
+      "handler": "DELETE /api/alerts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-085",
+      "name": "Deleted saved alert no longer appears",
+      "status": "passed",
+      "handler": "GET /api/alerts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-086",
+      "name": "Submit a Help Desk ticket",
+      "status": "passed",
+      "handler": "POST /api/help",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-087",
+      "name": "Inbox search finds Help Desk ticket",
+      "status": "passed",
+      "handler": "GET /api/manage/submissions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-088",
+      "name": "Resolve help ticket through inbox with a normal staff note",
+      "status": "failed",
+      "handler": "PATCH /api/manage/submissions",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-089",
+      "name": "Resolve help ticket without an embedded note",
+      "status": "passed",
+      "handler": "PATCH /api/manage/submissions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-090",
+      "name": "Add an internal staff note to a reported item",
+      "status": "failed",
+      "handler": "PATCH /api/manage/submissions",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-091",
+      "name": "Add an internal staff note to a claim",
+      "status": "failed",
+      "handler": "PATCH /api/manage/submissions",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-092",
+      "name": "Export submissions as CSV",
+      "status": "passed",
+      "handler": "GET /api/manage/export",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-093",
+      "name": "Audit ledger records authorized proof access",
+      "status": "passed",
+      "handler": "GET /api/manage/audit",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-094",
+      "name": "Admin overview supplies KPI object",
+      "status": "passed",
+      "handler": "GET /api/manage/overview",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-095",
+      "name": "Admin operations supplies dashboard data",
+      "status": "passed",
+      "handler": "GET /api/manage/operations",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-096",
+      "name": "Admin people directory contains synthetic student",
+      "status": "passed",
+      "handler": "GET /api/manage/people",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-097",
+      "name": "Admin invites synthetic officer",
+      "status": "passed",
+      "handler": "POST /api/manage/people",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-098",
+      "name": "Admin management action changes invitee role",
+      "status": "passed",
+      "handler": "PATCH /api/manage/people",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-099",
+      "name": "Dedicated administrator endpoint changes invitee access",
+      "status": "passed",
+      "handler": "PATCH /api/admin/users/[id]",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-100",
+      "name": "Admin privacy console reads current settings",
+      "status": "passed",
+      "handler": "GET /api/manage/privacy",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-101",
+      "name": "Admin privacy settings can be saved",
+      "status": "passed",
+      "handler": "POST /api/manage/privacy",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-102",
+      "name": "Admin retention reports matching settings",
+      "status": "passed",
+      "handler": "GET /api/admin/retention",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-103",
+      "name": "Admin retention can be changed",
+      "status": "passed",
+      "handler": "PUT /api/admin/retention",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-104",
+      "name": "Student requests full deletion for synthetic account",
+      "status": "failed",
+      "handler": "POST /api/my/privacy",
+      "expected": 201,
+      "actual": 500,
+      "reason": "Expected HTTP 201, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-105",
+      "name": "Admin records completion of test deletion request",
+      "status": "passed",
+      "handler": "POST /api/manage/privacy",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-106",
+      "name": "Full deletion removes account and linked consent record",
+      "status": "failed",
+      "reason": "Request marked completed, but account and linked consent record still exist"
+    },
+    {
+      "caseId": "API-107",
+      "name": "File an older eligible found item",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-108",
+      "name": "Manager requests review for an aged found item",
+      "status": "passed",
+      "handler": "POST /api/admin/disposals",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-109",
+      "name": "Admin disposal queue includes the request",
+      "status": "passed",
+      "handler": "GET /api/admin/disposals",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-110",
+      "name": "First approval leaves disposal awaiting second reviewer",
+      "status": "passed",
+      "handler": "PATCH /api/admin/disposals/[id]",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-111",
+      "name": "Second independent administrator approves disposal",
+      "status": "passed",
+      "handler": "PATCH /api/admin/disposals/[id]",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-112",
+      "name": "Approver completes disposal",
+      "status": "passed",
+      "handler": "PATCH /api/admin/disposals/[id]",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-113",
+      "name": "Admin creates a catalog category",
+      "status": "failed",
+      "handler": "POST /api/admin/catalogs",
+      "expected": 201,
+      "actual": 500,
+      "reason": "Expected HTTP 201, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-114",
+      "name": "Admin catalogs include active test category",
+      "status": "passed",
+      "handler": "GET /api/admin/catalogs",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-115",
+      "name": "Admin deactivates a catalog category",
+      "status": "failed",
+      "handler": "PATCH /api/admin/catalogs/[type]/[id]",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-116",
+      "name": "Inactive category removed from public options",
+      "status": "passed",
+      "handler": "GET /api/catalogs",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-117",
+      "name": "Admin adds an institution-specific map location to the catalog",
+      "status": "failed",
+      "handler": "POST /api/admin/catalogs",
+      "expected": 201,
+      "actual": 500,
+      "reason": "Expected HTTP 201, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-118",
+      "name": "Student reports an item at the new catalog location",
+      "status": "passed",
+      "handler": "POST /api/items",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "caseId": "API-119",
+      "name": "Map displays a dynamically added catalog location and its report",
+      "status": "failed",
+      "handler": "GET /api/map",
+      "expected": 200,
+      "actual": 200,
+      "reason": "Map total includes the fixture, but its catalog location has no marker"
+    },
+    {
+      "caseId": "API-120",
+      "name": "Admin matches include the wallet pair",
+      "status": "passed",
+      "handler": "GET /api/admin/matches",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-121",
+      "name": "Staff updates match suggestion review state",
+      "status": "failed",
+      "handler": "PATCH /api/admin/matches/[id]",
+      "expected": 200,
+      "actual": 500,
+      "reason": "Expected HTTP 200, got 500",
+      "appMessage": "The request could not be completed."
+    },
+    {
+      "caseId": "API-122",
+      "name": "Admin ageing shows eligible old report and excludes disposed report",
+      "status": "passed",
+      "handler": "GET /api/admin/ageing",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-123",
+      "name": "Admin analytics response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/analytics",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-124",
+      "name": "Admin audit response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/audit",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-125",
+      "name": "Admin custody response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/custody",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-126",
+      "name": "Admin dashboard response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/dashboard",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-127",
+      "name": "Admin handovers response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/handovers",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-128",
+      "name": "Admin items response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/items",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-129",
+      "name": "Admin security-users response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/security-users",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-130",
+      "name": "Admin users response contains expected data",
+      "status": "passed",
+      "handler": "GET /api/admin/users",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-131",
+      "name": "User logout terminates a session",
+      "status": "passed",
+      "handler": "POST /api/auth/logout",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-132",
+      "name": "Signed-out session does not re-authenticate",
+      "status": "passed",
+      "handler": "GET /api/auth/me",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "caseId": "API-133",
+      "name": "Search query plan inspected on the synthetic SQLite schema",
+      "status": "passed",
+      "details": "SCAN items"
+    },
+    {
+      "caseId": "API-134",
+      "name": "SQLite integrity check after synthetic operations",
+      "status": "passed"
+    },
+    {
+      "caseId": "API-135",
+      "name": "SQLite snapshot restore opens clean and contains test data",
+      "status": "passed",
+      "details": "Synthetic SQLite file only. Upload volume and encryption-key restoration not exercised."
+    }
+  ]
+}
