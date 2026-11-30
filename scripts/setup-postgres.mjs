@@ -1,9 +1,15 @@
 import { execFileSync } from "node:child_process";
 import { databaseUrl, isPostgresUrl } from "../src/lib/server/sqlite-url.mjs";
 
-const url = databaseUrl();
+const url = databaseUrl(
+  process.env.DATABASE_URL_UNPOOLED ||
+    process.env.POSTGRES_URL_NON_POOLING ||
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_PRISMA_URL ||
+    process.env.POSTGRES_URL,
+);
 if (!isPostgresUrl(url)) {
-  throw new Error("DATABASE_URL (or POSTGRES_PRISMA_URL / POSTGRES_URL) must point to a PostgreSQL database.");
+  throw new Error("DATABASE_URL (or DATABASE_URL_UNPOOLED / POSTGRES_URL) must point to PostgreSQL.");
 }
 
 execFileSync(
@@ -18,4 +24,4 @@ execFileSync(
   { stdio: "inherit", env: { ...process.env, DATABASE_URL: url } },
 );
 
-console.log("PostgreSQL schema pushed cleanly.");
+console.log("PostgreSQL schema synced cleanly.");
