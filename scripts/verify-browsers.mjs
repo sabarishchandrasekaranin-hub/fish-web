@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -71,6 +72,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
     safariIosZoomRisks: [],
     privacySimulation: { errors: [], routesChecked: [] },
     accessibility: [],
+    realDesktopBrowsers: [],
     interactions: {},
     previewToolbarErrors: [],
   };
@@ -82,10 +84,29 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
   const extraHTTPHeaders = bypassSecret
     ? { "x-vercel-protection-bypass": bypassSecret }
     : undefined;
-  const withCtx = (opts = {}) => ({
-    ...opts,
-    ...(extraHTTPHeaders ? { extraHTTPHeaders: { ...extraHTTPHeaders, ...(opts.extraHTTPHeaders || {}) } } : {}),
-  });
+  const bypassCookieCache = new WeakMap();
+  const openContext = async (browserInstance, opts = {}) => {
+    const ctx = await browserInstance.newContext(opts);
+    if (bypassSecret) {
+      const cached = bypassCookieCache.get(browserInstance);
+      if (cached?.length) {
+        await ctx.addCookies(cached);
+      } else {
+        const p = await ctx.newPage();
+        const seedUrl = `${baseUrl}/api/health?x-vercel-protection-bypass=${encodeURIComponent(bypassSecret)}&x-vercel-set-bypass-cookie=true`;
+        try {
+          await p.goto(seedUrl, { waitUntil: "load", timeout: 25000 });
+        } catch {
+          await new Promise((r) => setTimeout(r, 1500));
+          await p.goto(seedUrl, { waitUntil: "load", timeout: 25000 });
+        }
+        await p.close();
+        const fresh = (await ctx.cookies()).filter((c) => c.name.includes("vercel"));
+        if (fresh.length) bypassCookieCache.set(browserInstance, fresh);
+      }
+    }
+    return ctx;
+  };
 
   // 1. Health & Security baseline checks
   const healthRes = await fetch(`${baseUrl}/api/health`, { headers: extraHTTPHeaders });
@@ -123,7 +144,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   for (const [engineName, browserType] of [["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]) {
     const browser = await browserType.launch({ headless: true, ...launchOpts[engineName] });
-    const ctx = await browser.newContext(withCtx({ viewport: { width: 1440, height: 900 } }));
+    const ctx = await openContext(browser, { viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     const consoleErrors = [];
     const pageErrors = [];
@@ -142,6 +163,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
       assert.ok(resp && resp.status() < 400, `${engineName} ${r} returned HTTP ${resp?.status()}`);
       if (r === "/") await settleHome(page);
       else await page.waitForTimeout(r === "/map" ? 1200 : 450);
+      await page.waitForLoadState("networkidle", { timeout: 3500 }).catch(() => undefined);
 
       const metrics = await page.evaluate(() => {
         const canvases = Array.from(document.querySelectorAll("canvas"));
@@ -215,17 +237,18 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   // 3. Full 22-Viewport Responsive Sweep (Chromium) + Key Mobile WebKit Sweep
   const cBrowser = await chromium.launch({ headless: true, args: ["--ignore-gpu-blocklist", "--enable-webgl"] });
+  const vpCtx = await openContext(cBrowser, { viewport: { width: ALL_VIEWPORTS[0].width, height: ALL_VIEWPORTS[0].height } });
+  const vpPage = await vpCtx.newPage();
   for (const vp of ALL_VIEWPORTS) {
-    const ctx = await cBrowser.newContext(withCtx({ viewport: { width: vp.width, height: vp.height } }));
-    const page = await ctx.newPage();
+    await vpPage.setViewportSize({ width: vp.width, height: vp.height });
     const overflows = [];
     const clippedHeader = [];
     for (const r of RESPONSIVE_ROUTES) {
-      await page.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 25000 });
-      if (r === "/") await settleHome(page);
-      else await page.waitForTimeout(350);
+      await vpPage.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 25000 });
+      if (r === "/") await settleHome(vpPage);
+      else await vpPage.waitForTimeout(250);
 
-      const check = await page.evaluate(() => {
+      const check = await vpPage.evaluate(() => {
         const docOv = document.documentElement.scrollWidth > window.innerWidth + 1;
         const header = document.querySelector("header");
         const hRect = header ? header.getBoundingClientRect() : null;
@@ -258,39 +281,43 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
     }
 
     if (options.saveScreenshots && ["fold-280", "se-320", "iphone-390"].includes(vp.name)) {
-      await page.goto(`${baseUrl}/`, { waitUntil: "load", timeout: 25000 });
-      await settleHome(page);
-      await page.screenshot({ path: `${OUT_DIR}/screenshots/mobile/home-${vp.name}.png` });
-      await page.goto(`${baseUrl}/browse`, { waitUntil: "load", timeout: 25000 });
-      await page.waitForTimeout(500);
-      await page.screenshot({ path: `${OUT_DIR}/screenshots/mobile/browse-${vp.name}.png` });
+      await vpPage.goto(`${baseUrl}/`, { waitUntil: "load", timeout: 25000 });
+      await settleHome(vpPage);
+      await vpPage.screenshot({ path: `${OUT_DIR}/screenshots/mobile/home-${vp.name}.png` });
+      await vpPage.goto(`${baseUrl}/browse`, { waitUntil: "load", timeout: 25000 });
+      await vpPage.waitForTimeout(450);
+      await vpPage.screenshot({ path: `${OUT_DIR}/screenshots/mobile/browse-${vp.name}.png` });
     }
 
     assert.equal(overflows.length, 0, `Viewport ${vp.name} overflowed on: ${overflows.join(", ")}`);
     assert.equal(clippedHeader.length, 0, `Viewport ${vp.name} clipped/overlapping header on: ${clippedHeader.join(", ")}`);
     report.viewports.push({ ...vp, overflows, clippedHeader });
-    await ctx.close();
   }
+  await vpCtx.close();
 
   // Mobile WebKit (Safari iOS engine) verification across key phone sizes
   const wBrowser = await webkit.launch({ headless: true });
+  const wCtx = await openContext(wBrowser, { viewport: { width: 320, height: 568 } });
+  const wPage = await wCtx.newPage();
   for (const vp of [
     { name: "webkit-se-320", width: 320, height: 568 },
     { name: "webkit-iphone-390", width: 390, height: 844 },
     { name: "webkit-promax-430", width: 430, height: 932 },
     { name: "webkit-landscape-844", width: 844, height: 390 },
   ]) {
-    const ctx = await wBrowser.newContext(withCtx({ viewport: { width: vp.width, height: vp.height } }));
-    const page = await ctx.newPage();
+    await wPage.setViewportSize({ width: vp.width, height: vp.height });
     const errs = [];
-    page.on("pageerror", (e) => {
+    const onErr = (e) => {
       if (isPreviewToolbarError(e)) report.previewToolbarErrors.push(`${vp.name}: ${e.message}`);
       else errs.push(e.message);
-    });
+    };
+    wPage.on("pageerror", onErr);
     for (const r of ["/", "/browse", "/report/lost", "/sign-in", "/signup", "/track"]) {
-      await page.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 25000 });
-      await page.waitForTimeout(r === "/" ? 1500 : 350);
-      const res = await page.evaluate(() => ({
+      await wPage.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 25000 });
+      if (r === "/") await settleHome(wPage);
+      else await wPage.waitForTimeout(350);
+      await wPage.waitForLoadState("networkidle", { timeout: 3000 }).catch(() => undefined);
+      const res = await wPage.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
         smallZoomInputs: window.innerWidth <= 768
           ? Array.from(document.querySelectorAll("input, textarea, select")).filter((el) => {
@@ -303,20 +330,21 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
       assert.equal(res.overflow, false, `WebKit ${vp.name} overflowed on ${r}`);
       assert.equal(res.smallZoomInputs, 0, `WebKit ${vp.name} has <16px zoom inputs on ${r}`);
     }
+    wPage.off("pageerror", onErr);
     assert.equal(errs.length, 0, `WebKit ${vp.name} page errors: ${errs.join(", ")}`);
     report.safariMobileWebkit.push({ ...vp, status: "passed" });
-    await ctx.close();
   }
+  await wCtx.close();
   await wBrowser.close();
 
   assert.equal(report.safariIosZoomRisks.length, 0, `Remaining Safari iOS zoom inputs: ${JSON.stringify(report.safariIosZoomRisks)}`);
 
   // 4. Privacy Browser Hardening & Reduced Motion Check
   {
-    const privCtx = await cBrowser.newContext(withCtx({
+    const privCtx = await openContext(cBrowser, {
       viewport: { width: 1280, height: 800 },
       reducedMotion: "reduce",
-    }));
+    });
     await privCtx.addInitScript(() => {
       const blockedStorage = {
         getItem() { throw new DOMException("Storage blocked", "SecurityError"); },
@@ -344,7 +372,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   // 5. Accessibility WCAG 2.2 AA Audit via @axe-core/playwright
   {
-    const axeCtx = await cBrowser.newContext(withCtx({ viewport: { width: 1280, height: 800 } }));
+    const axeCtx = await openContext(cBrowser, { viewport: { width: 1280, height: 800 } });
     const axePage = await axeCtx.newPage();
     for (const r of AXE_ROUTES) {
       await axePage.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 25000 });
@@ -372,7 +400,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   // 6. Authenticated Write + Image Upload + Persistence Check (when enabled)
   if (options.runWriteTests) {
-    const e2eCtx = await cBrowser.newContext(withCtx({ viewport: { width: 1280, height: 800 } }));
+    const e2eCtx = await openContext(cBrowser, { viewport: { width: 1280, height: 800 } });
     const e2ePage = await e2eCtx.newPage();
     const email = `browserqa_${Date.now()}@campus.edu`;
     const password = "QaPassword#2026";
@@ -433,12 +461,54 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
   }
 
   await cBrowser.close();
+
+  // 7. Installed Real Desktop Browsers (Google Chrome & Opera when present)
+  const realBrowsers = [
+    { name: "chrome", available: process.platform === "darwin" && existsSync("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"), launchOpts: { channel: "chrome", headless: true, args: ["--ignore-gpu-blocklist", "--enable-webgl"] } },
+    { name: "opera", available: process.platform === "darwin" && existsSync("/Applications/Opera.app/Contents/MacOS/Opera"), launchOpts: { executablePath: "/Applications/Opera.app/Contents/MacOS/Opera", headless: true, args: ["--ignore-gpu-blocklist", "--enable-webgl"] } },
+  ];
+  for (const rb of realBrowsers) {
+    if (!rb.available) continue;
+    const browser = await chromium.launch(rb.launchOpts);
+    const ctx = await openContext(browser, { viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on("pageerror", (e) => {
+      if (!isPreviewToolbarError(e)) errs.push(e.message);
+    });
+    for (const r of ["/", "/browse", "/report/lost", "/sign-in"]) {
+      const resp = await page.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 30000 });
+      assert.ok(resp && resp.status() < 400, `${rb.name} ${r} returned HTTP ${resp?.status()}`);
+      if (r === "/") await settleHome(page);
+      else await page.waitForTimeout(450);
+      await page.waitForLoadState("networkidle", { timeout: 3500 }).catch(() => undefined);
+      const metrics = await page.evaluate(() => ({
+        canvasCount: document.querySelectorAll("canvas").length,
+        warpCount: document.querySelectorAll("canvas[data-browse-warp]").length,
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      }));
+      assert.equal(metrics.overflow, false, `${rb.name} ${r} overflowed horizontally`);
+      if (r === "/") {
+        assert.ok(metrics.canvasCount >= 1, `${rb.name} / missing WebGL canvas`);
+        assert.equal(metrics.warpCount, 0, `${rb.name} / must not mount Browse Warp Speed`);
+      } else if (r === "/browse") {
+        assert.equal(metrics.warpCount, 1, `${rb.name} /browse must mount Browse Warp Speed`);
+      } else {
+        assert.equal(metrics.warpCount, 0, `${rb.name} ${r} must not mount Browse Warp Speed`);
+      }
+    }
+    assert.equal(errs.length, 0, `${rb.name} page errors: ${errs.join(" | ")}`);
+    report.realDesktopBrowsers.push({ browser: rb.name, version: browser.version(), status: "passed" });
+    await browser.close();
+  }
+
   await writeFile(`${OUT_DIR}/verify-report.json`, JSON.stringify(report, null, 2));
   console.log(JSON.stringify({
     targetUrl: baseUrl,
     database: report.health.database,
     blobConfigured: report.health.blobConfigured,
     enginesPassed: Object.keys(report.engines),
+    realDesktopBrowsersPassed: report.realDesktopBrowsers,
     viewportsPassed: report.viewports.length,
     webkitMobilePassed: report.safariMobileWebkit.length,
     safariIosZoomRisks: report.safariIosZoomRisks.length,
