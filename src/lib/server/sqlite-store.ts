@@ -35,10 +35,8 @@ interface WriteOptions {
   upsert?: boolean;
 }
 
-type AnyPrismaClient = PrismaClient | PostgresPrismaClient;
-
 const globalClient = globalThis as typeof globalThis & {
-  campusPrisma?: AnyPrismaClient;
+  campusPrisma?: PrismaClient;
   campusPrismaUrl?: string;
 };
 const transactionContext = new AsyncLocalStorage<Prisma.TransactionClient>();
@@ -52,10 +50,10 @@ export function sqliteClient(): PrismaClient {
   if (!globalClient.campusPrisma || globalClient.campusPrismaUrl !== url) {
     globalClient.campusPrismaUrl = url;
     globalClient.campusPrisma = isPostgresUrl(url)
-      ? new PostgresPrismaClient({ datasourceUrl: url })
+      ? (new PostgresPrismaClient({ datasourceUrl: url }) as unknown as PrismaClient)
       : new PrismaClient({ datasourceUrl: url });
   }
-  return globalClient.campusPrisma as PrismaClient;
+  return globalClient.campusPrisma;
 }
 
 export function campusDatabase(): Prisma.TransactionClient {
