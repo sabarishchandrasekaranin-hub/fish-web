@@ -101,6 +101,24 @@ export default function ConnectedWaterBackdrop() {
     const loopSlotIds: ["water-loop-a", "water-loop-b"] = ["water-loop-a", "water-loop-b"];
     let activeLoopIdx: 0 | 1 = 0;
     let crossfading = false;
+    let autoplayBlocked = false;
+
+    const tryPlaySlot = (video: HTMLVideoElement, slot: "water-loop-a" | "water-loop-b") => {
+      if (autoplayBlocked || !video.paused || !claimVideoDecoder(slot)) return;
+      void video.play().catch((err) => {
+        releaseVideoDecoder(slot);
+        if (err instanceof DOMException && err.name === "NotAllowedError") {
+          autoplayBlocked = true;
+        }
+      });
+    };
+
+    const resumeAfterGesture = () => {
+      autoplayBlocked = false;
+    };
+    window.addEventListener("pointerdown", resumeAfterGesture, { passive: true });
+    window.addEventListener("touchstart", resumeAfterGesture, { passive: true });
+    window.addEventListener("keydown", resumeAfterGesture, { passive: true });
 
     const pauseLoopVideos = () => {
       if (!bgVideoA.paused) bgVideoA.pause();
@@ -207,8 +225,8 @@ export default function ConnectedWaterBackdrop() {
       const activeSlot = loopSlotIds[activeLoopIdx];
       const standbySlot = loopSlotIds[activeLoopIdx === 0 ? 1 : 0];
 
-      if (active.paused && claimVideoDecoder(activeSlot)) {
-        void active.play().catch(() => releaseVideoDecoder(activeSlot));
+      if (active.paused) {
+        tryPlaySlot(active, activeSlot);
       }
       if (!crossfading && !standby.paused) {
         standby.pause();
@@ -241,11 +259,11 @@ export default function ConnectedWaterBackdrop() {
           if (standby.readyState >= 1 && !standby.seeking && Math.abs(standby.currentTime) > 0.05) {
             standby.currentTime = 0;
           }
-          if (standby.paused && claimVideoDecoder(standbySlot)) {
-            void standby.play().catch(() => releaseVideoDecoder(standbySlot));
+          if (standby.paused) {
+            tryPlaySlot(standby, standbySlot);
           }
-        } else if (standby.paused && claimVideoDecoder(standbySlot)) {
-          void standby.play().catch(() => releaseVideoDecoder(standbySlot));
+        } else if (standby.paused) {
+          tryPlaySlot(standby, standbySlot);
         }
 
         const fadeT = clamp01((current - fadeStart) / LOOP_CROSSFADE_SEC);
@@ -352,6 +370,9 @@ export default function ConnectedWaterBackdrop() {
       disposed = true;
       unsubscribe();
       resizeObserver.disconnect();
+      window.removeEventListener("pointerdown", resumeAfterGesture);
+      window.removeEventListener("touchstart", resumeAfterGesture);
+      window.removeEventListener("keydown", resumeAfterGesture);
       scrubVideo.removeEventListener("loadedmetadata", handleScrubReady);
       scrubVideo.removeEventListener("loadeddata", handleScrubReady);
       scrubVideo.removeEventListener("seeked", handleScrubSeeked);

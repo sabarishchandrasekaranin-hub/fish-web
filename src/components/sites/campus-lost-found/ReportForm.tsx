@@ -146,23 +146,97 @@ export default function ReportForm({ kind }: { kind: ItemKind }) {
     };
   }, [building, category, description, kind, title]);
 
+  async function encodeCanvasBlob(canvas: HTMLCanvasElement, quality = 0.86): Promise<{ blob: Blob; ext: "webp" | "jpg" } | null> {
+    const webpBlob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", quality));
+    if (webpBlob && webpBlob.type === "image/webp") {
+      return { blob: webpBlob, ext: "webp" };
+    }
+    const jpegBlob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    return jpegBlob ? { blob: jpegBlob, ext: "jpg" } : null;
+  }
+
+  async function decodeImageSource(file: File): Promise<{ width: number; height: number; draw: (ctx: CanvasRenderingContext2D, sx: number, sy: number, sw: number, sh: number, dw: number, dh: number) => void; release: () => void }> {
+    if (typeof createImageBitmap === "function") {
+      try {
+        const bitmap = await createImageBitmap(file);
+        return {
+          width: bitmap.width,
+          height: bitmap.height,
+          draw: (ctx, sx, sy, sw, sh, dw, dh) => ctx.drawImage(bitmap, sx, sy, sw, sh, 0, 0, dw, dh),
+          release: () => bitmap.close?.(),
+        };
+      } catch {
+        // Fallback to HTMLImageElement decoding for browsers where createImageBitmap rejects specific formats
+      }
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("Image decode failed"));
+        image.src = url;
+      });
+      return {
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        draw: (ctx, sx, sy, sw, sh, dw, dh) => ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh),
+        release: () => URL.revokeObjectURL(url),
+      };
+    } catch (err) {
+      URL.revokeObjectURL(url);
+      throw err;
+    }
+  }
+
+  async function prepareUploadImage(file: File): Promise<File> {
+    const isHeic = /heic|heif/i.test(file.type) || /\.(heic|heif)$/i.test(file.name);
+    if (!isHeic && file.size <= 2_800_000) return file;
+    try {
+      const source = await decodeImageSource(file);
+      try {
+        const maxSide = 1600;
+        const scale = Math.min(1, maxSide / Math.max(source.width, source.height, 1));
+        const targetW = Math.max(1, Math.round(source.width * scale));
+        const targetH = Math.max(1, Math.round(source.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return file;
+        source.draw(ctx, 0, 0, source.width, source.height, targetW, targetH);
+        const encoded = await encodeCanvasBlob(canvas, 0.84);
+        if (!encoded) return file;
+        return new File([encoded.blob], `upload.${encoded.ext}`, { type: encoded.blob.type });
+      } finally {
+        source.release();
+      }
+    } catch {
+      return file;
+    }
+  }
+
   async function cropCenterSquare() {
     if (!selectedFile) return;
     try {
-      const bitmap = await createImageBitmap(selectedFile);
-      const size = Math.min(bitmap.width, bitmap.height);
-      const sx = Math.floor((bitmap.width - size) / 2);
-      const sy = Math.floor((bitmap.height - size) / 2);
-      const canvas = document.createElement("canvas");
-      canvas.width = 720;
-      canvas.height = 720;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.drawImage(bitmap, sx, sy, size, size, 0, 0, 720, 720);
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.88));
-      if (blob) {
-        setCroppedFile(new File([blob], "cropped.webp", { type: "image/webp" }));
-        pushToast("Image cropped", "Square 1:1 preview crop applied cleanly.", "success");
+      const source = await decodeImageSource(selectedFile);
+      try {
+        const size = Math.min(source.width, source.height);
+        const sx = Math.floor((source.width - size) / 2);
+        const sy = Math.floor((source.height - size) / 2);
+        const canvas = document.createElement("canvas");
+        canvas.width = 720;
+        canvas.height = 720;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        source.draw(ctx, sx, sy, size, size, 720, 720);
+        const encoded = await encodeCanvasBlob(canvas, 0.88);
+        if (encoded) {
+          setCroppedFile(new File([encoded.blob], `cropped.${encoded.ext}`, { type: encoded.blob.type }));
+          pushToast("Image cropped", "Square 1:1 preview crop applied cleanly.", "success");
+        }
+      } finally {
+        source.release();
       }
     } catch {
       pushToast("Crop failed", "Could not crop image in this browser.", "error");
@@ -172,7 +246,7 @@ export default function ReportForm({ kind }: { kind: ItemKind }) {
   function handleFileDrop(event: DragEvent<HTMLLabelElement>) {
     event.preventDefault();
     const dropped = event.dataTransfer.files?.[0];
-    if (dropped && ["image/jpeg", "image/png", "image/webp"].includes(dropped.type)) {
+    if (dropped && (["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"].includes(dropped.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(dropped.name))) {
       setSelectedFile(dropped);
       setCroppedFile(null);
     }
@@ -213,10 +287,13 @@ export default function ReportForm({ kind }: { kind: ItemKind }) {
     fd.set("approximateTime", approxTime);
     fd.set("description", description);
     fd.set("condition", condition);
-    if (kind === "found") fd.set("finderMode", finderMode);
+    if (finderMode && kind === "found") fd.set("finderMode", finderMode);
     fd.set("privateDetails", JSON.stringify(facts));
     fd.set("consentAccepted", String(consentAccepted));
-    if (activeFile) fd.set("image", activeFile);
+    if (activeFile) {
+      const normalizedFile = await prepareUploadImage(activeFile);
+      fd.set("image", normalizedFile);
+    }
 
     try {
       const response = await fetch("/api/items", { method: "POST", body: fd });
@@ -502,7 +579,7 @@ export default function ReportForm({ kind }: { kind: ItemKind }) {
                     ref={fileInputRef}
                     aria-label="Upload item photograph"
                     type="file"
-                    accept="image/jpeg,image/png,image/webp"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
                     capture={kind === "found" ? "environment" : undefined}
                     onChange={(e) => {
                       const f = e.target.files?.[0] ?? null;

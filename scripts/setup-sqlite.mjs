@@ -2,9 +2,15 @@ import { createHash, randomUUID } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { databaseUrl } from "../src/lib/server/sqlite-url.mjs";
+import { databaseUrl, isPostgresUrl } from "../src/lib/server/sqlite-url.mjs";
 
-const url = process.argv.includes("--demo")
+const demoFlag = process.argv.includes("--demo");
+if (!demoFlag && isPostgresUrl()) {
+  console.info("PostgreSQL database configured; skipping local SQLite file setup.");
+  process.exit(0);
+}
+
+const url = demoFlag
   ? databaseUrl(process.env.DEMO_DATABASE_URL || "file:./.data/campus-demo.sqlite")
   : databaseUrl();
 const path = url.slice(5).split("?")[0];

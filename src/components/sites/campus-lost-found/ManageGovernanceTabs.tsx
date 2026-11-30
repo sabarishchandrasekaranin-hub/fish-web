@@ -214,7 +214,7 @@ export function ManagePrivacyTab({ userRole }: { userRole: UserRole }) {
           <h2 style={{ margin: 0, fontSize: 18, display: "flex", alignItems: "center", gap: 8 }}>
             <Lock size={17} color="#8a6fd7" /> Retention &amp; Session Timeout Policy
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))", gap: 10 }}>
             <label style={{ display: "grid", gap: 4, fontSize: 12.5, color: "var(--text-muted)" }}>
               Retention days
               <input type="number" min={30} max={3650} value={days} onChange={(e) => setDays(Number(e.target.value))} disabled={!canMutate} style={{ minHeight: 38, padding: "0 10px", borderRadius: 8, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />

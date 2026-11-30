@@ -19,7 +19,7 @@ export class DatabaseUnavailableError extends Error {
 export async function connectDatabase(): Promise<void> {
   globalDatabase.campusDatabaseReady ??= initializeDatabase().catch((cause: unknown) => {
     globalDatabase.campusDatabaseReady = undefined;
-    throw new DatabaseUnavailableError("SQLite is unavailable. Run npm run db:setup and check DATABASE_URL and SQLite file permissions.", { cause });
+    throw new DatabaseUnavailableError("Database is unavailable. Check DATABASE_URL (SQLite or PostgreSQL) and schema status.", { cause });
   });
   return globalDatabase.campusDatabaseReady;
 }

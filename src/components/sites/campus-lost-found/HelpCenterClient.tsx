@@ -197,7 +197,7 @@ export default function HelpCenterClient() {
               ) : (
                 <form onSubmit={submitHelp} style={{ display: "grid", gap: 14 }}>
                   <h2 style={{ margin: 0, fontSize: 20 }}>Contact the Campus Help Desk</h2>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 12 }}>
                     <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
                       Your name
                       <input required value={contactName} onChange={(e) => setContactName(e.target.value)} style={{ minHeight: 40, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
@@ -207,7 +207,7 @@ export default function HelpCenterClient() {
                       <input required type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} style={{ minHeight: 40, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
                     </label>
                   </div>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 12 }}>
                     <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
                       Category
                       <select value={contactCategory} onChange={(e) => setContactCategory(e.target.value)} style={{ minHeight: 40, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }}>

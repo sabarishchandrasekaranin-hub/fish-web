@@ -468,7 +468,7 @@ export default function BrowseItems() {
                 <CategoryBadge category={previewItem.category} />
               </div>
               <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--text-primary)" }}>{previewItem.description}</p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, fontSize: 13, color: "var(--text-muted)", padding: 12, borderRadius: 12, background: "var(--bg-deep)" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 8, fontSize: 13, color: "var(--text-muted)", padding: 12, borderRadius: 12, background: "var(--bg-deep)" }}>
                 <div><strong>Reference:</strong> {previewItem.referenceCode}</div>
                 <div><strong>Building:</strong> {previewItem.building}</div>
                 <div><strong>Brand:</strong> {previewItem.brand ?? "Unspecified"}</div>

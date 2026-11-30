@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CheckCircle2, Clock, FileCheck2, HelpCircle, PackageSearch, ShieldAlert, Sparkles, Tag, X } from "lucide-react";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { getCategoryMeta } from "@/lib/campus/categories";
 import { ROLE_ACCENTS, ROLE_LABELS } from "@/lib/campus/permissions";
 import type { UserRole } from "@/lib/campus/types";
@@ -329,6 +329,8 @@ export function DialogModal({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const pressedOutsideRef = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -340,22 +342,35 @@ export function DialogModal({
     }
   }, [open]);
 
+  const isOutsideDialog = (clientX: number, clientY: number) => {
+    const dialog = ref.current;
+    if (!dialog) return false;
+    const rect = dialog.getBoundingClientRect();
+    return clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom;
+  };
+
   return (
     <dialog
       ref={ref}
       className="campus-dialog"
       data-lenis-prevent
-      aria-labelledby="campus-modal-title"
+      aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
-      onClick={(event) => {
-        if (event.target === ref.current) onClose();
+      onPointerDown={(event) => {
+        pressedOutsideRef.current = isOutsideDialog(event.clientX, event.clientY);
+      }}
+      onPointerUp={(event) => {
+        if (pressedOutsideRef.current && isOutsideDialog(event.clientX, event.clientY)) {
+          onClose();
+        }
+        pressedOutsideRef.current = false;
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "18px 22px", borderBottom: "1px solid var(--border-subtle)" }}>
-        <h2 id="campus-modal-title" style={{ margin: 0, fontSize: 18, fontWeight: 680, color: "var(--text-primary)" }}>
+        <h2 id={titleId} style={{ margin: 0, fontSize: 18, fontWeight: 680, color: "var(--text-primary)" }}>
           {title}
         </h2>
         <button
@@ -367,7 +382,7 @@ export function DialogModal({
           <X size={16} />
         </button>
       </div>
-      <div data-lenis-prevent style={{ padding: "20px 22px", overflowY: "auto", maxHeight: "calc(88vh - 76px)" }}>
+      <div data-lenis-prevent className="campus-dialog-body">
         {children}
       </div>
     </dialog>
@@ -385,7 +400,7 @@ export function WorkflowStepper({
     <ol
       style={{
         display: "grid",
-        gridTemplateColumns: `repeat(${Math.min(steps.length, 4)}, minmax(0, 1fr))`,
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 155px), 1fr))",
         gap: 10,
         listStyle: "none",
         margin: 0,

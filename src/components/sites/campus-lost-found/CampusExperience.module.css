@@ -65,6 +65,7 @@
   z-index: 4;
   bottom: auto;
   transform: translateY(100vh);
+  transform: translateY(100dvh);
   background:
     radial-gradient(ellipse 68% 48% at 62% 16%, rgb(61 126 162 / 46%) 0%, transparent 62%),
     linear-gradient(180deg, #265780 0%, #244f76 34%, #182a4e 70%, #111a32 100%);
@@ -199,6 +200,7 @@
   color: #272044 !important;
   background: rgb(255 255 255 / 54%);
   box-shadow: 0 6px 16px rgb(82 59 111 / 10%);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -244,6 +246,7 @@
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 24px;
   background: rgb(255 255 255 / 5%);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
@@ -303,6 +306,7 @@
   background:
     radial-gradient(ellipse at 92% 9%, rgb(66 209 220 / 15%), transparent 42%),
     rgb(255 255 255 / 5%);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
@@ -454,6 +458,7 @@
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 24px;
   background: rgb(255 255 255 / 5%);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
@@ -485,6 +490,7 @@
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 24px;
   background: rgb(255 255 255 / 5%);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
@@ -646,6 +652,12 @@
     align-items: stretch;
     flex-direction: column;
     padding: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .howGrid {
+    grid-template-columns: 1fr;
   }
 }
 

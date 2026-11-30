@@ -167,10 +167,25 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "signup" | "creat
                   <button
                     type="button"
                     aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
-                    style={{ position: "absolute", right: 10, top: 9, background: "transparent", border: 0, color: "var(--text-muted)", cursor: "pointer" }}
+                    style={{
+                      position: "absolute",
+                      right: 4,
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      display: "grid",
+                      placeItems: "center",
+                      width: 36,
+                      height: 36,
+                      borderRadius: 8,
+                      background: "transparent",
+                      border: 0,
+                      color: "var(--text-muted)",
+                      cursor: "pointer",
+                    }}
                   >
-                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    {showPassword ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
                   </button>
                 </div>
                 {isRegister && password && (

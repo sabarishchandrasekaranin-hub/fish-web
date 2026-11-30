@@ -751,18 +751,54 @@ export default function PeachScene() {
       height: Math.max(host.clientHeight || window.innerHeight, 1),
     });
 
-    const getCappedPixelRatio = () => Math.min(window.devicePixelRatio || 1, 2);
+    const nav = window.navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const isConstrainedDevice =
+      Boolean(nav.connection?.saveData) ||
+      (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) ||
+      (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 2);
 
     const initialDims = getHostDimensions();
     const isInitiallyNarrow = initialDims.width <= 760;
     let reduceMotion = isReducedMotionPreferred();
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: !isConstrainedDevice,
+        powerPreference: isConstrainedDevice || isInitiallyNarrow ? "default" : "high-performance",
+      });
     } catch (error) {
       if (process.env.NODE_ENV !== "production") console.warn("Campus 3D scene unavailable; CSS ocean layer remains active.", error);
       return;
     }
+
+    const gl = renderer.getContext();
+    let isSoftwareRenderer = false;
+    try {
+      const debugInfo = gl?.getExtension("WEBGL_debug_renderer_info");
+      const rawRenderer = debugInfo && gl ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) ?? "") : "";
+      isSoftwareRenderer = /swiftshader|llvmpipe|software|angle.*basic|mesa offscreen/i.test(rawRenderer);
+    } catch {
+      // Blocked in hardened privacy browsers (e.g. Brave strict, Firefox RFP) — treat as normal hardware.
+    }
+    const qualityTier = isSoftwareRenderer || isConstrainedDevice ? "lightweight" : isInitiallyNarrow ? "balanced" : "high";
+    const supportsMirrorReflection = qualityTier !== "lightweight";
+    const supportsHalfFloatRT = Boolean(
+      gl &&
+        (renderer.capabilities.isWebGL2
+          ? gl.getExtension("EXT_color_buffer_half_float") || gl.getExtension("EXT_color_buffer_float")
+          : gl.getExtension("OES_texture_half_float") && gl.getExtension("OES_texture_half_float_linear")),
+    );
+
+    const getCappedPixelRatio = () => {
+      const dpr = window.devicePixelRatio || 1;
+      if (qualityTier === "lightweight") return Math.min(dpr, 1.25);
+      if (qualityTier === "balanced") return Math.min(dpr, 1.5);
+      return Math.min(dpr, 2);
+    };
     const initialPr = getCappedPixelRatio();
     renderer.setPixelRatio(initialPr);
     renderer.setSize(initialDims.width, initialDims.height);
@@ -795,13 +831,14 @@ export default function PeachScene() {
     reflectionScene.add(reflHemiLight, reflKey, reflFill);
     reflectionScene.environmentIntensity = 1.15;
 
-    const halfWidth = Math.max(1, Math.floor(initialDims.width * initialPr * 0.5));
-    const halfHeight = Math.max(1, Math.floor(initialDims.height * initialPr * 0.5));
+    const reflectionScale = qualityTier === "high" ? 0.5 : 0.35;
+    const halfWidth = Math.max(1, Math.floor(initialDims.width * initialPr * reflectionScale));
+    const halfHeight = Math.max(1, Math.floor(initialDims.height * initialPr * reflectionScale));
     const reflectionRT = new THREE.WebGLRenderTarget(halfWidth, halfHeight, {
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
       depthBuffer: true,
-      type: THREE.HalfFloatType,
+      type: supportsHalfFloatRT ? THREE.HalfFloatType : THREE.UnsignedByteType,
     });
     const reflectionBlitGeo = new THREE.PlaneGeometry(2, 2);
     const reflectionBlitMat = new THREE.ShaderMaterial({
@@ -835,10 +872,11 @@ export default function PeachScene() {
     const pmrem = new THREE.PMREMGenerator(renderer);
     let environmentTarget: THREE.WebGLRenderTarget | undefined;
     let disposed = false;
+    let contextLost = false;
     let isInViewport = true;
     let needsRender = true;
     let hasActiveFishClip = false;
-    let reflectionCurrentlyActive = true;
+    let reflectionCurrentlyActive = supportsMirrorReflection;
 
     let mixer: THREE.AnimationMixer | undefined;
     const footerJellyMixers: THREE.AnimationMixer[] = [];
@@ -1054,7 +1092,7 @@ export default function PeachScene() {
             heroWaterlineY - 0.05,
           ) * heroExitFade;
       }
-      reflectionCurrentlyActive = heroMostlyInView && surfaceFade > 0.004;
+      reflectionCurrentlyActive = supportsMirrorReflection && heroMostlyInView && surfaceFade > 0.004;
 
       if (heroReflectionRig && heroReflectionGroup) {
         heroReflectionGroup.visible = reflectionCurrentlyActive;
@@ -1071,7 +1109,7 @@ export default function PeachScene() {
       }
 
       // Keep canvas visible across the entire page so the shared fish swims continuously
-      renderer.domElement.style.opacity = "1";
+      renderer.domElement.style.opacity = contextLost ? "0" : "1";
 
       // Fade hero bubbles cleanly as fish dives into dark middle sections
       const bubbleFade = 1 - THREE.MathUtils.smoothstep(s, sHeroEnd * 0.45, sHeroEnd * 0.85);
@@ -1118,7 +1156,7 @@ export default function PeachScene() {
     };
 
     const renderSceneOutput = () => {
-      if (disposed || document.visibilityState === "hidden") return;
+      if (disposed || contextLost || document.visibilityState === "hidden") return;
       if (reflectionCurrentlyActive) {
         renderer.setRenderTarget(reflectionRT);
         renderer.render(reflectionScene, camera);
@@ -1135,7 +1173,7 @@ export default function PeachScene() {
     };
 
     const renderStaticFrame = () => {
-      if (disposed || document.visibilityState === "hidden") return;
+      if (disposed || contextLost || document.visibilityState === "hidden") return;
       scene.rotation.y = 0;
       reflectionScene.rotation.y = 0;
       if (mixer && mixer.time !== 0) mixer.setTime(0);
@@ -1444,7 +1482,7 @@ export default function PeachScene() {
     }
 
     const isMainSceneActive = (): boolean => {
-      if (disposed || reduceMotion || !isInViewport) return false;
+      if (disposed || contextLost || reduceMotion || !isInViewport) return false;
       if (needsRender) return true;
       if (!heroFishRig) return bubbles.length > 0;
       return true;
@@ -1544,6 +1582,24 @@ export default function PeachScene() {
     let lastHostH = initialDims.height;
     let lastPr = initialPr;
 
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      contextLost = true;
+      renderer.domElement.style.opacity = "0";
+    };
+
+    const onContextRestored = () => {
+      contextLost = false;
+      needsRender = true;
+      renderer.domElement.style.opacity = "1";
+      updateCachedHeroMetrics();
+      if (reduceMotion) renderStaticFrame();
+      else wakeSceneLoop(true);
+    };
+
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+    renderer.domElement.addEventListener("webglcontextrestored", onContextRestored);
+
     const handleResizeOrLayout = () => {
       const { width, height } = getHostDimensions();
       const pr = getCappedPixelRatio();
@@ -1556,8 +1612,8 @@ export default function PeachScene() {
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
         reflectionRT.setSize(
-          Math.max(1, Math.floor(width * pr * 0.5)),
-          Math.max(1, Math.floor(height * pr * 0.5)),
+          Math.max(1, Math.floor(width * pr * reflectionScale)),
+          Math.max(1, Math.floor(height * pr * reflectionScale)),
         );
       }
       updateCachedHeroMetrics();
@@ -1604,6 +1660,8 @@ export default function PeachScene() {
     return () => {
       disposed = true;
       unsubscribeLoop();
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+      renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       mixer?.stopAllAction();

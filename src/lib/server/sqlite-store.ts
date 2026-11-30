@@ -2,8 +2,9 @@ import "server-only";
 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma as PostgresPrisma, PrismaClient as PostgresPrismaClient } from "@fish-web/postgres-client";
 import { Types, type Model } from "mongoose";
-import { databaseUrl } from "./sqlite-url.mjs";
+import { databaseUrl, isPostgresUrl } from "./sqlite-url.mjs";
 
 type Row = Record<string, unknown>;
 type Predicate = Record<string, unknown>;
@@ -34,11 +35,27 @@ interface WriteOptions {
   upsert?: boolean;
 }
 
-const globalClient = globalThis as typeof globalThis & { campusPrisma?: PrismaClient };
+type AnyPrismaClient = PrismaClient | PostgresPrismaClient;
+
+const globalClient = globalThis as typeof globalThis & {
+  campusPrisma?: AnyPrismaClient;
+  campusPrismaUrl?: string;
+};
 const transactionContext = new AsyncLocalStorage<Prisma.TransactionClient>();
 
+export function activeDatabaseEngine(): "postgresql" | "sqlite" {
+  return isPostgresUrl() ? "postgresql" : "sqlite";
+}
+
 export function sqliteClient(): PrismaClient {
-  return globalClient.campusPrisma ??= new PrismaClient({ datasourceUrl: databaseUrl() });
+  const url = databaseUrl();
+  if (!globalClient.campusPrisma || globalClient.campusPrismaUrl !== url) {
+    globalClient.campusPrismaUrl = url;
+    globalClient.campusPrisma = isPostgresUrl(url)
+      ? new PostgresPrismaClient({ datasourceUrl: url })
+      : new PrismaClient({ datasourceUrl: url });
+  }
+  return globalClient.campusPrisma as PrismaClient;
 }
 
 export function campusDatabase(): Prisma.TransactionClient {
@@ -98,7 +115,9 @@ function literalSearch(source: string) {
 }
 
 function duplicateKey(error: unknown): boolean {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002";
+  if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") return true;
+  if (error instanceof PostgresPrisma.PrismaClientKnownRequestError && error.code === "P2002") return true;
+  return typeof error === "object" && error !== null && "code" in error && (error as { code?: string }).code === "P2002";
 }
 
 class CampusQuery<T> implements PromiseLike<T> {
@@ -189,6 +208,10 @@ export function sqliteModel<T>(name: ModelName, shape: Model<T>): Model<T> {
       if (value instanceof RegExp || (value && typeof value === "object" && "$regex" in value)) {
         const regex = value instanceof RegExp ? value : new RegExp(String(value.$regex), "$options" in value ? String(value.$options) : "");
         const { exact, value: search } = literalSearch(regex.source);
+        if (activeDatabaseEngine() === "postgresql") {
+          const mode = regex.ignoreCase ? { mode: "insensitive" as const } : {};
+          return [fieldName, exact ? { equals: search, ...mode } : { contains: search, ...mode }];
+        }
         const fieldSql = Prisma.raw(`"${fieldName}"`);
         const searchField = regex.ignoreCase ? Prisma.sql`lower(${fieldSql})` : fieldSql;
         const searchText = regex.ignoreCase ? Prisma.sql`lower(${search})` : Prisma.sql`${search}`;

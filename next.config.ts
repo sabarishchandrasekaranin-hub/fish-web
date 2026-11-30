@@ -2,7 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  output: "standalone",
+  output: process.env.VERCEL ? undefined : "standalone",
+  serverExternalPackages: ["@prisma/client", "@fish-web/postgres-client", "prisma", "sharp"],
+  outputFileTracingIncludes: {
+    "/api/**/*": ["./node_modules/@fish-web/postgres-client/**/*", "./node_modules/.prisma/client/**/*"],
+  },
   async headers() {
     return [
       {

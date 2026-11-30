@@ -5,7 +5,7 @@
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  padding: clamp(56px, 8vh, 96px) clamp(24px, 6.4vw, 96px) 26px;
+  padding: clamp(56px, 8vh, 96px) max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-right, 0px)) calc(26px + env(safe-area-inset-bottom, 0px)) max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-left, 0px));
   color: #f5f8ff;
   background: transparent;
 }
@@ -131,6 +131,7 @@
   border-radius: 999px;
   color: #f9fbff;
   background: rgb(17 26 50 / 34%);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 13px;
   font-weight: 580;
@@ -156,6 +157,7 @@
   border-color: #f09792;
   color: #111a32;
   background: #f09792;
+  -webkit-backdrop-filter: none;
   backdrop-filter: none;
   font-weight: 660;
   text-shadow: none;
@@ -296,7 +298,7 @@
 @media (max-width: 620px) {
   .footer {
     min-height: auto;
-    padding: 48px 20px 22px;
+    padding: 48px max(20px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
   }
 
   .waterLight {

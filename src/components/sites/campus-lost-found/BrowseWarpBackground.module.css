@@ -13,6 +13,7 @@
   width: 100%;
   height: 100vh;
   height: 100dvh;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 84%, transparent);
   mask-image: linear-gradient(to bottom, transparent, black 8%, black 84%, transparent);
   opacity: 0.8;
 }

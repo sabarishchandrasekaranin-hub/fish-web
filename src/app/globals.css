@@ -90,6 +90,18 @@
     @apply font-sans;
     background: var(--bg-deep);
     color: var(--text-primary);
+    scroll-padding-top: calc(5.25rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   html.lenis,
@@ -116,6 +128,7 @@
 dialog.campus-dialog {
   width: min(calc(100vw - 32px), 620px);
   max-height: min(88vh, 780px);
+  max-height: min(88dvh, 780px);
   margin: auto;
   padding: 0;
   border: 1px solid rgb(255 255 255 / 16%);
@@ -126,10 +139,35 @@ dialog.campus-dialog {
   overscroll-behavior: contain;
 }
 
+.campus-dialog-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  max-height: calc(88vh - 76px);
+  max-height: calc(88dvh - 76px);
+  overscroll-behavior: contain;
+}
+
 dialog.campus-dialog::backdrop {
+  overflow: hidden;
   background: rgb(4 8 24 / 72%);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   overscroll-behavior: contain;
+}
+
+/* Prevent iOS Safari automatic zoom on focused text/select controls without altering desktop sizing */
+@media (max-width: 768px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+  select,
+  textarea {
+    font-size: max(16px, 1rem) !important;
+  }
+}
+
+@media (pointer: coarse) {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    min-height: 44px;
+  }
 }
 
 /* View Transitions (250ms smooth cross-fade + slide, zero pointer capture) */

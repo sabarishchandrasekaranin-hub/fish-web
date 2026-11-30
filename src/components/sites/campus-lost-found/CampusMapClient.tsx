@@ -478,7 +478,7 @@ export function CampusMapExplorer({
                 </div>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 135px), 1fr))", gap: 10 }}>
                 <div style={{ padding: 12, borderRadius: 12, background: "rgb(248 133 141 / 10%)", border: "1px solid rgb(248 133 141 / 25%)" }}>
                   <div style={{ fontSize: 20, fontWeight: 700, color: "#f8858d" }}>{selectedBuilding.lostCount}</div>
                   <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Lost nearby</div>

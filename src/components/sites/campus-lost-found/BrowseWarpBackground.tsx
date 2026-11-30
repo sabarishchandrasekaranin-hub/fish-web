@@ -127,7 +127,17 @@ export function BrowseWarpBackground() {
       const nextHeight = canvas.clientHeight;
       if (!nextWidth || !nextHeight) return;
 
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.65, Math.sqrt(maxCanvasPixels / (nextWidth * nextHeight)));
+      const nav = window.navigator as Navigator & {
+        deviceMemory?: number;
+        connection?: { saveData?: boolean };
+      };
+      const isCoarsePointer = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
+      const isConstrainedDevice =
+        Boolean(nav.connection?.saveData) ||
+        (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) ||
+        (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 2);
+      const maxDpr = isConstrainedDevice ? 1.15 : isCoarsePointer ? 1.35 : 1.65;
+      const ratio = Math.min(window.devicePixelRatio || 1, maxDpr, Math.sqrt(maxCanvasPixels / (nextWidth * nextHeight)));
       const pixelWidth = Math.max(1, Math.floor(nextWidth * ratio));
       const pixelHeight = Math.max(1, Math.floor(nextHeight * ratio));
       if (width === nextWidth && height === nextHeight && canvas.width === pixelWidth && canvas.height === pixelHeight) return;
@@ -139,7 +149,9 @@ export function BrowseWarpBackground() {
       context.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
       context.lineCap = "round";
 
-      const count = Math.min(190, Math.max(68, Math.round(width * height / 7_500)));
+      const maxStars = isConstrainedDevice ? 110 : 190;
+      const minStars = isConstrainedDevice ? 48 : 68;
+      const count = Math.min(maxStars, Math.max(minStars, Math.round(width * height / 7_500)));
       stars.length = Math.min(stars.length, count);
       while (stars.length < count) {
         const star = { x: 0, y: 0, depth: 1 };

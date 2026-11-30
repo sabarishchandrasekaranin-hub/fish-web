@@ -317,7 +317,7 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
             <p style={{ margin: 0, fontSize: 14, color: "var(--text-primary)", lineHeight: 1.6 }}>{activeRow.summary}</p>
 
             {/* All user-entered fields */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 12, borderRadius: 12, background: "var(--bg-deep)", fontSize: 12.5 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 8, padding: 12, borderRadius: 12, background: "var(--bg-deep)", fontSize: 12.5 }}>
               <div><span style={{ color: "var(--text-muted)" }}>Submitter:</span> <strong>{activeRow.submitterName}</strong></div>
               <div><span style={{ color: "var(--text-muted)" }}>Contact:</span> <strong>{activeRow.submitterEmail}</strong></div>
               {Object.entries(activeRow.fields).map(([k, v]) => (
@@ -409,7 +409,7 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
       {/* Lost vs Found Side-by-Side Comparison Modal */}
       <DialogModal open={compareOpen} title="Side-by-Side Lost vs. Found Comparison" onClose={() => setCompareOpen(false)}>
         <div style={{ display: "grid", gap: 14 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 12 }}>
             <select value={compareLost?.id ?? ""} onChange={(e) => setCompareLostId(e.target.value)} style={{ minHeight: 38, borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)", padding: "0 10px" }}>
               {lostChoices.map((c) => <option key={c.id} value={c.id}>{c.referenceCode} · {c.title}</option>)}
             </select>
@@ -417,7 +417,7 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
               {foundChoices.map((c) => <option key={c.id} value={c.id}>{c.referenceCode} · {c.title}</option>)}
             </select>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 12 }}>
             {[compareLost, compareFound].map((side, idx) =>
               side ? (
                 <div key={side.uid} style={{ padding: 14, borderRadius: 14, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", display: "grid", gap: 8 }}>

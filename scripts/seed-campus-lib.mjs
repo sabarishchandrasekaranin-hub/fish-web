@@ -1,6 +1,7 @@
 import { createCipheriv, createHash, randomBytes, scryptSync } from "node:crypto";
 import { Prisma, PrismaClient } from "@prisma/client";
 import mongoose from "mongoose";
+import { isPostgresUrl } from "../src/lib/server/sqlite-url.mjs";
 import { prepareRow } from "./sqlite-import-row.mjs";
 
 function hashPwd(password) {
@@ -26,16 +27,27 @@ export async function seedCampusDatabase(sqliteUrl, encKeyHex, authSecret, optio
     throw new Error("64-hex DATA_ENCRYPTION_KEY and 32+ char AUTH_SECRET are required.");
   }
 
-  const database = new PrismaClient({ datasourceUrl: sqliteUrl });
+  let ClientClass = PrismaClient;
+  let dmmf = Prisma.dmmf;
+  if (isPostgresUrl(sqliteUrl)) {
+    const pgMod = await import("@fish-web/postgres-client");
+    ClientClass = pgMod.PrismaClient;
+    dmmf = pgMod.Prisma.dmmf;
+  }
+
+  const database = new ClientClass({ datasourceUrl: sqliteUrl });
   try {
     return await database.$transaction(async (transaction) => {
-      for (const model of Prisma.dmmf.datamodel.models) {
+      for (const model of dmmf.datamodel.models) {
         const delegate = transaction[model.name.charAt(0).toLowerCase() + model.name.slice(1)];
-        if (await delegate.count()) throw new Error("Use an empty, dedicated SQLite database for demo data.");
+        if (await delegate.count()) {
+          if (options.ifEmpty) return { skipped: true, items: 0, claims: 0, accounts: 0 };
+          throw new Error("Use an empty, dedicated database for demo data.");
+        }
       }
 
       return writeDemoData(transaction, encKeyHex, authSecret, options);
-    }, { timeout: 30000 });
+    }, { timeout: 60000 });
   } finally {
     await database.$disconnect();
   }
