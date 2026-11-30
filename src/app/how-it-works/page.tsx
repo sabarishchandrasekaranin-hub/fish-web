@@ -4,7 +4,7 @@ import { PageHeader, SpotlightCard } from "@/components/ui/CampusUI";
 import styles from "@/components/sites/campus-lost-found/Campus.module.css";
 
 export const metadata = {
-  title: "How It Works | Campus Lost & Found",
+  title: "How It Works | Fish Web",
   description: "Step-by-step lifecycle, ownership verification rules, 180-day retention policy, and privacy boundaries.",
 };
 

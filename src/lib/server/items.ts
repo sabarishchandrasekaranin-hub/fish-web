@@ -166,7 +166,7 @@ export async function createMatchSuggestions(item: ItemRecord & { _id: Types.Obj
     void SavedAlert.updateOne({ _id: alert._id }, { $set: { lastTriggeredAt: new Date() } });
     void sendCampusMail({
       to: alert.email,
-      subject: `Campus Lost & Found Alert: ${item.title}`,
+      subject: `Fish Web Alert: ${item.title}`,
       text: `A ${item.kind} report matching your saved search was just posted: ${item.title} at ${item.building || item.location} (${item.referenceCode}).`,
       category: "alert",
     });

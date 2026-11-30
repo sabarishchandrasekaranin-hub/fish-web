@@ -42,7 +42,7 @@ export async function GET(request: Request) {
       }
       if (format === "pdf") {
         const lines = rows.map((r) => `${r[0].slice(0, 19)} | ${r[2]} | ${r[3]} | ${r[4]}:${r[5]} ${r[6] ? `(${r[6]})` : ""}`);
-        const buf = buildPdfBuffer("Campus Lost & Found - Audit Log", `Exported ${new Date().toISOString()} (${rows.length} entries)`, lines);
+        const buf = buildPdfBuffer("Fish Web - Audit Log", `Exported ${new Date().toISOString()} (${rows.length} entries)`, lines);
         return new Response(new Uint8Array(buf), {
           headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="campus-audit-log.pdf"' },
         });
@@ -89,7 +89,7 @@ export async function GET(request: Request) {
     }
     if (format === "pdf") {
       const lines = rows.map((r) => `${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]}`);
-      const buf = buildPdfBuffer("Campus Lost & Found - Submissions Export", `Generated ${new Date().toISOString()} (${rows.length} records)`, lines);
+      const buf = buildPdfBuffer("Fish Web - Submissions Export", `Generated ${new Date().toISOString()} (${rows.length} records)`, lines);
       return new Response(new Uint8Array(buf), {
         headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="campus-submissions.pdf"' },
       });

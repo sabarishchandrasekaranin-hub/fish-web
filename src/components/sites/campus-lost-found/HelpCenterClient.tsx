@@ -133,7 +133,7 @@ export default function HelpCenterClient() {
                 <LockKeyhole size={19} color="#3ab3f8" /> Digital Personal Data Protection ({DPDP_NOTICE_VERSION})
               </h2>
               <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.7, color: "var(--text-muted)" }}>
-                <strong>Data collected &amp; specific purpose:</strong> Campus Lost &amp; Found collects your campus name, email, department, report descriptors, optional stripped WebP images, and encrypted ownership answers strictly for reuniting lost property, verifying lawful claims, and maintaining auditable handover records.
+                <strong>Data collected &amp; specific purpose:</strong> Fish Web (Lost &amp; Found) collects your campus name, email, department, report descriptors, optional stripped WebP images, and encrypted ownership answers strictly for reuniting lost property, verifying lawful claims, and maintaining auditable handover records.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
                 <div style={{ padding: 14, borderRadius: 12, background: "var(--bg-deep)" }}>

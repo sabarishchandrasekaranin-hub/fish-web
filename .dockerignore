@@ -35,9 +35,13 @@ Thumbs.db
 AGENTS.md
 CLAUDE.md
 
-# Docs / research (large, not needed at runtime)
+# Docs / dev-only scripts (not needed at runtime)
 docs
-scripts
+scripts/*
+!scripts/docker-entrypoint.mjs
+!scripts/setup-sqlite.mjs
+!scripts/seed-campus-lib.mjs
+!scripts/sqlite-import-row.mjs
 
 # Docker files themselves (no need to copy into image)
 Dockerfile

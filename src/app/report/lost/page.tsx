@@ -1,6 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import ReportForm from "@/components/sites/campus-lost-found/ReportForm";
 import styles from "@/components/sites/campus-lost-found/Campus.module.css";
+
+export const metadata: Metadata = {
+  title: "Report Lost Item | Fish Web",
+  description: "Report a missing item on Fish Web with encrypted verification clues.",
+};
 
 function ReportFallback() {
   return (

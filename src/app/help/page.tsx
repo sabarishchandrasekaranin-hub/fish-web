@@ -3,7 +3,7 @@ import HelpCenterClient from "@/components/sites/campus-lost-found/HelpCenterCli
 import styles from "@/components/sites/campus-lost-found/Campus.module.css";
 
 export const metadata = {
-  title: "Help & Privacy | Campus Lost & Found",
+  title: "Help & Privacy | Fish Web",
   description: "FAQ, DPDP privacy guidelines, campus desk safety rules, and Help Desk contact form.",
 };
 

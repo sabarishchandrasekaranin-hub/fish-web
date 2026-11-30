@@ -1,6 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import BrowseItems from "@/components/sites/campus-lost-found/BrowseItems";
 import styles from "@/components/sites/campus-lost-found/Campus.module.css";
+
+export const metadata: Metadata = {
+  title: "Browse Items | Fish Web",
+  description: "Search and filter lost and found belongings across campus on Fish Web.",
+};
 
 function BrowseFallback() {
   return (

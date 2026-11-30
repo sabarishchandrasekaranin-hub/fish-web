@@ -1,6 +1,6 @@
-# What the Fish Man — Lost and Found Management System
+# Fish Web — Lost and Found Management System
 
-> **Lovely Professional University · CSE 326 · Team NDH**
+> **Lovely Professional University · CSE 326 · Team NDH · Project: LOST & FOUND**
 > Centralized, privacy-preserving Campus Lost & Found Management System featuring an interactive 3D scroll-diving ocean hero scene, Warp Speed browse experience, AES-256-GCM encrypted verification proofs, automated matching, role-governed staff review & handover workflows, and SQLite + Prisma persistence.
 
 ---
@@ -86,11 +86,12 @@
 
 ---
 
-## Persistent Docker Deployment
+## Persistent Docker & Railway Deployment
 
-For platforms with a persistent storage volume mounted at `/data`:
+For platforms with a persistent storage volume mounted at `/data` (configured via `railway.toml` and `Dockerfile`):
 - `Dockerfile` packages the Next.js standalone server together with `prisma/migrations/` and `scripts/docker-entrypoint.mjs`.
-- On startup, `scripts/docker-entrypoint.mjs` automatically creates the database/upload directories, applies pending SQLite migrations idempotently (`scripts/setup-sqlite.mjs`), optionally seeds synthetic demo records when `SEED_DEMO_ON_EMPTY=1` on an empty database, and starts `server.js`.
+- On startup, `scripts/docker-entrypoint.mjs` ensures volume permissions for `/data/campus.sqlite` and `/data/uploads` (dropping privileges cleanly to `node` UID `1000` if started with root volume mount), applies pending SQLite migrations idempotently (`scripts/setup-sqlite.mjs`), optionally seeds synthetic demo records when `SEED_DEMO_ON_EMPTY=1` on an empty database, and starts `server.js`.
+- Insecure hardcoded demo passwords and default administrator accounts are automatically disabled in container deployments (`disableDefaultCredentials`); configure private admin credentials at runtime via `CAMPUS_ADMIN_EMAIL` and `CAMPUS_ADMIN_PASSWORD` if needed.
 - `/api/health` verifies active SQLite connectivity and returns HTTP `200` only when the database is initialized.
 
 ---

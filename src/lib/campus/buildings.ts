@@ -24,7 +24,7 @@ export const MAP_CAMPUS_CENTER: [number, number] = [-122.1704, 37.4275];
  */
 export const MAP_TILE_POLICY = {
   externalStyleEnv: "NEXT_PUBLIC_MAP_STYLE_URL",
-  attribution: "Campus Lost & Found Interactive Quadrangle Geometry",
+  attribution: "Fish Web Lost & Found Interactive Quadrangle Geometry",
 };
 
 function boxAround(lng: number, lat: number, halfW = 0.00055, halfH = 0.0004): [number, number][] {

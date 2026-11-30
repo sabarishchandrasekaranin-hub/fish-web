@@ -90,10 +90,10 @@ export default function CampusFooter({ user }: { user?: SafeUser | null }) {
               <span className={styles.footerBrandMark} aria-hidden="true">
                 <Fish size={17} strokeWidth={2.3} />
               </span>
-              <span>Campus Lost &amp; Found</span>
+              <span>Fish Web</span>
             </Link>
             <p className={styles.footerBrandTagline}>
-              Connecting lost belongings with their rightful owners.
+              Lost &amp; Found Management System — connecting lost belongings with their rightful owners.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export default function CampusFooter({ user }: { user?: SafeUser | null }) {
       </div>
 
       <div className={styles.legalRow}>
-        <span>Campus Lost &amp; Found&nbsp; © &nbsp;2026</span>
+        <span>Fish Web · Lost &amp; Found&nbsp; © &nbsp;2026</span>
         <div className={styles.legalLinks}>
           <Link href="/help?tab=privacy" prefetch={false}>Privacy &amp; safety</Link>
           <Link href="/how-it-works" prefetch={false}>Service guide</Link>

@@ -2,7 +2,7 @@ import { CampusMapExplorer } from "@/components/sites/campus-lost-found/CampusMa
 import styles from "@/components/sites/campus-lost-found/Campus.module.css";
 
 export const metadata = {
-  title: "Campus Map | Campus Lost & Found",
+  title: "Campus Map | Fish Web",
   description: "Explore spatial hotspots, building lost & found desks, and live open hours across campus.",
 };
 

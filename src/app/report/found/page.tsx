@@ -1,6 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import ReportForm from "@/components/sites/campus-lost-found/ReportForm";
 import styles from "@/components/sites/campus-lost-found/Campus.module.css";
+
+export const metadata: Metadata = {
+  title: "Report Found Item | Fish Web",
+  description: "Log a found item on Fish Web for secure owner matching and campus handover.",
+};
 
 function ReportFallback() {
   return (

@@ -57,7 +57,7 @@ export default function CampusIntro({ onComplete }: { onComplete: () => void }) 
         </div>
         <p className={styles.kicker}>CAMPUS COMMUNITY</p>
         <h1>
-          Campus <span>Lost &amp; Found</span>
+          Fish Web <span>Lost &amp; Found</span>
         </h1>
         <p className={styles.tagline}>Bringing lost things back to their owners.</p>
         <div className={styles.loading}>

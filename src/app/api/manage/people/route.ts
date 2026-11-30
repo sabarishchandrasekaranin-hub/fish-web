@@ -95,8 +95,8 @@ export async function POST(request: Request) {
 
     await sendCampusMail({
       to: email,
-      subject: "Campus Lost & Found Management Invite",
-      text: `You were invited as ${parsed.data.role} on Campus Lost & Found. Sign in at /sign-in.`,
+      subject: "Fish Web Management Invite",
+      text: `You were invited as ${parsed.data.role} on Fish Web (Lost & Found). Sign in at /sign-in.`,
       category: "invite",
     });
 

@@ -159,7 +159,7 @@ export async function POST(request: Request) {
       })));
       const receipt = await sendCampusMail({
         to: managers.map((manager) => manager.email),
-        subject: "Campus Lost & Found weekly summary",
+        subject: "Fish Web weekly summary",
         text: message,
         category: "weekly_summary",
       });

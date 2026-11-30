@@ -130,9 +130,9 @@ export default function CampusFrame({ children }: Readonly<{ children: React.Rea
         )}
 
         <header className={styles.header}>
-          <Link className={styles.brand} href="/" aria-label="Campus Lost & Found home">
+          <Link className={styles.brand} href="/" aria-label="Fish Web home">
             <span className={styles.brandMark}><Fish size={18} strokeWidth={2.3} aria-hidden="true" /></span>
-            <span>Campus Lost &amp; Found</span>
+            <span>Fish Web</span>
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">

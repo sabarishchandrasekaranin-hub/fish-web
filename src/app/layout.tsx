@@ -3,8 +3,8 @@ import CampusFrame from "@/components/sites/campus-lost-found/CampusFrame";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Campus Lost & Found | Lost something? Let's find it.",
-  description: "Report lost belongings, explore found items, verify ownership and arrange a supervised campus handover.",
+  title: "Fish Web | Lost & Found — Lost something? Let's find it.",
+  description: "Fish Web (Lost & Found Management System): report lost belongings, explore found items, verify ownership and arrange a supervised campus handover.",
 };
 
 export default function RootLayout({

@@ -1,7 +1,7 @@
 import TrackCenter from "@/components/sites/campus-lost-found/TrackCenter";
 
 export const metadata = {
-  title: "Track Report | Campus Lost & Found",
+  title: "Track Report | Fish Web",
   description: "Track live status of any lost/found item or ownership claim using its LF/CLM reference code.",
 };
 

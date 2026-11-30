@@ -69,7 +69,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
     await sendCampusMail({
       to: parsed.data.email.toLowerCase(),
       subject: `Status updates enabled for ${clean}`,
-      text: `You will receive status updates for Campus Lost & Found reference ${clean}.`,
+      text: `You will receive status updates for Fish Web reference ${clean}.`,
       category: "status_update",
     });
 

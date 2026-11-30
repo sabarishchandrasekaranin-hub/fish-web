@@ -21,7 +21,7 @@ function otpFp(otp, authSecret) {
   return createHash("sha256").update(`${authSecret}:${otp}`).digest("hex");
 }
 
-export async function seedCampusDatabase(sqliteUrl, encKeyHex, authSecret) {
+export async function seedCampusDatabase(sqliteUrl, encKeyHex, authSecret, options = {}) {
   if (!encKeyHex || !/^[a-f0-9]{64}$/i.test(encKeyHex) || !authSecret || authSecret.length < 32) {
     throw new Error("64-hex DATA_ENCRYPTION_KEY and 32+ char AUTH_SECRET are required.");
   }
@@ -34,7 +34,7 @@ export async function seedCampusDatabase(sqliteUrl, encKeyHex, authSecret) {
         if (await delegate.count()) throw new Error("Use an empty, dedicated SQLite database for demo data.");
       }
 
-      return writeDemoData(transaction, encKeyHex, authSecret);
+      return writeDemoData(transaction, encKeyHex, authSecret, options);
     }, { timeout: 30000 });
   } finally {
     await database.$disconnect();
@@ -52,7 +52,8 @@ function seedTable(transaction, tableName) {
   };
 }
 
-async function writeDemoData(transaction, encKeyHex, authSecret) {
+async function writeDemoData(transaction, encKeyHex, authSecret, options = {}) {
+  const disableDefaultCredentials = Boolean(options.disableDefaultCredentials);
   const categories = [
     "Electronics", "Keys & Access Cards", "Bags & Backpacks", "IDs & Cards", "Wallets",
     "Outerwear", "Accessories", "Books & Notes", "Water Bottles", "Lab & Sports Gear",
@@ -82,11 +83,11 @@ async function writeDemoData(transaction, encKeyHex, authSecret) {
       _id,
       name: acc.name,
       email: acc.email,
-      passwordHash: hashPwd(acc.pass),
+      passwordHash: hashPwd(disableDefaultCredentials ? randomBytes(24).toString("base64url") : acc.pass),
       role: acc.role,
       department: acc.department,
       phone: null,
-      disabledAt: null,
+      disabledAt: disableDefaultCredentials ? now : null,
       twoFactorEnabled: false,
       twoFactorSecretEnc: null,
       lastLoginAt: new Date(now.getTime() - 3600_000),
