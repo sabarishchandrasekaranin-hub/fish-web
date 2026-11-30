@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "npm run db:generate && node scripts/setup-postgres.mjs && node scripts/seed-postgres-demo.mjs && npx next build",
+  "buildCommand": "npm run build",
   "functions": {
     "src/app/api/**/*.ts": {
       "maxDuration": 30

@@ -1,11 +1,10 @@
 import { connectDatabase } from "@/lib/server/db";
-import { activeDatabaseEngine, sqliteClient } from "@/lib/server/sqlite-store";
+import { activeDatabaseEngine, campusDatabaseAdapter } from "@/lib/server/sqlite-store";
 
 export async function GET() {
   try {
     await connectDatabase();
-    const db = sqliteClient();
-    await db.$queryRaw`SELECT 1`;
+    await campusDatabaseAdapter().healthCheck();
     return Response.json(
       {
         ok: true,

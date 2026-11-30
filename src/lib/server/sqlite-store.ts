@@ -2,27 +2,20 @@ import "server-only";
 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { Prisma as PostgresPrisma, PrismaClient as PostgresPrismaClient } from "@fish-web/postgres-client";
 import { Types, type Model } from "mongoose";
+import type {
+  CampusDatabaseAdapter,
+  CampusTransactionAdapter,
+  Predicate,
+  PrismaTable,
+  Projection,
+  QueryArguments,
+  Row,
+} from "./campus-db-types";
+import { createPostgresAdapter } from "./postgres-client";
 import { databaseUrl, isPostgresUrl } from "./sqlite-url.mjs";
 
-type Row = Record<string, unknown>;
-type Predicate = Record<string, unknown>;
-type Projection = Record<string, boolean>;
-type QueryArguments = Record<string, unknown>;
 type ModelName = (typeof Prisma.ModelName)[keyof typeof Prisma.ModelName];
-
-interface PrismaTable {
-  findMany(args: QueryArguments): Promise<Row[]>;
-  findFirst(args: QueryArguments): Promise<Row | null>;
-  count(args: QueryArguments): Promise<number>;
-  create(args: QueryArguments): Promise<Row>;
-  createManyAndReturn(args: QueryArguments): Promise<Row[]>;
-  updateMany(args: QueryArguments): Promise<{ count: number }>;
-  updateManyAndReturn(args: QueryArguments): Promise<Row[]>;
-  deleteMany(args: QueryArguments): Promise<{ count: number }>;
-  groupBy(args: QueryArguments): Promise<Row[]>;
-}
 
 interface Update {
   $set?: Row;
@@ -36,33 +29,75 @@ interface WriteOptions {
 }
 
 const globalClient = globalThis as typeof globalThis & {
-  campusPrisma?: PrismaClient;
-  campusPrismaUrl?: string;
+  campusAdapter?: CampusDatabaseAdapter;
+  campusAdapterUrl?: string;
 };
-const transactionContext = new AsyncLocalStorage<Prisma.TransactionClient>();
+const transactionContext = new AsyncLocalStorage<CampusTransactionAdapter>();
+
+function wrapSqliteTransaction(tx: Prisma.TransactionClient): CampusTransactionAdapter {
+  const delegates = tx as unknown as Record<string, PrismaTable>;
+  return {
+    table: (delegateName) => delegates[delegateName],
+    queryRaw: <T = unknown>(query: Prisma.Sql) => tx.$queryRaw<T>(query),
+  };
+}
+
+function createSqliteAdapter(datasourceUrl: string): CampusDatabaseAdapter {
+  const client = new PrismaClient({ datasourceUrl });
+  const base = wrapSqliteTransaction(client);
+  return {
+    ...base,
+    connect: () => client.$connect(),
+    healthCheck: async () => {
+      await client.$queryRaw`SELECT 1`;
+    },
+    seedCatalogIfMissing: async (categories, locations, makeId) => {
+      const [categoriesCount, locationsCount] = await Promise.all([
+        client.category.count(),
+        client.campusLocation.count(),
+      ]);
+      if (categoriesCount && locationsCount) return;
+
+      await client.$transaction([
+        ...(categoriesCount
+          ? []
+          : categories.map((name) =>
+              client.category.upsert({ where: { name }, update: {}, create: { id: makeId(), name, active: true } }),
+            )),
+        ...(locationsCount
+          ? []
+          : locations.map((name) =>
+              client.campusLocation.upsert({ where: { name }, update: {}, create: { id: makeId(), name, active: true } }),
+            )),
+      ]);
+    },
+    runInTransaction: (action, options) =>
+      client.$transaction((tx) => action(wrapSqliteTransaction(tx)), options),
+  };
+}
 
 export function activeDatabaseEngine(): "postgresql" | "sqlite" {
   return isPostgresUrl() ? "postgresql" : "sqlite";
 }
 
-export function sqliteClient(): PrismaClient {
+export function campusDatabaseAdapter(): CampusDatabaseAdapter {
   const url = databaseUrl();
-  if (!globalClient.campusPrisma || globalClient.campusPrismaUrl !== url) {
-    globalClient.campusPrismaUrl = url;
-    globalClient.campusPrisma = isPostgresUrl(url)
-      ? (new PostgresPrismaClient({ datasourceUrl: url }) as unknown as PrismaClient)
-      : new PrismaClient({ datasourceUrl: url });
+  if (!globalClient.campusAdapter || globalClient.campusAdapterUrl !== url) {
+    globalClient.campusAdapterUrl = url;
+    globalClient.campusAdapter = isPostgresUrl(url)
+      ? createPostgresAdapter(url)
+      : createSqliteAdapter(url);
   }
-  return globalClient.campusPrisma;
+  return globalClient.campusAdapter;
 }
 
-export function campusDatabase(): Prisma.TransactionClient {
-  return transactionContext.getStore() ?? sqliteClient();
+export function campusDatabase(): CampusTransactionAdapter {
+  return transactionContext.getStore() ?? campusDatabaseAdapter();
 }
 
 export function campusTransaction<T>(action: () => Promise<T>): Promise<T> {
   if (transactionContext.getStore()) return action();
-  return sqliteClient().$transaction(
+  return campusDatabaseAdapter().runInTransaction(
     (transaction) => transactionContext.run(transaction, action),
     { maxWait: 5000, timeout: 10000 },
   );
@@ -70,7 +105,7 @@ export function campusTransaction<T>(action: () => Promise<T>): Promise<T> {
 
 function table(name: ModelName): PrismaTable {
   const delegate = name.charAt(0).toLowerCase() + name.slice(1);
-  return (campusDatabase() as unknown as Record<string, PrismaTable>)[delegate];
+  return campusDatabase().table(delegate);
 }
 
 function column(key: string): string {
@@ -113,9 +148,7 @@ function literalSearch(source: string) {
 }
 
 function duplicateKey(error: unknown): boolean {
-  if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") return true;
-  if (error instanceof PostgresPrisma.PrismaClientKnownRequestError && error.code === "P2002") return true;
-  return typeof error === "object" && error !== null && "code" in error && (error as { code?: string }).code === "P2002";
+  return typeof error === "object" && error !== null && "code" in error && (error as { code?: unknown }).code === "P2002";
 }
 
 class CampusQuery<T> implements PromiseLike<T> {
@@ -215,7 +248,9 @@ export function sqliteModel<T>(name: ModelName, shape: Model<T>): Model<T> {
         const searchText = regex.ignoreCase ? Prisma.sql`lower(${search})` : Prisma.sql`${search}`;
         const matches = exact ? Prisma.sql`${searchField} = ${searchText}` : Prisma.sql`instr(${searchField}, ${searchText}) > 0`;
         const source = Prisma.raw(`"${tableName}"`);
-        const ids = await campusDatabase().$queryRaw<Array<{ id: string }>>`SELECT "id" FROM ${source} WHERE ${matches}`;
+        const ids = await campusDatabase().queryRaw<Array<{ id: string }>>(
+          Prisma.sql`SELECT "id" FROM ${source} WHERE ${matches}`,
+        );
         return ["id", { in: ids.map(({ id }) => id) }];
       }
       if (value !== null && typeof value === "object" && !(value instanceof Date) && !(value instanceof Types.ObjectId) && !Array.isArray(value)) {
