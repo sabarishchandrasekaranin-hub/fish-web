@@ -133,7 +133,7 @@ export default function HelpCenterClient() {
                 <LockKeyhole size={19} color="#3ab3f8" /> Digital Personal Data Protection ({DPDP_NOTICE_VERSION})
               </h2>
               <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.7, color: "var(--text-muted)" }}>
-                <strong>Data collected &amp; specific purpose:</strong> Fish Web (Lost &amp; Found) collects your campus name, email, department, report descriptors, optional stripped WebP images, and encrypted ownership answers strictly for reuniting lost property, verifying lawful claims, and maintaining auditable handover records.
+                <strong>Data collected &amp; specific purpose:</strong> Fish Web collects your campus name, email, department, report descriptors, optional stripped WebP images, and encrypted ownership answers strictly for reuniting lost property, verifying lawful claims, and maintaining auditable handover records.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
                 <div style={{ padding: 14, borderRadius: 12, background: "var(--bg-deep)" }}>
@@ -173,7 +173,7 @@ export default function HelpCenterClient() {
                   <SpotlightCard key={b.id} style={{ padding: 16 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                       <strong>{b.deskName}</strong>
-                      <span style={{ fontSize: 11.5, fontWeight: 650, color: open ? "#2dd4bf" : "#f8858d" }}>{open ? "Open" : "Closed"}</span>
+                      <span style={{ fontSize: 11.5, fontWeight: 680, color: open ? "#5eead4" : "#fda4af" }}>{open ? "Open" : "Closed"}</span>
                     </div>
                     <div style={{ fontSize: 12.5, color: "var(--text-muted)" }}><Clock size={12} style={{ display: "inline", marginRight: 5 }} />{b.hoursLabel}</div>
                     <div style={{ fontSize: 12.5, color: "#bee6fc", marginTop: 4 }}>{b.deskLocation}</div>

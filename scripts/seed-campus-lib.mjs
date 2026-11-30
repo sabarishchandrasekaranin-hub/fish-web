@@ -67,8 +67,16 @@ function seedTable(transaction, tableName) {
 async function writeDemoData(transaction, encKeyHex, authSecret, options = {}) {
   const disableDefaultCredentials = Boolean(options.disableDefaultCredentials);
   const categories = [
-    "Electronics", "Keys & Access Cards", "Bags & Backpacks", "IDs & Cards", "Wallets",
-    "Outerwear", "Accessories", "Books & Notes", "Water Bottles", "Lab & Sports Gear",
+    "Electronics",
+    "Keys and Access cards",
+    "Wallet",
+    "IDs and Documents",
+    "Bags and Backpacks",
+    "Clothing and Outerwear",
+    "Books and Notes",
+    "Bottles and Lunch boxes",
+    "Sports and Lab gear",
+    "Accessories and Other",
   ];
   const buildings = [
     "Main Library", "Science Block", "Student Center", "North Cafeteria", "Sports Complex",

@@ -309,7 +309,7 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
               <StatusChip status={activeRow.status} />
               {activeRow.tags.map((t) => (
-                <span key={t} style={{ padding: "3px 9px", borderRadius: 999, background: "rgb(138 111 215 / 20%)", color: "#c4b5fd", fontSize: 11.5 }}>
+                <span key={t} style={{ padding: "3px 9px", borderRadius: 999, background: "rgb(245 192 74 / 18%)", color: "#ffe08a", fontSize: 11.5 }}>
                   <Tag size={11} style={{ display: "inline", marginRight: 4 }} />{t}
                 </span>
               ))}
@@ -317,7 +317,7 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
             <p style={{ margin: 0, fontSize: 14, color: "var(--text-primary)", lineHeight: 1.6 }}>{activeRow.summary}</p>
 
             {/* All user-entered fields */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 8, padding: 12, borderRadius: 12, background: "var(--bg-deep)", fontSize: 12.5 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 8, padding: 12, borderRadius: 12, background: "var(--bg-deep)", fontSize: 12.5 }}>
               <div><span style={{ color: "var(--text-muted)" }}>Submitter:</span> <strong>{activeRow.submitterName}</strong></div>
               <div><span style={{ color: "var(--text-muted)" }}>Contact:</span> <strong>{activeRow.submitterEmail}</strong></div>
               {Object.entries(activeRow.fields).map(([k, v]) => (
@@ -327,8 +327,8 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
 
             {/* Private Details Masking & Reason-Logged Reveal */}
             {activeRow.privatePreview && (
-              <div style={{ padding: 14, borderRadius: 12, background: "rgb(248 133 141 / 8%)", border: "1px solid rgb(248 133 141 / 28%)", display: "grid", gap: 10 }}>
-                <div style={{ fontSize: 13, fontWeight: 650, color: "#f8858d" }}>Private Verification Details (Role-Masked)</div>
+              <div style={{ padding: 14, borderRadius: 12, background: "rgb(251 146 60 / 10%)", border: "1px solid rgb(251 146 60 / 32%)", display: "grid", gap: 10 }}>
+                <div style={{ fontSize: 13, fontWeight: 680, color: "#fdba74" }}>Private Verification Details (Role-Masked)</div>
                 {(unmaskedLines ?? activeRow.privatePreview).map((line, i) => (
                   <div key={i} style={{ padding: "7px 10px", borderRadius: 8, background: "var(--bg-deep)", fontSize: 13, fontFamily: unmaskedLines ? "inherit" : "monospace" }}>
                     {line}
@@ -409,7 +409,7 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
       {/* Lost vs Found Side-by-Side Comparison Modal */}
       <DialogModal open={compareOpen} title="Side-by-Side Lost vs. Found Comparison" onClose={() => setCompareOpen(false)}>
         <div style={{ display: "grid", gap: 14 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 12 }}>
             <select value={compareLost?.id ?? ""} onChange={(e) => setCompareLostId(e.target.value)} style={{ minHeight: 38, borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)", padding: "0 10px" }}>
               {lostChoices.map((c) => <option key={c.id} value={c.id}>{c.referenceCode} · {c.title}</option>)}
             </select>
@@ -421,7 +421,7 @@ export function ManageSubmissionsTab({ userRole }: { userRole: UserRole }) {
             {[compareLost, compareFound].map((side, idx) =>
               side ? (
                 <div key={side.uid} style={{ padding: 14, borderRadius: 14, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", display: "grid", gap: 8 }}>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, color: idx === 0 ? "#f8858d" : "#2dd4bf" }}>
+                  <span style={{ fontSize: 11.5, fontWeight: 700, color: idx === 0 ? "#fdba74" : "#5eead4" }}>
                     {idx === 0 ? "LOST REPORT" : "FOUND ITEM"} · {side.referenceCode}
                   </span>
                   {side.photoUrl && (

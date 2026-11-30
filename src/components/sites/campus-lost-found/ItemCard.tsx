@@ -20,8 +20,14 @@ export default function ItemCard({
   const mediaSrc = item.imageUrl || item.illustrationUrl;
 
   return (
-    <article className={`${styles.itemCard} campus-spotlight`} style={{ background: "linear-gradient(180deg, rgb(17 28 64 / 78%), rgb(12 20 48 / 92%))" }}>
-      <div style={{ position: "relative", overflow: "hidden", borderRadius: "16px 16px 0 0" }}>
+    <article
+      className={`${styles.itemCard} campus-spotlight`}
+      style={{
+        borderRadius: 28,
+        background: "linear-gradient(155deg, rgb(15 45 107 / 88%), rgb(10 31 77 / 96%))",
+      }}
+    >
+      <div style={{ position: "relative", overflow: "hidden", borderRadius: "28px 28px 0 0" }}>
         <Image
           data-morph-target="true"
           className={styles.itemImage}
@@ -42,9 +48,9 @@ export default function ItemCard({
             fontSize: 11,
             fontWeight: 700,
             letterSpacing: "0.04em",
-            color: "#eaf1ff",
-            background: "rgb(6 11 31 / 78%)",
-            border: "1px solid rgb(255 255 255 / 14%)",
+            color: "#ffe08a",
+            background: "rgb(6 18 46 / 84%)",
+            border: "1px solid rgb(245 192 74 / 36%)",
           }}
         >
           {item.referenceCode}
@@ -57,13 +63,13 @@ export default function ItemCard({
               position: "absolute",
               bottom: 12,
               right: 12,
-              padding: "5px 11px",
+              padding: "6px 12px",
               borderRadius: 999,
-              border: "1px solid rgb(255 255 255 / 22%)",
-              background: "rgb(6 11 31 / 82%)",
-              color: "#bee6fc",
+              border: "1px solid rgb(245 192 74 / 45%)",
+              background: "rgb(6 18 46 / 88%)",
+              color: "#ffe08a",
               fontSize: 11.5,
-              fontWeight: 650,
+              fontWeight: 680,
               cursor: "pointer",
             }}
           >
@@ -76,6 +82,21 @@ export default function ItemCard({
         <div className={styles.itemMeta} style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
           <StatusChip status={item.kind} />
           <CategoryBadge category={item.category} />
+          {item.subType && (
+            <span
+              style={{
+                padding: "3px 8px",
+                borderRadius: 999,
+                fontSize: 11,
+                fontWeight: 600,
+                color: "#a9b8d9",
+                background: "rgb(255 255 255 / 7%)",
+                border: "1px solid rgb(255 255 255 / 12%)",
+              }}
+            >
+              {item.subType}
+            </span>
+          )}
         </div>
         <h3>
           <HighlightMatch text={item.title} query={query} />

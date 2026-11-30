@@ -30,11 +30,18 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ima
       if (parsed.protocol !== "https:" || !parsed.hostname.endsWith(".blob.vercel-storage.com")) {
         throw new HttpError(404, "Image not found.");
       }
-      let blobResponse = await fetch(parsed.toString());
+      let blobResponse: Response;
+      try {
+        blobResponse = await fetch(parsed.toString());
+      } catch {
+        blobResponse = await fetch(parsed.toString()).catch(() => {
+          throw new HttpError(502, "Temporary error loading cloud image.");
+        });
+      }
       if (!blobResponse.ok && process.env.BLOB_READ_WRITE_TOKEN) {
         blobResponse = await fetch(parsed.toString(), {
           headers: { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}` },
-        });
+        }).catch(() => blobResponse);
       }
       if (!blobResponse.ok) throw new HttpError(404, "Image not found.");
       const bytes = new Uint8Array(await blobResponse.arrayBuffer());

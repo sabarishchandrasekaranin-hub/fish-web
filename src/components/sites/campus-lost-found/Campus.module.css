@@ -1,16 +1,16 @@
 .site {
-  --campus-ink: #11182f;
-  --campus-cream: #f9f7f2;
-  --campus-coral: #ff8989;
-  --campus-lilac: #a797ff;
+  --campus-ink: #1a1204;
+  --campus-cream: #f4f7ff;
+  --campus-gold: #f5c04a;
+  --campus-azure: #3ab3f8;
   min-height: 100vh;
   min-height: 100dvh;
   overflow: clip;
-  color: #f7f6ff;
+  color: #f4f7ff;
   background:
-    radial-gradient(ellipse at 16% 10%, rgb(103 82 166 / 22%), transparent 36rem),
-    radial-gradient(ellipse at 88% 38%, rgb(46 153 191 / 14%), transparent 34rem),
-    #0a1028;
+    radial-gradient(ellipse at 16% 10%, rgb(27 79 154 / 24%), transparent 38rem),
+    radial-gradient(ellipse at 86% 32%, rgb(245 192 74 / 10%), transparent 34rem),
+    #06122e;
 }
 
 .site a {
@@ -21,7 +21,7 @@
 .header {
   position: fixed;
   z-index: 80;
-  top: calc(14px + env(safe-area-inset-top, 0px));
+  top: max(14px, env(safe-area-inset-top, 0px));
   right: max(clamp(14px, 2vw, 30px), env(safe-area-inset-right, 0px));
   left: max(clamp(14px, 2vw, 30px), env(safe-area-inset-left, 0px));
   display: grid;
@@ -30,13 +30,13 @@
   gap: 18px;
   min-height: 58px;
   padding: 6px 11px;
-  border: 1px solid rgb(255 255 255 / 38%);
+  border: 1px solid rgb(255 255 255 / 72%);
   border-radius: 17px;
-  color: #211d46;
-  background: rgb(255 255 255 / 84%);
-  box-shadow: 0 8px 22px rgb(29 22 64 / 11%);
+  color: #102046;
+  background: rgb(244 247 255 / 95%);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgb(6 18 46 / 20%);
 }
 
 .brand {
@@ -56,9 +56,9 @@
   height: 34px;
   place-items: center;
   border-radius: 12px;
-  color: #101630;
-  background: linear-gradient(135deg, #ffa19a, #ad9cff 65%, #76d9e5);
-  box-shadow: 0 4px 14px rgb(160 130 255 / 36%);
+  color: #1a1204;
+  background: linear-gradient(135deg, #ffe08a, #f5c04a 55%, #d9892b);
+  box-shadow: 0 4px 14px rgb(245 192 74 / 36%);
 }
 
 .desktopNav {
@@ -66,9 +66,9 @@
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border: 1px solid rgb(50 43 78 / 7%);
+  border: 1px solid rgb(16 32 70 / 10%);
   border-radius: 999px;
-  background: rgb(255 255 255 / 39%);
+  background: rgb(255 255 255 / 55%);
 }
 
 .navLink {
@@ -77,7 +77,7 @@
   align-items: center;
   padding: 0 11px;
   border-radius: 999px;
-  color: #393652 !important;
+  color: #102046 !important;
   font-size: 11px;
   font-weight: 620;
   white-space: nowrap;
@@ -86,8 +86,8 @@
 
 .navLink:hover,
 .activeNav {
-  color: #211d46 !important;
-  background: rgb(193 178 255 / 25%);
+  color: #06122e !important;
+  background: rgb(245 192 74 / 28%);
 }
 
 .headerActions {
@@ -105,10 +105,10 @@
   justify-content: center;
   gap: 7px;
   padding: 0 14px;
-  border: 1px solid rgb(34 28 70 / 13%);
+  border: 1px solid rgb(16 32 70 / 16%);
   border-radius: 999px;
-  color: #272341 !important;
-  background: rgb(255 255 255 / 40%);
+  color: #102046 !important;
+  background: rgb(255 255 255 / 62%);
   font-size: 11px;
   font-weight: 650;
   cursor: pointer;
@@ -122,10 +122,10 @@
 }
 
 .headerPrimary {
-  border-color: transparent;
-  color: #11152d !important;
-  background: linear-gradient(100deg, #ffaaa0, #b6a8ff);
-  box-shadow: 0 5px 16px rgb(116 91 180 / 18%);
+  border-color: rgb(217 137 43 / 35%);
+  color: #1a1204 !important;
+  background: linear-gradient(135deg, #ffe08a, #f5c04a 55%, #d9892b);
+  box-shadow: 0 5px 16px rgb(245 192 74 / 28%);
 }
 
 .menuToggle {
@@ -136,8 +136,8 @@
   justify-content: center;
   border: 0;
   border-radius: 13px;
-  color: white;
-  background: #211d4e;
+  color: #f4f7ff;
+  background: #0a1f4d;
   cursor: pointer;
 }
 
@@ -146,11 +146,9 @@
   z-index: 79;
   inset: 0;
   display: none;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: calc(98px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 22px)) calc(30px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 22px));
-  color: #fff;
-  background: rgb(12 16 42 / 97%);
+  padding: 98px 22px 30px;
+  color: #f4f7ff;
+  background: rgb(6 18 46 / 98%);
 }
 
 .mobileNavOpen {
@@ -161,7 +159,7 @@
 
 .mobileNav a {
   padding: 14px 10px;
-  border-bottom: 1px solid rgb(255 255 255 / 11%);
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
   font-size: 16px;
 }
 
@@ -173,7 +171,6 @@
 
 .main {
   min-height: 58vh;
-  min-height: 58dvh;
 }
 
 .pageSurface {
@@ -183,9 +180,9 @@
   padding: 132px 0 96px;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 84% 52% at 14% -4%, rgb(82 178 214 / 22%) 0%, transparent 62%),
-    radial-gradient(ellipse 72% 48% at 86% 8%, rgb(138 112 242 / 20%) 0%, transparent 60%),
-    radial-gradient(ellipse 90% 42% at 50% 100%, rgb(24 72 118 / 28%) 0%, transparent 68%);
+    radial-gradient(ellipse 84% 52% at 14% -4%, rgb(255 224 138 / 12%) 0%, transparent 62%),
+    radial-gradient(ellipse 72% 48% at 86% 8%, rgb(58 179 248 / 14%) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 42% at 50% 100%, rgb(15 45 107 / 36%) 0%, transparent 68%);
 }
 
 .pageSurface::before {
@@ -195,16 +192,16 @@
   content: "";
   pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 44% at 24% 8%, rgb(115 215 240 / 12%) 0%, transparent 72%),
-    radial-gradient(ellipse 56% 40% at 78% 18%, rgb(172 146 255 / 10%) 0%, transparent 70%),
-    radial-gradient(1.5px 1.5px at 18% 22%, rgb(255 255 255 / 55%) 45%, transparent 100%),
-    radial-gradient(2px 2px at 78% 34%, rgb(145 232 238 / 45%) 45%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 62% 72%, rgb(255 255 255 / 45%) 45%, transparent 100%);
+    radial-gradient(ellipse 68% 44% at 24% 8%, rgb(255 224 138 / 10%) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 40% at 78% 18%, rgb(58 179 248 / 10%) 0%, transparent 70%),
+    radial-gradient(1.5px 1.5px at 18% 22%, rgb(255 224 138 / 55%) 45%, transparent 100%),
+    radial-gradient(2px 2px at 78% 34%, rgb(125 211 252 / 48%) 45%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 62% 72%, rgb(255 224 138 / 45%) 45%, transparent 100%);
   background-size: 100% 100%, 100% 100%, 260px 240px, 340px 290px, 220px 260px;
 }
 
 .contentShell {
-  width: min(100% - 48px, 1200px);
+  width: min(100% - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), 1200px);
   margin: 0 auto;
 }
 
@@ -224,7 +221,7 @@
 }
 
 .breadcrumbs a:hover {
-  color: #ffc1b9;
+  color: #ffe08a;
 }
 
 .pageHeading {
@@ -261,7 +258,7 @@
   width: 24px;
   height: 1.5px;
   content: "";
-  background: linear-gradient(90deg, var(--campus-coral), var(--campus-lilac));
+  background: linear-gradient(90deg, #f5c04a, #3ab3f8);
 }
 
 .pageHeading h1,
@@ -294,23 +291,19 @@
 }
 
 .glassCard {
-  border: 1px solid rgb(186 208 255 / 16%);
-  border-radius: 24px;
-  background: linear-gradient(145deg, rgb(22 33 74 / 72%), rgb(14 21 52 / 64%));
-  box-shadow: 0 14px 36px rgb(3 8 24 / 28%), inset 0 1px rgb(255 255 255 / 9%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  border: 1px solid rgb(58 179 248 / 22%);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgb(15 45 107 / 88%), rgb(10 31 77 / 95%));
+  box-shadow: 0 18px 42px rgb(3 10 28 / 32%), inset 0 1px rgb(255 255 255 / 9%);
 }
 
 .glassCardElevated {
-  border: 1px solid rgb(172 214 255 / 22%);
-  border-radius: 24px;
+  border: 1px solid rgb(245 192 74 / 30%);
+  border-radius: 28px;
   background:
-    radial-gradient(circle at 92% 8%, rgb(116 218 238 / 13%), transparent 46%),
-    linear-gradient(148deg, rgb(26 39 86 / 82%), rgb(14 21 52 / 78%));
-  box-shadow: 0 18px 44px rgb(2 7 22 / 36%), inset 0 1px rgb(255 255 255 / 12%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+    radial-gradient(circle at 92% 8%, rgb(245 192 74 / 14%), transparent 46%),
+    linear-gradient(148deg, rgb(15 45 107 / 94%), rgb(10 31 77 / 97%));
+  box-shadow: 0 22px 48px rgb(3 10 28 / 40%), inset 0 1px rgb(255 255 255 / 12%);
 }
 
 .panel {
@@ -652,11 +645,11 @@
   justify-content: center;
   gap: 9px;
   padding: 0 22px;
-  border: 1px solid transparent;
+  border: 1px solid rgb(255 244 214 / 45%);
   border-radius: 999px;
-  color: #11152c !important;
-  background: linear-gradient(100deg, #ffaaa0, #b5a5ff);
-  box-shadow: 0 9px 24px rgb(129 105 200 / 22%);
+  color: #1a1204 !important;
+  background: linear-gradient(135deg, #ffe08a, #f5c04a 52%, #d9892b);
+  box-shadow: 0 10px 26px rgb(245 192 74 / 26%);
   font-size: 13.5px;
   font-weight: 720;
   cursor: pointer;
@@ -1129,14 +1122,13 @@ select.filterControl {
 }
 
 .segmentActive {
-  color: #101630 !important;
-  background: linear-gradient(100deg, #ffaaa0, #b5a5ff);
+  color: #1a1204 !important;
+  background: linear-gradient(135deg, #ffe08a, #f5c04a 55%, #d9892b);
 }
 
 .chipRow {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
   gap: 8px;
   margin: 16px 0 24px;
 }
@@ -2069,9 +2061,9 @@ select.filterControl {
 
 @media (max-width: 600px) {
   .header {
-    top: calc(10px + env(safe-area-inset-top, 0px));
-    right: max(10px, env(safe-area-inset-right, 10px));
-    left: max(10px, env(safe-area-inset-left, 10px));
+    top: max(10px, env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
     min-height: 54px;
     padding: 5px 7px 5px 10px;
     border-radius: 15px;
@@ -2100,7 +2092,7 @@ select.filterControl {
   }
 
   .mobileNav {
-    padding: calc(84px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 22px)) calc(26px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 22px));
+    padding: 84px 22px 26px;
   }
 
   .pageSurface {
@@ -2155,17 +2147,13 @@ select.filterControl {
 
   .segmentedControl {
     width: 100%;
-    max-width: 100%;
     flex-wrap: wrap;
-    border-radius: 18px;
   }
 
   .segmentBtn {
     flex: 1 1 auto;
-    min-width: 0;
     padding: 0 10px;
     text-align: center;
-    white-space: nowrap;
   }
 
   .showcaseExtras {
@@ -2220,36 +2208,14 @@ select.filterControl {
   }
 }
 
-@media (max-width: 400px) {
-  .header {
-    gap: 8px;
-    padding: 5px 6px 5px 8px;
+@media (max-width: 380px) {
+  .contentShell {
+    width: min(100% - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), 1200px);
   }
 
-  .brand {
-    gap: 6px;
-    font-size: 11px;
-  }
-
-  .brandMark {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-  }
-
-  .headerActions {
-    gap: 5px;
-  }
-
-  .headerPrimary {
-    min-height: 32px;
-    padding: 0 9px;
-    font-size: 10.5px;
-  }
-
-  .menuToggle {
-    width: 34px;
-    height: 34px;
+  .segmentBtn {
+    min-width: 30%;
+    font-size: 11.5px;
   }
 }
 

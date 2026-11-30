@@ -1,3 +1,4 @@
+import { normalizeCategoryName } from "@/lib/campus/categories";
 import { connectDatabase } from "@/lib/server/db";
 import { scoreItemPair, toPublicItem } from "@/lib/server/items";
 import { Item } from "@/lib/server/models";
@@ -8,7 +9,8 @@ export async function GET(request: Request) {
     await connectDatabase();
     const url = new URL(request.url);
     const title = (url.searchParams.get("title") ?? "").trim().slice(0, 100);
-    const category = (url.searchParams.get("category") ?? "").trim().slice(0, 60);
+    const rawCategory = (url.searchParams.get("category") ?? "").trim().slice(0, 60);
+    const category = rawCategory ? normalizeCategoryName(rawCategory) : "";
     const building = (url.searchParams.get("building") ?? "").trim().slice(0, 100);
     const description = (url.searchParams.get("description") ?? "").trim().slice(0, 300);
     const kind = url.searchParams.get("kind") === "found" ? "lost" : "found";
@@ -21,7 +23,7 @@ export async function GET(request: Request) {
       kind,
       status: { $in: ["reported", "listed", "match_suggested", "claim_submitted", "found", "lost"] },
       approvedClaimId: null,
-      ...(category ? { category } : {}),
+      ...(category ? { category: rawCategory && rawCategory !== category ? { $in: [rawCategory, category] } : category } : {}),
     })
       .sort({ occurredAt: -1 })
       .limit(35)
@@ -30,7 +32,7 @@ export async function GET(request: Request) {
     const pseudoItem = {
       title,
       description: `${title} ${description}`.trim(),
-      category: category || "Accessories",
+      category: category || "Accessories and Other",
       location: building || "Main Library",
       building: building || "Main Library",
       occurredAt: new Date(),

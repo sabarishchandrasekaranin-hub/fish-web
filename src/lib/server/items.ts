@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { Types } from "mongoose";
-import { getCategoryMeta } from "@/lib/campus/categories";
+import { extractSubTypeFromTags, getCategoryMeta, normalizeCategoryName } from "@/lib/campus/categories";
 import type { ItemWorkflowStatus, MatchView, PublicItem } from "@/lib/campus/types";
 import { isItemOpenForPublicBoard } from "@/lib/campus/workflow";
 import { Item, MatchSuggestion, Notification, SavedAlert, type ItemRecord } from "@/lib/server/models";
@@ -28,18 +28,23 @@ function normalizeStatusValue(status: string): ItemWorkflowStatus {
 }
 
 export function toPublicItem(item: ItemRecord & { _id: Types.ObjectId }): PublicItem {
-  const meta = getCategoryMeta(item.category);
+  const canonicalCategory = normalizeCategoryName(item.category);
+  const meta = getCategoryMeta(canonicalCategory);
   const status = normalizeStatusValue(item.status);
+  const rawTags = Array.isArray(item.tags) ? item.tags : [];
+  const subType = extractSubTypeFromTags(rawTags);
+  const tags = rawTags.filter((tag) => !tag.startsWith("subtype:"));
   return {
     id: item._id.toString(),
     referenceCode: item.referenceCode || `LF-2026-${item._id.toString().slice(-5).toUpperCase()}`,
     title: item.title,
-    category: item.category,
+    category: canonicalCategory,
+    subType,
     kind: item.kind,
     status,
     brand: item.brand ?? null,
     color: item.color ?? null,
-    tags: Array.isArray(item.tags) ? item.tags : [],
+    tags,
     location: item.location,
     building: item.building || item.location,
     spot: item.spot ?? null,

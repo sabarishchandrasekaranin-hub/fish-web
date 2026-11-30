@@ -215,19 +215,19 @@ export function CampusMapExplorer({
           {
             id: "bg-deep",
             type: "background",
-            paint: { "background-color": "#060b1f" },
+            paint: { "background-color": "#06122e" },
           },
           {
             id: "quad-lawn",
             type: "fill",
             source: "campusQuad",
-            paint: { "fill-color": "#0b1433", "fill-opacity": 0.92 },
+            paint: { "fill-color": "#0a1f4d", "fill-opacity": 0.92 },
           },
           {
             id: "walkways",
             type: "line",
             source: "campusWalkways",
-            paint: { "line-color": "#1d3566", "line-width": 4, "line-dasharray": [2, 1] },
+            paint: { "line-color": "#1b4f9a", "line-width": 4, "line-dasharray": [2, 1] },
           },
           {
             id: "building-fill",
@@ -237,8 +237,8 @@ export function CampusMapExplorer({
               "fill-color": [
                 "case",
                 [">", ["get", "totalCount"], 4],
-                "#243b7a",
-                "#152452",
+                "#1b4f9a",
+                "#0f2d6b",
               ],
               "fill-opacity": 0.9,
             },
@@ -247,7 +247,7 @@ export function CampusMapExplorer({
             id: "building-outline",
             type: "line",
             source: "buildings",
-            paint: { "line-color": "#3ab3f8", "line-width": 1.6, "line-opacity": 0.68 },
+            paint: { "line-color": "#f5c04a", "line-width": 1.6, "line-opacity": 0.72 },
           },
           {
             id: "heat-glow",
@@ -255,7 +255,7 @@ export function CampusMapExplorer({
             source: "labels",
             paint: {
               "circle-radius": ["interpolate", ["linear"], ["get", "total"], 0, 14, 6, 44],
-              "circle-color": "#f8858d",
+              "circle-color": "#f5c04a",
               "circle-opacity": 0.24,
               "circle-blur": 0.9,
             },
@@ -266,10 +266,10 @@ export function CampusMapExplorer({
             source: "clusters",
             filter: ["has", "point_count"],
             paint: {
-              "circle-color": ["step", ["get", "point_count"], "#3ab3f8", 4, "#8a6fd7", 8, "#f8858d"],
+              "circle-color": ["step", ["get", "point_count"], "#3ab3f8", 4, "#f5c04a", 8, "#ffe08a"],
               "circle-radius": ["step", ["get", "point_count"], 16, 4, 21, 8, 26],
               "circle-stroke-width": 2,
-              "circle-stroke-color": "#eaf1ff",
+              "circle-stroke-color": "#f4f7ff",
             },
           },
           {
@@ -280,7 +280,7 @@ export function CampusMapExplorer({
               "circle-radius": 8,
               "circle-color": "#2dd4bf",
               "circle-stroke-width": 2,
-              "circle-stroke-color": "#060b1f",
+              "circle-stroke-color": "#06122e",
             },
           },
         ],
@@ -452,9 +452,9 @@ export function CampusMapExplorer({
                     borderRadius: 999,
                     fontSize: 11.5,
                     fontWeight: 680,
-                    background: selectedBuilding.openNow ? "rgb(45 212 191 / 18%)" : "rgb(248 133 141 / 18%)",
-                    color: selectedBuilding.openNow ? "#2dd4bf" : "#f8858d",
-                    border: `1px solid ${selectedBuilding.openNow ? "#2dd4bf44" : "#f8858d44"}`,
+                    background: selectedBuilding.openNow ? "rgb(45 212 191 / 20%)" : "rgb(244 63 94 / 20%)",
+                    color: selectedBuilding.openNow ? "#5eead4" : "#fda4af",
+                    border: `1px solid ${selectedBuilding.openNow ? "#2dd4bf44" : "#f43f5e44"}`,
                     whiteSpace: "nowrap",
                   }}
                 >
@@ -462,29 +462,29 @@ export function CampusMapExplorer({
                 </span>
               </div>
 
-              <div style={{ display: "grid", gap: 8, padding: 14, borderRadius: 14, background: "rgb(6 11 31 / 65%)", border: "1px solid var(--border-subtle)", fontSize: 13 }}>
+              <div style={{ display: "grid", gap: 8, padding: 14, borderRadius: 14, background: "rgb(6 18 46 / 74%)", border: "1px solid var(--border-subtle)", fontSize: 13 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--text-primary)" }}>
                   <MapPin size={14} color="#3ab3f8" aria-hidden="true" /> {selectedBuilding.deskLocation}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--text-muted)" }}>
-                  <Clock size={14} color="#e1b764" aria-hidden="true" /> {selectedBuilding.hoursLabel}
+                  <Clock size={14} color="#f5c04a" aria-hidden="true" /> {selectedBuilding.hoursLabel}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--text-muted)" }}>
-                  <Phone size={14} color="#2dd4bf" aria-hidden="true" /> {selectedBuilding.phone}
+                  <Phone size={14} color="#5eead4" aria-hidden="true" /> {selectedBuilding.phone}
                 </div>
-                <div style={{ fontSize: 12.5, color: "#bee6fc", marginTop: 2 }}>
+                <div style={{ fontSize: 12.5, color: "#ffe08a", marginTop: 2 }}>
                   <Sparkles size={13} style={{ display: "inline", marginRight: 6 }} aria-hidden="true" />
                   {selectedBuilding.pickupNote}
                 </div>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 135px), 1fr))", gap: 10 }}>
-                <div style={{ padding: 12, borderRadius: 12, background: "rgb(248 133 141 / 10%)", border: "1px solid rgb(248 133 141 / 25%)" }}>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: "#f8858d" }}>{selectedBuilding.lostCount}</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))", gap: 10 }}>
+                <div style={{ padding: 12, borderRadius: 14, background: "rgb(251 146 60 / 14%)", border: "1px solid rgb(251 146 60 / 32%)" }}>
+                  <div style={{ fontSize: 20, fontWeight: 700, color: "#fdba74" }}>{selectedBuilding.lostCount}</div>
                   <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Lost nearby</div>
                 </div>
-                <div style={{ padding: 12, borderRadius: 12, background: "rgb(45 212 191 / 10%)", border: "1px solid rgb(45 212 191 / 25%)" }}>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: "#2dd4bf" }}>{selectedBuilding.foundCount}</div>
+                <div style={{ padding: 12, borderRadius: 14, background: "rgb(58 179 248 / 14%)", border: "1px solid rgb(58 179 248 / 32%)" }}>
+                  <div style={{ fontSize: 20, fontWeight: 700, color: "#7dd3fc" }}>{selectedBuilding.foundCount}</div>
                   <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Found here</div>
                 </div>
               </div>
@@ -503,8 +503,8 @@ export function CampusMapExplorer({
                           alignItems: "center",
                           gap: 10,
                           padding: "10px 12px",
-                          borderRadius: 12,
-                          background: "rgb(17 28 64 / 75%)",
+                          borderRadius: 14,
+                          background: "rgb(10 31 77 / 82%)",
                           border: "1px solid var(--border-subtle)",
                           color: "var(--text-primary)",
                           fontSize: 13,

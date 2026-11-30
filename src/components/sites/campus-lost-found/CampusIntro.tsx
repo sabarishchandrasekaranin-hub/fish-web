@@ -30,8 +30,8 @@ export default function CampusIntro({ onComplete }: { onComplete: () => void }) 
     let exitTimer: ReturnType<typeof setTimeout> | undefined;
     const stop = startIntroSequence({
       readiness,
-      minimumMs: 950,
-      maximumMs: 2800,
+      minimumMs: 280,
+      maximumMs: 520,
       onComplete: () => {
         if (cancelled) return;
         setLeaving(true);
@@ -48,16 +48,16 @@ export default function CampusIntro({ onComplete }: { onComplete: () => void }) 
   }, [onComplete]);
 
   return (
-    <div className={`${styles.intro} ${leaving ? styles.leaving : ""}`} role="status" aria-live="polite" aria-label="Preparing your campus experience">
+    <div data-campus-intro="true" className={`${styles.intro} ${leaving ? styles.leaving : ""}`} role="status" aria-live="polite" aria-label="Preparing your campus experience">
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.content}>
         <div className={styles.mark}>
           <Fish size={33} strokeWidth={1.7} aria-hidden="true" />
           <span className={styles.markHalo} />
         </div>
-        <p className={styles.kicker}>CAMPUS COMMUNITY</p>
+        <p className={styles.kicker}>CAMPUS COMMUNITY · LOST &amp; FOUND</p>
         <h1>
-          Fish Web <span>Lost &amp; Found</span>
+          Fish <span>Web</span>
         </h1>
         <p className={styles.tagline}>Bringing lost things back to their owners.</p>
         <div className={styles.loading}>

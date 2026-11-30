@@ -31,7 +31,7 @@ const activeVideoSlots = new Set<string>();
 
 export function claimVideoDecoder(slot: string): boolean {
   if (activeVideoSlots.has(slot)) return true;
-  if (activeVideoSlots.size >= 2) return false;
+  if (activeVideoSlots.size >= 1) return false;
   activeVideoSlots.add(slot);
   return true;
 }

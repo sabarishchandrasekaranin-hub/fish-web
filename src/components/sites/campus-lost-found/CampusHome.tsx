@@ -3,10 +3,11 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, LockKeyhole, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, LockKeyhole, Search, ShieldCheck, Sparkles } from "lucide-react";
 import type { PublicItem, PublicStats } from "@/lib/campus/types";
 import { CountUpNumber } from "@/components/ui/CampusUI";
 import ItemCard from "@/components/sites/campus-lost-found/ItemCard";
+import LiveMatchDemo from "@/components/sites/campus-lost-found/LiveMatchDemo";
 import styles from "@/components/sites/campus-lost-found/Campus.module.css";
 import home from "@/components/sites/campus-lost-found/CampusExperience.module.css";
 
@@ -71,13 +72,30 @@ export default function CampusHome({
 
   return (
     <>
+      {/* SSR hero poster painted at z-index 0 behind hero/WebGL until HomeStage takes over */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/media/water-scrub-poster.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          pointerEvents: "none",
+        }}
+      />
       <HomeStage />
       <section className={home.hero} aria-labelledby="campus-hero-title" data-hero-scroll="true">
         <div className={home.heroSticky}>
           <div className={home.heroGlow} aria-hidden="true" data-hero-atmosphere="true" />
           <div className={home.heroParticles} aria-hidden="true" data-hero-particles="true" />
           <div className={home.heroCopy} data-hero-copy="true">
-            <span className={home.heroEyebrow}>Campus lost &amp; found</span>
+            <span className={home.heroEyebrow}>Fish Web · Lost &amp; Found</span>
             <h1 id="campus-hero-title">Lost something?<br />Let&apos;s find it.</h1>
             <p>Your campus, connected. Report lost belongings, discover found items and reunite people with what matters.</p>
             <div className={home.heroButtons}>
@@ -136,27 +154,7 @@ export default function CampusHome({
 
       <section className={`${home.section} ${home.softBackdrop}`}>
         <div className={styles.contentShell}>
-          <div className={home.matchPanel}>
-            <div className={home.matchVisual} aria-hidden="true">
-              <span className={home.orbit} />
-              <span className={home.matchCore}><Sparkles size={34} /></span>
-              <span className={home.matchOrb}><Search size={22} /></span>
-              <span className={home.matchOrb}><Compass size={21} /></span>
-              <span className={home.matchOrb}><Check size={20} /></span>
-            </div>
-            <div className={home.matchCopy}>
-              <span className={styles.eyebrow}>About matching</span>
-              <h2>Small clues can bring things back together.</h2>
-              <p>Reports are compared by item words, category, campus building and date proximity. A score helps staff prioritize review without exposing private facts.</p>
-              <div className={styles.buttonRow}>
-                <Link className={home.matchCta} href="/report/lost">Start a possible match <ArrowRight size={15} /></Link>
-              </div>
-              <div className={home.privacyStrip}>
-                <ShieldCheck size={18} />
-                <p>Matching uses public report descriptions. Private ownership details stay encrypted and excluded from search.</p>
-              </div>
-            </div>
-          </div>
+          <LiveMatchDemo />
         </div>
       </section>
 
@@ -181,7 +179,7 @@ export default function CampusHome({
           <div className={styles.sectionHeading}>
             <span className={styles.eyebrow}>Campus in motion</span>
             <h2>Real reports. Real returns.</h2>
-            <p>Live totals from the campus database. The board starts at zero until real reports are added.</p>
+            <p>Live totals from the campus registry across 10 category desks and supervised handover counters.</p>
           </div>
           <div className={home.statGrid}>
             <div className={home.statTile}>

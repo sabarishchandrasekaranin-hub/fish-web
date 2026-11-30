@@ -1,4 +1,5 @@
 import { Types } from "mongoose";
+import { normalizeCategoryName } from "@/lib/campus/categories";
 import { itemReportSchema } from "@/lib/campus/validation";
 import { requireUser } from "@/lib/server/auth";
 import { encryptText } from "@/lib/server/crypto";
@@ -59,21 +60,28 @@ export async function POST(request: Request) {
       }
     }
 
-    let tags: unknown = [];
+    let tags: string[] = [];
     const tagsValue = form.get("tags");
     if (typeof tagsValue === "string" && tagsValue.trim()) {
       try {
-        tags = JSON.parse(tagsValue) as unknown;
+        const parsedTags = JSON.parse(tagsValue) as unknown;
+        tags = Array.isArray(parsedTags) ? parsedTags.map((entry) => String(entry).trim()).filter(Boolean) : [];
       } catch {
-        tags = tagsValue.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 8);
+        tags = tagsValue.split(",").map((t) => t.trim()).filter(Boolean);
       }
     }
+    const subTypeValue = String(form.get("subType") ?? "").trim().slice(0, 28);
+    if (subTypeValue) {
+      tags = [`subtype:${subTypeValue}`.slice(0, 24), ...tags.filter((t) => !t.startsWith("subtype:"))];
+    }
+    tags = tags.slice(0, 8);
 
     const rawLocation = String(form.get("building") || form.get("location") || "").trim();
+    const rawCategory = normalizeCategoryName(String(form.get("category") ?? ""));
     const finderModeRaw = form.get("finderMode");
     const parsed = itemReportSchema.safeParse({
       title: form.get("title"),
-      category: form.get("category"),
+      category: rawCategory,
       kind: form.get("kind"),
       brand: form.get("brand") ?? "",
       color: form.get("color") ?? "",
@@ -92,6 +100,9 @@ export async function POST(request: Request) {
     if (!parsed.success) throw new HttpError(400, parsed.error.issues[0]?.message || "Check the required item details and try again.");
 
     await connectDatabase();
+    if (!await Category.exists({ name: parsed.data.category, active: true })) {
+      await Category.updateOne({ name: parsed.data.category }, { $setOnInsert: { active: true } }, { upsert: true }).catch(() => undefined);
+    }
     if (!await Category.exists({ name: parsed.data.category, active: true })) throw new HttpError(400, "Choose an active item category.");
     if (!await CampusLocation.exists({ name: parsed.data.location, active: true })) throw new HttpError(400, "Choose an active campus location.");
 

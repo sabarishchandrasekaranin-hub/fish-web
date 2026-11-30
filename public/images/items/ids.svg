@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="IDs &amp; Cards"><defs><radialGradient id="g" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/><stop offset="65%" stop-color="#111c40" stop-opacity="0.65"/><stop offset="100%" stop-color="#0c1430" stop-opacity="1"/></radialGradient></defs><rect width="480" height="320" fill="#0c1430"/><rect width="480" height="320" fill="url(#g)"/><rect x="122" y="92" width="236" height="146" rx="18" fill="#111c40" stroke="#2dd4bf" stroke-width="3"/><circle cx="176" cy="148" r="22" fill="#060b1f" stroke="#2dd4bf" stroke-width="2.5"/><path d="M148 202c6-16 50-16 56 0" fill="none" stroke="#2dd4bf" stroke-width="3"/><path d="M228 134h96M228 160h78M228 186h56" stroke="#bee6fc" stroke-width="4" stroke-linecap="round"/><text x="240" y="288" text-anchor="middle" fill="#9fb0d0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">IDS &amp; CARDS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="IDs and Documents">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0f2d6b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#06122e" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe08a"/>
+      <stop offset="55%" stop-color="#f5c04a"/>
+      <stop offset="100%" stop-color="#d9892b"/>
+    </linearGradient>
+    <linearGradient id="blueCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13387f"/>
+      <stop offset="100%" stop-color="#091b44"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe08a" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c04a" stop-opacity="0"/>
+    </linearGradient>
+  </defs><rect width="480" height="320" fill="#06122e"/><rect width="480" height="320" fill="url(#glow)"/><polygon points="90,0 210,0 320,320 190,320" fill="url(#ray)"/><circle cx="240" cy="146" r="102" fill="none" stroke="#2dd4bf" stroke-opacity="0.2" stroke-dasharray="6 6" stroke-width="1.5"/>
+    <path d="M220 56l20 34h-40z" fill="url(#gold)"/>
+    <rect x="122" y="90" width="236" height="148" rx="20" fill="url(#blueCard)" stroke="#2dd4bf" stroke-width="3"/>
+    <rect x="144" y="114" width="66" height="82" rx="12" fill="#06122e" stroke="#3ab3f8" stroke-width="2"/>
+    <circle cx="177" cy="144" r="15" fill="url(#gold)"/>
+    <path d="M156 184c6-16 36-16 42 0" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M230 126h104M230 152h86M230 178h62M230 202h92" stroke="#f4f7ff" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round"/>
+  <text x="240" y="290" text-anchor="middle" fill="#a9b8d9" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">IDS AND DOCUMENTS</text></svg>

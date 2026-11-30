@@ -96,14 +96,14 @@ export function CommandPalette({
                     padding: "11px 14px",
                     borderRadius: 12,
                     border: "1px solid var(--border-subtle)",
-                    background: "rgb(17 28 64 / 68%)",
+                    background: "rgb(15 45 107 / 78%)",
                     color: "var(--text-primary)",
                     cursor: "pointer",
                     textAlign: "left",
                   }}
                 >
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 14, fontWeight: 560 }}>
-                    <Icon size={16} color="#3ab3f8" aria-hidden="true" />
+                    <Icon size={16} color="#ffe08a" aria-hidden="true" />
                     {item.label}
                   </span>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--text-muted)" }}>
@@ -127,7 +127,7 @@ export function CommandPalette({
           ].map(([keys, desc]) => (
             <div key={keys} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", borderRadius: 12, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)" }}>
               <span style={{ color: "var(--text-primary)" }}>{desc}</span>
-              <kbd style={{ padding: "4px 9px", borderRadius: 8, background: "var(--surface-raised)", border: "1px solid var(--border-subtle)", color: "#bee6fc", fontSize: 12, fontWeight: 650 }}>
+              <kbd style={{ padding: "4px 9px", borderRadius: 8, background: "var(--surface-raised)", border: "1px solid rgb(245 192 74 / 32%)", color: "#ffe08a", fontSize: 12, fontWeight: 650 }}>
                 {keys}
               </kbd>
             </div>

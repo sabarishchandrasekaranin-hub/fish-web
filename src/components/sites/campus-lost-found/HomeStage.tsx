@@ -54,13 +54,25 @@ function DevFpsIndicator() {
  * and the coordinated water video backdrop so inner routes download zero Three/GSAP/Lenis bundles.
  */
 export default function HomeStage() {
+  const [showFps, setShowFps] = useState(false);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    const syncFlag = () => {
+      setShowFps(new URLSearchParams(window.location.search).has("fps"));
+    };
+    syncFlag();
+    window.addEventListener("popstate", syncFlag);
+    return () => window.removeEventListener("popstate", syncFlag);
+  }, []);
+
   return (
     <>
       <ConnectedWaterBackdrop />
       <div className={home.heroScene} aria-hidden="true">
         <PeachScene />
       </div>
-      {process.env.NODE_ENV !== "production" && <DevFpsIndicator />}
+      {process.env.NODE_ENV !== "production" && showFps && <DevFpsIndicator />}
     </>
   );
 }

@@ -1,20 +1,20 @@
 .footer {
   position: relative;
   display: flex;
-  min-height: clamp(640px, 84svh, 860px);
+  min-height: clamp(920px, 108svh, 1040px);
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  padding: clamp(56px, 8vh, 96px) max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-right, 0px)) calc(26px + env(safe-area-inset-bottom, 0px)) max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-left, 0px));
-  color: #f5f8ff;
+  padding: clamp(350px, 43svh, 430px) max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-left, 0px));
+  color: #f4f7ff;
   background: transparent;
 }
 
 .footerInnerCompact {
   min-height: auto;
-  padding-top: 48px;
-  background: linear-gradient(180deg, rgb(12 20 48 / 64%), #111a32 95%);
-  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding: 48px max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-right, 0px)) max(26px, env(safe-area-inset-bottom, 0px)) max(clamp(24px, 6.4vw, 96px), env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, rgb(10 31 77 / 72%), #06122e 95%);
+  border-top: 1px solid rgb(255 255 255 / 12%);
 }
 
 .ocean {
@@ -23,23 +23,8 @@
   inset: 0;
   isolation: isolate;
   pointer-events: none;
-}
-
-.waterLight {
-  position: absolute;
-  z-index: 1;
-  top: -120px;
-  left: 62%;
-  width: min(780px, 66vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translate3d(-50%, 0, 0);
-  background: radial-gradient(
-    circle,
-    rgb(61 126 162 / 24%) 0%,
-    rgb(61 126 162 / 10%) 40%,
-    transparent 74%
-  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18vh);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18vh);
 }
 
 .bubbles {
@@ -54,9 +39,9 @@
   bottom: 42px;
   width: 11px;
   aspect-ratio: 1;
-  border: 1px solid rgb(210 250 255 / 38%);
+  border: 1px solid rgb(255 224 138 / 44%);
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 27%, rgb(255 255 255 / 52%), rgb(53 212 255 / 7%) 62%);
+  background: radial-gradient(circle at 32% 27%, rgb(255 255 255 / 62%), rgb(245 192 74 / 12%) 62%);
   animation: bubble-rise 8s linear infinite;
 }
 
@@ -78,97 +63,233 @@
 
 .cta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px;
-  padding: clamp(72px, 11vh, 130px) 0 42px;
-  border-bottom: 1px solid rgb(255 255 255 / 14%);
-  text-align: left;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 0 clamp(22px, 3.2vh, 34px);
+  text-align: center;
 }
 
 .ctaCopy {
-  max-width: 680px;
+  max-width: 820px;
 }
 
 .kicker {
   display: block;
-  margin-bottom: 14px;
-  color: rgb(232 248 255 / 86%);
+  margin-bottom: 10px;
+  color: #ffe08a;
   font-size: 11px;
-  font-weight: 680;
+  font-weight: 720;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  text-shadow: 0 2px 12px rgb(6 14 34 / 72%);
+  text-shadow: 0 2px 14px rgb(6 18 46 / 84%);
 }
 
 .cta h2 {
   margin: 0;
-  font-size: clamp(42px, 5.4vw, 78px);
-  font-weight: 500;
+  font-size: clamp(40px, 5vw, 84px);
+  font-weight: 560;
   letter-spacing: -0.045em;
   line-height: 1.02;
   text-wrap: balance;
-  text-shadow: 0 4px 28px rgb(6 14 34 / 68%), 0 1px 6px rgb(6 14 34 / 82%);
+  text-shadow: 0 4px 28px rgb(6 18 46 / 78%), 0 1px 10px rgb(6 18 46 / 90%);
 }
 
-.ctaActions {
+.tickerWrap {
+  width: 100%;
+  max-width: 960px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  border: 1px solid rgb(255 224 138 / 28%);
+  background: rgb(6 18 46 / 76%);
+  box-shadow: 0 14px 36px rgb(3 10 28 / 42%);
+}
+
+.tickerHeader {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding-bottom: 14px;
+  margin-bottom: 10px;
 }
 
-.ctaActions a {
+.tickerBadge {
   display: inline-flex;
-  min-height: 46px;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 0 20px;
-  border: 1px solid rgb(240 249 255 / 42%);
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 730;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffe08a;
+}
+
+.tickerToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 11px;
   border-radius: 999px;
-  color: #f9fbff;
-  background: rgb(17 26 50 / 34%);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  font-size: 13px;
-  font-weight: 580;
+  border: 1px solid rgb(255 255 255 / 20%);
+  background: rgb(15 45 107 / 78%);
+  color: #f4f7ff;
+  font-size: 11.5px;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.tickerToggle:hover {
+  border-color: #ffe08a;
+}
+
+.tickerViewport {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.tickerTrack:hover,
+.tickerPaused {
+  animation-play-state: paused;
+}
+
+.tickerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgb(58 179 248 / 26%);
+  background: rgb(10 31 77 / 88%);
+  color: #f4f7ff;
+  font-size: 12px;
   text-decoration: none;
-  text-shadow: 0 1px 8px rgb(6 14 34 / 75%);
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  white-space: nowrap;
+  transition: border-color 160ms ease, transform 160ms ease;
 }
 
-.ctaActions a:hover {
+.tickerPill:hover {
+  border-color: #f5c04a;
+  transform: translateY(-1px);
+}
+
+.tickerPill strong {
+  font-weight: 660;
+}
+
+.tickerPill span {
+  color: #a9b8d9;
+}
+
+.tickerDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  flex-shrink: 0;
+}
+
+.actionCardsGrid {
+  display: grid;
+  width: 100%;
+  max-width: 960px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.actionCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 74px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  border: 1px solid rgb(58 179 248 / 30%);
+  background: linear-gradient(150deg, rgb(15 45 107 / 90%), rgb(6 18 46 / 94%));
+  color: #f4f7ff;
+  text-decoration: none;
+  box-shadow: 0 14px 30px rgb(3 10 28 / 38%);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.actionCard:hover {
   transform: translateY(-2px);
-  background: rgb(255 255 255 / 16%);
+  border-color: #ffe08a;
 }
 
-.ctaActions a:focus-visible,
+.actionCard strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.actionCard span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #a9b8d9;
+}
+
+.actionCardBadge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgb(58 179 248 / 16%);
+  color: #7dd3fc;
+}
+
+.actionCardGold {
+  color: #1a1204;
+  border-color: rgb(255 244 214 / 62%);
+  background: linear-gradient(135deg, #ffe08a, #f5c04a 55%, #d9892b);
+}
+
+.actionCardGold strong {
+  color: #1a1204;
+}
+
+.actionCardGold span {
+  color: #4a3509;
+}
+
+.actionCardGold .actionCardBadge {
+  background: rgb(26 18 4 / 12%);
+  color: #1a1204;
+}
+
+.actionCard:focus-visible,
+.tickerToggle:focus-visible,
+.tickerPill:focus-visible,
 .linkGroup a:focus-visible,
 .legalRow a:focus-visible,
 .footerBrandLink:focus-visible {
-  outline: 2px solid #f09792;
-  outline-offset: 4px;
-}
-
-.ctaActions .primaryButton {
-  border-color: #f09792;
-  color: #111a32;
-  background: #f09792;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  font-weight: 660;
-  text-shadow: none;
-}
-
-.ctaActions .primaryButton:hover {
-  background: #f7b0ac;
+  outline: 2px solid #f5c04a;
+  outline-offset: 3px;
 }
 
 .linksArea {
-  padding: 36px 0 clamp(32px, 5vh, 50px);
+  padding: clamp(14px, 2.2vh, 22px) 0 clamp(16px, 2.8vh, 24px);
+}
+
+.footerHomeNavWrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .footerBodyGrid {
@@ -188,12 +309,12 @@
   width: max-content;
   align-items: center;
   gap: 10px;
-  color: #f8faff;
+  color: #f4f7ff;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.03em;
   text-decoration: none;
-  text-shadow: 0 2px 12px rgb(8 14 34 / 85%);
+  text-shadow: 0 2px 12px rgb(6 18 46 / 88%);
 }
 
 .footerBrandMark {
@@ -202,72 +323,76 @@
   height: 32px;
   place-items: center;
   border-radius: 10px;
-  color: #101630;
-  background: linear-gradient(135deg, #f09792, #a797ff 68%, #76d9e5);
+  color: #1a1204;
+  background: linear-gradient(135deg, #ffe08a, #f5c04a 55%, #d9892b);
 }
 
 .footerBrandTagline {
   max-width: 26ch;
   margin: 0;
-  color: rgb(219 233 252 / 78%);
+  color: #a9b8d9;
   font-size: 13px;
   line-height: 1.55;
-  text-shadow: 0 2px 12px rgb(8 14 34 / 88%);
+  text-shadow: 0 2px 12px rgb(6 18 46 / 88%);
 }
 
 .footerNavigation {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(18px, 2.8vw, 40px);
-  padding: 12px 16px;
-  border-radius: 18px;
-  background: radial-gradient(ellipse 90% 84% at 50% 50%, rgb(17 26 50 / 62%), rgb(17 26 50 / 32%) 58%, transparent 87%);
+  gap: clamp(18px, 3vw, 44px);
 }
 
 .linkGroup {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 11px;
+  gap: 9px;
 }
 
 .linkGroup h3 {
   margin: 0 0 4px;
-  color: rgb(214 234 255 / 72%);
+  color: #ffe08a;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 720;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  text-shadow: 0 2px 10px rgb(6 12 30 / 92%);
+  text-shadow: 0 2px 10px rgb(6 18 46 / 94%);
 }
 
 .linkGroup a,
 .legalRow a {
-  color: rgb(245 248 255 / 94%);
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  color: #f4f7ff;
   font-size: 13px;
   line-height: 1.35;
   text-decoration: none;
-  text-shadow: 0 2px 12px rgb(6 12 30 / 95%), 0 1px 4px rgb(6 12 30 / 90%);
+  text-shadow: 0 2px 12px rgb(6 18 46 / 95%), 0 1px 4px rgb(6 18 46 / 90%);
   transition: color 160ms ease;
 }
 
 .linkGroup a:hover,
 .legalRow a:hover {
-  color: #f09792;
+  color: #ffe08a;
 }
 
 .legalRow {
   display: flex;
-  min-height: 44px;
+  min-height: 40px;
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
-  border-top: 1px solid rgb(225 243 255 / 14%);
-  padding-top: 16px;
-  color: rgb(224 236 255 / 70%);
+  padding-top: 12px;
+  color: #a9b8d9;
   font-size: 12px;
-  text-shadow: 0 1px 8px rgb(6 12 30 / 88%);
+  text-shadow: 0 1px 8px rgb(6 18 46 / 88%);
+}
+
+.footerInnerCompact .legalRow {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  padding-top: 16px;
 }
 
 .legalLinks {
@@ -277,7 +402,7 @@
 }
 
 .legalRow a {
-  color: rgb(224 236 255 / 80%);
+  color: #f4f7ff;
   font-size: 12px;
 }
 
@@ -288,62 +413,102 @@
   to { transform: translate3d(10px, -370px, 0) scale(1.05); opacity: 0; }
 }
 
+@keyframes ticker-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
 @media (max-width: 900px) {
   .footerBodyGrid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+
+  .actionCardsGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 620px) {
   .footer {
-    min-height: auto;
-    padding: 48px max(20px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    min-height: clamp(770px, 94svh, 825px);
+    padding: clamp(238px, 30svh, 265px) max(18px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
   }
 
-  .waterLight {
-    top: -65px;
-    left: 50%;
-    width: 95vw;
+  .footerInnerCompact {
+    min-height: auto;
+    padding: 36px max(18px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
   }
 
   .cta {
-    gap: 20px;
-    padding: 56px 0 30px;
+    gap: 10px;
+    padding: 0 0 10px;
+  }
+
+  .kicker {
+    margin-bottom: 4px;
+    font-size: 9.5px;
   }
 
   .cta h2 {
-    font-size: clamp(36px, 11vw, 48px);
+    font-size: clamp(30px, 8.8vw, 38px);
+  }
+
+  .tickerWrap {
+    padding: 7px 10px;
+    border-radius: 16px;
+  }
+
+  .tickerHeader {
+    margin-bottom: 5px;
+  }
+
+  .actionCardsGrid {
+    gap: 6px;
+  }
+
+  .actionCard {
+    min-height: 46px;
+    padding: 7px 11px;
+    border-radius: 15px;
+  }
+
+  .actionCardBadge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
   }
 
   .linksArea {
-    padding: 24px 0 28px;
+    padding: 8px 0 8px;
   }
 
   .footerNavigation {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 24px;
-    column-gap: 18px;
-    padding: 8px 0;
+    row-gap: 8px;
+    column-gap: 14px;
+    padding: 0;
   }
 
   .linkGroup {
-    gap: 9px;
+    gap: 2px;
   }
 
   .legalRow {
     flex-wrap: wrap;
-    gap: 10px 18px;
-    padding-top: 14px;
+    gap: 6px 16px;
+    padding-top: 6px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubbles i {
+  .bubbles i,
+  .tickerTrack {
     animation: none;
   }
 
-  .ctaActions a {
+  .actionCard,
+  .tickerPill {
     transition: none;
   }
 }

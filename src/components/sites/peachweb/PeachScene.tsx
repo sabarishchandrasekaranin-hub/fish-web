@@ -7,44 +7,17 @@ import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
 import { getHeroDiveDistance, isReducedMotionPreferred, subscribeSceneLoop, wakeSceneLoop } from "@/lib/campus/scene-loop";
+import {
+  buildFishChoreographyPlan,
+  computeFooterIdleMotion,
+  sampleFishChoreography,
+  type ChoreographyMetrics,
+  type FishChoreographyPlan,
+} from "@/lib/campus/fish-choreography";
 
 interface ReflectedMaterialEntry {
   material: THREE.Material;
   baseOpacity: number;
-}
-
-interface ScrollKeyframe {
-  s: number;
-  pos: THREE.Vector3;
-  scale: number;
-  pitch: number;
-  yaw: number;
-  roll: number;
-}
-
-interface HeroDiveLayout {
-  globalCurve: THREE.CatmullRomCurve3;
-  keyframes: ScrollKeyframe[];
-  sHeroEnd: number;
-  sPass1Start: number;
-  sFaqEnter: number;
-  sFooterArrive: number;
-  footerWorldX: number;
-  footerWorldY_60: number;
-  footerWorldY_100: number;
-  footerZ: number;
-  targetSize: number;
-  footerScale: number;
-}
-
-interface FooterLayoutMetrics {
-  heroEndDoc: number;
-  faqEnterScrollY: number;
-  footer60InViewScrollY: number;
-  footerTopDoc: number;
-  footerHeight: number;
-  ctaTopRelFooter: number;
-  docMaxScroll: number;
 }
 
 interface FooterJellyEntry {
@@ -67,35 +40,6 @@ interface FooterJellyEntry {
   }>;
 }
 
-const BASE_RESTING_YAW = -1.674062; // facing RIGHT (hero rest & Pass 2 left->right)
-const BASE_FOOTER_YAW = -Math.PI + BASE_RESTING_YAW; // -4.815655 (facing LEFT for Pass 1 right->left)
-const FOOTER_ARRIVE_YAW = -Math.PI * 2 + 1.62; // -4.663185 (head LEFT, slight 3/4 view matching screenshot-footer.png)
-
-/**
- * Exposed scroll-choreography tunables so passes, wave amplitude, yaw, and footer pose stay easy to refine.
- */
-const FISH_CHOREOGRAPHY_TUNABLES = {
-  heroRestXFraction: 0.12,
-  heroRestYDesktop: 0.75,
-  heroRestYMobile: 0.96,
-  divePitchRad: -0.82,
-  diveEndRightCropFactor: 0.16,
-  pass1StartFrac: 0.065,
-  pass1EndFrac: 0.44,
-  pass1WaveAmpY: 0.34,
-  pass1WaveAmpZ: 0.24,
-  pass2StartFrac: 0.52,
-  pass2EndFrac: 0.92,
-  pass2WaveAmpY: 0.28,
-  offLeftClearance: 1.42, // guarantees tail exits completely off the left edge between Pass 1 & Pass 2
-  footerWidthFractionDesktop: 0.455,
-  footerWidthFractionMobile: 0.66,
-  footerCenterXDesktop: 0.588,
-  footerCenterXMobile: 0.56,
-  footerVerticalSlotFracDesktop: 0.72,
-  footerVerticalSlotFracMobile: 0.72,
-} as const;
-
 const FISH_BACK_AZURE = new THREE.Color("#3ab3f8");
 const FISH_HIGHLIGHT_AZURE = new THREE.Color("#bee6fc");
 const FISH_FLANK_VIOLET = new THREE.Color("#8a6fd7");
@@ -103,8 +47,11 @@ const FISH_BELLY_MAGENTA = new THREE.Color("#bc5ae6");
 
 const HERO_FILL_COLOR = new THREE.Color(0xff9aa5);
 const OCEAN_FILL_COLOR = new THREE.Color(0x64d1ec);
+const FOOTER_GOLD_FILL_COLOR = new THREE.Color(0xf5c04a);
+const HERO_KEY_COLOR = new THREE.Color(0xfff7eb);
+const FOOTER_GOLD_KEY_COLOR = new THREE.Color(0xffe7a8);
 const HERO_GROUND_COLOR = new THREE.Color(0x685075);
-const OCEAN_GROUND_COLOR = new THREE.Color(0x234879);
+const OCEAN_GROUND_COLOR = new THREE.Color(0x16396b);
 
 function remapFishBaseTexture(sourceTexture: THREE.Texture): THREE.CanvasTexture | null {
   const sourceImage = sourceTexture.image as { width?: number; height?: number } | undefined;
@@ -197,24 +144,47 @@ function remapFishBaseTexture(sourceTexture: THREE.Texture): THREE.CanvasTexture
   remapped.colorSpace = THREE.SRGBColorSpace;
   remapped.wrapS = sourceTexture.wrapS;
   remapped.wrapT = sourceTexture.wrapT;
-  remapped.anisotropy = 4;
+  remapped.generateMipmaps = true;
+  remapped.minFilter = THREE.LinearMipmapLinearFilter;
+  remapped.magFilter = THREE.LinearFilter;
+  remapped.anisotropy = 8;
   remapped.needsUpdate = true;
   return remapped;
 }
 
+function configureTextureFiltering(texture: THREE.Texture | null | undefined, maxAnisotropy: number, isColor: boolean): void {
+  if (!texture) return;
+  if (isColor) {
+    texture.colorSpace = THREE.SRGBColorSpace;
+  }
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.anisotropy = maxAnisotropy;
+  texture.needsUpdate = true;
+}
+
+const SHARED_SWIM_UNIFORM = { value: 0 };
+
 function applyFishPaletteShader(material: THREE.MeshStandardMaterial) {
-  material.customProgramCacheKey = () => "peach-fish-recolor-v2";
+  material.customProgramCacheKey = () => "peach-fish-recolor-v3-tail";
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uFishBackAzure = { value: FISH_BACK_AZURE };
     shader.uniforms.uFishHighlightAzure = { value: FISH_HIGHLIGHT_AZURE };
     shader.uniforms.uFishFlankViolet = { value: FISH_FLANK_VIOLET };
     shader.uniforms.uFishBellyMagenta = { value: FISH_BELLY_MAGENTA };
+    shader.uniforms.uSwimPhase = SHARED_SWIM_UNIFORM;
 
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying float vFishHeightT;")
+      .replace("#include <common>", "#include <common>\nvarying float vFishHeightT;\nuniform float uSwimPhase;")
       .replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nvFishHeightT = clamp((position.y + 0.42) / 0.84, 0.0, 1.0);",
+        `#include <begin_vertex>
+vFishHeightT = clamp((position.y + 0.42) / 0.84, 0.0, 1.0);
+{
+  float tailMask = smoothstep(0.06, 0.56, position.z);
+  transformed.x += sin(uSwimPhase - position.z * 5.2) * (0.048 * tailMask);
+}`,
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -261,6 +231,7 @@ uniform vec3 uFishBellyMagenta;`,
 
 function upgradeToPhysicalFishMaterial(source: THREE.MeshStandardMaterial): THREE.MeshPhysicalMaterial {
   const isEyeCornea = source.name === "fish_Eyes";
+  const hasCutoutAlpha = source.alphaTest > 0 || Boolean(source.alphaMap);
   const physical = new THREE.MeshPhysicalMaterial({
     name: source.name,
     color: source.color.clone(),
@@ -275,7 +246,8 @@ function upgradeToPhysicalFishMaterial(source: THREE.MeshStandardMaterial): THRE
     emissiveMap: source.emissiveMap,
     emissiveIntensity: source.emissiveIntensity,
     alphaMap: source.alphaMap,
-    alphaTest: source.alphaTest,
+    alphaTest: 0,
+    alphaToCoverage: hasCutoutAlpha || source.transparent,
     transparent: source.transparent,
     opacity: source.opacity,
     side: source.side,
@@ -295,7 +267,7 @@ function upgradeToPhysicalFishMaterial(source: THREE.MeshStandardMaterial): THRE
   return physical;
 }
 
-function recolorFishModel(root: THREE.Object3D): THREE.CanvasTexture[] {
+function recolorFishModel(root: THREE.Object3D, maxAnisotropy: number): THREE.CanvasTexture[] {
   const texCache = new Map<THREE.Texture, THREE.CanvasTexture>();
   const matCache = new Map<THREE.Material, THREE.Material>();
   const created: THREE.CanvasTexture[] = [];
@@ -317,6 +289,7 @@ function recolorFishModel(root: THREE.Object3D): THREE.CanvasTexture[] {
         if (!remapped) {
           const generated = remapFishBaseTexture(origMap);
           if (generated) {
+            generated.anisotropy = maxAnisotropy;
             remapped = generated;
             texCache.set(origMap, remapped);
             created.push(remapped);
@@ -328,8 +301,20 @@ function recolorFishModel(root: THREE.Object3D): THREE.CanvasTexture[] {
         }
       }
 
+      configureTextureFiltering(material.map, maxAnisotropy, true);
+      configureTextureFiltering(material.emissiveMap, maxAnisotropy, true);
+      configureTextureFiltering(material.normalMap, maxAnisotropy, false);
+      configureTextureFiltering(material.roughnessMap, maxAnisotropy, false);
+      configureTextureFiltering(material.metalnessMap, maxAnisotropy, false);
+      configureTextureFiltering(material.aoMap, maxAnisotropy, false);
+      configureTextureFiltering(material.alphaMap, maxAnisotropy, false);
+
       const physical = material instanceof THREE.MeshPhysicalMaterial ? material : upgradeToPhysicalFishMaterial(material);
       if (physical === material && material.name !== "fish_Eyes") {
+        physical.alphaTest = 0;
+        if (material.alphaMap || material.transparent) {
+          physical.alphaToCoverage = true;
+        }
         physical.envMapIntensity = Math.min(physical.envMapIntensity, 0.38);
         physical.roughness = Math.max(physical.roughness, 0.46);
         physical.iridescence = 0.5;
@@ -356,8 +341,8 @@ function recolorFishModel(root: THREE.Object3D): THREE.CanvasTexture[] {
   return created;
 }
 
-function applyJellyGlowShader(material: THREE.MeshStandardMaterial) {
-  material.customProgramCacheKey = () => "peach-jelly-glow-v4";
+function applyJellyGlowShader(material: THREE.MeshStandardMaterial, isHeart: boolean) {
+  material.customProgramCacheKey = () => (isHeart ? "peach-jelly-glow-heart-v8" : "peach-jelly-glow-skin-v8");
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying float vJellyLocalY;")
@@ -374,15 +359,19 @@ function applyJellyGlowShader(material: THREE.MeshStandardMaterial) {
       .replace(
         "#include <map_fragment>",
         `#include <map_fragment>
+float jOrigLum = clamp(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
 {
-  float jLum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-  float marginTint = 1.0 - smoothstep(-0.35, 0.45, vJellyLocalY);
-  vec3 jShadowBlue = vec3(0.14, 0.34, 0.88);
-  vec3 jBodyBlueWhite = vec3(0.62, 0.86, 1.0);
-  vec3 jBody = mix(jShadowBlue, jBodyBlueWhite, smoothstep(0.08, 0.72, jLum));
-  jBody = mix(jBody, vec3(0.72, 0.38, 0.96), marginTint * 0.48);
-  diffuseColor.rgb = jBody * (0.18 + 0.18 * smoothstep(0.04, 0.86, jLum));
-  diffuseColor.a = clamp(diffuseColor.a * (0.28 + 0.42 * jLum), 0.14, 0.84);
+  float marginTint = 1.0 - smoothstep(-0.35, 0.48, vJellyLocalY);
+  vec3 jDeepBlue = vec3(0.05, 0.24, 0.72);
+  vec3 jIceBlue = vec3(0.28, 0.68, 1.0);
+  vec3 jBody = mix(jDeepBlue, jIceBlue, smoothstep(0.08, 0.78, jOrigLum));
+  jBody = mix(jBody, vec3(0.58, 0.22, 0.92), marginTint * 0.45);
+  diffuseColor.rgb = jBody * 0.04;
+  ${
+    isHeart
+      ? "diffuseColor.a = clamp(0.12 + 0.18 * jOrigLum, 0.10, 0.30);"
+      : "diffuseColor.a = clamp(diffuseColor.a * (0.16 + 0.44 * smoothstep(0.05, 0.88, jOrigLum)), 0.13, 0.66);"
+  }
 }`,
       )
       .replace(
@@ -391,21 +380,27 @@ function applyJellyGlowShader(material: THREE.MeshStandardMaterial) {
 {
   vec3 jViewDir = normalize(vViewPosition);
   float jNdotV = clamp(abs(dot(normalize(normal), jViewDir)), 0.0, 1.0);
-  float jRim = pow(1.0 - jNdotV, 1.4);
-  float marginTint = 1.0 - smoothstep(-0.35, 0.45, vJellyLocalY);
-  vec3 jCoreGlow = vec3(0.32, 0.72, 1.0);
-  vec3 jVioletRim = vec3(0.58, 0.32, 1.0);
-  vec3 jPinkRim = vec3(0.98, 0.34, 0.86);
-  vec3 jEdgeGlow = mix(jVioletRim, jPinkRim, smoothstep(0.2, 0.86, jRim * 0.75 + marginTint * 0.45));
-  totalEmissiveRadiance = jCoreGlow * (0.08 + 0.16 * diffuseColor.a) + jEdgeGlow * (0.14 + 0.62 * jRim);
-  diffuseColor.a = clamp(max(diffuseColor.a, jRim * 0.82), 0.14, 0.88);
+  float jRim = pow(1.0 - jNdotV, 1.85);
+  float marginTint = 1.0 - smoothstep(-0.35, 0.48, vJellyLocalY);
+  vec3 jBlueWhiteCore = mix(vec3(0.16, 0.56, 1.0), vec3(0.84, 0.96, 1.0), pow(jOrigLum, 0.8));
+  vec3 jVioletRim = vec3(0.52, 0.18, 1.0);
+  vec3 jPinkRim = vec3(1.0, 0.24, 0.80);
+  vec3 jEdgeGlow = mix(jVioletRim, jPinkRim, smoothstep(0.20, 0.85, jRim * 0.75 + marginTint * 0.45));
+  float rimMix = smoothstep(0.14, 0.84, jRim * 0.85 + marginTint * 0.32);
+  vec3 jFinalGlow = mix(jBlueWhiteCore * (0.24 + 0.74 * jOrigLum), jEdgeGlow * (0.55 + 0.75 * jRim), rimMix);
+  ${
+    isHeart
+      ? "totalEmissiveRadiance = mix(jBlueWhiteCore * (0.22 + 0.30 * jOrigLum), jEdgeGlow * 0.55, rimMix * 0.65);"
+      : "totalEmissiveRadiance = jFinalGlow;"
+  }
+  diffuseColor.a = clamp(max(diffuseColor.a, jRim * 0.76), 0.14, 0.84);
 }`,
       );
   };
   material.needsUpdate = true;
 }
 
-function recolorJellyfishModel(root: THREE.Object3D) {
+function recolorJellyfishModel(root: THREE.Object3D, maxAnisotropy: number) {
   const matCache = new Map<THREE.Material, THREE.Material>();
   root.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return;
@@ -418,16 +413,22 @@ function recolorJellyfishModel(root: THREE.Object3D) {
       cloned.side = THREE.DoubleSide;
       cloned.transparent = true;
       cloned.depthWrite = false;
+      cloned.alphaTest = 0;
       if (cloned instanceof THREE.MeshStandardMaterial) {
+        const isHeart = /heart/i.test(cloned.name);
+        configureTextureFiltering(cloned.map, maxAnisotropy, true);
+        configureTextureFiltering(cloned.normalMap, maxAnisotropy, false);
         cloned.color.setHex(0xffffff);
         cloned.emissive.setHex(0x000000);
+        cloned.emissiveMap = null;
         cloned.emissiveIntensity = 1.0;
         cloned.envMapIntensity = 0.14;
-        cloned.roughness = 0.72;
+        cloned.roughness = 0.56;
         cloned.metalness = 0.0;
-        applyJellyGlowShader(cloned);
+        applyJellyGlowShader(cloned, isHeart);
       } else if (cloned instanceof THREE.MeshBasicMaterial) {
-        cloned.color.setHex(0x8bc8ff);
+        configureTextureFiltering(cloned.map, maxAnisotropy, true);
+        cloned.color.setHex(0x9ed8ff);
         cloned.opacity = Math.min(cloned.opacity, 0.65);
       }
       matCache.set(orig, cloned);
@@ -458,285 +459,18 @@ function computeHeroDiveLayout(
   width: number,
   height: number,
   normalizedSize: THREE.Vector3,
-  metrics: FooterLayoutMetrics,
-): HeroDiveLayout {
-  const t = FISH_CHOREOGRAPHY_TUNABLES;
-  const aspect = Math.max(width / Math.max(height, 1), 0.32);
-  const isNarrow = width <= 760;
-  const halfViewH0 = camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const visibleWidth0 = halfViewH0 * 2 * aspect;
-  const visibleHalfW0 = visibleWidth0 * 0.5;
-
-  const targetSize = isNarrow
-    ? Math.min(2.15, Math.max(1.45, visibleWidth0 * 0.64))
-    : Math.min(3.2, Math.max(2.2, visibleWidth0 * 0.48));
-
-  const fishHalfLen = normalizedSize.z * targetSize * 0.5;
-
-  // Normalized landmarks along total page scroll [0..1]
-  const docMax = Math.max(metrics.docMaxScroll, 1);
-  const sHeroEnd = THREE.MathUtils.clamp(metrics.heroEndDoc / docMax, 0.001, 0.65);
-  const sFaqEnter = THREE.MathUtils.clamp(metrics.faqEnterScrollY / docMax, sHeroEnd + 0.12, 0.86);
-  const sFooterArrive = THREE.MathUtils.clamp(metrics.footer60InViewScrollY / docMax, sFaqEnter + 0.08, 0.98);
-
-  // Hero anchors: float facing RIGHT left of centre-right of headline, then dive left->right to cropped RIGHT edge
-  const xStart = isNarrow ? 0.04 : visibleHalfW0 * t.heroRestXFraction;
-  const yStart = isNarrow ? t.heroRestYMobile : t.heroRestYDesktop;
-  const xRightEntry = visibleHalfW0 - fishHalfLen * (isNarrow ? 0.12 : t.diveEndRightCropFactor);
-  const xOffLeft = -(visibleHalfW0 + fishHalfLen * (isNarrow ? 1.25 : t.offLeftClearance));
-
-  // Footer resting pose matching 03-current-look/screenshot-footer.png: large, right of center, head LEFT
-  const footerZ = isNarrow ? 0.34 : 0.32;
-  const halfViewHFooter = (camera.position.z - footerZ) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const visibleHeightFooter = Math.max(2 * halfViewHFooter, 1e-4);
-  const visibleWidthFooter = visibleHeightFooter * aspect;
-  const pxPerUnitH = height / visibleHeightFooter;
-
-  const projectedLenFactor = Math.max(Math.abs(Math.sin(FOOTER_ARRIVE_YAW)), 0.85);
-  const desiredWidthWorld = visibleWidthFooter *
-    (isNarrow ? t.footerWidthFractionMobile : t.footerWidthFractionDesktop);
-  const footerScale = desiredWidthWorld / Math.max(normalizedSize.z * projectedLenFactor, 0.45);
-  const footerCenterX = isNarrow ? t.footerCenterXMobile : t.footerCenterXDesktop;
-  const footerWorldX = camera.position.x + (footerCenterX - 0.5) * visibleWidthFooter;
-
-  const halfFishHeightPx = normalizedSize.y * footerScale * 0.5 * pxPerUnitH;
-  const verticalSlotFrac = isNarrow ? t.footerVerticalSlotFracMobile : t.footerVerticalSlotFracDesktop;
-  const footerSlotOffsetPx = THREE.MathUtils.clamp(
-    metrics.footerHeight * verticalSlotFrac,
-    halfFishHeightPx + 96,
-    Math.max(halfFishHeightPx + 96, metrics.footerHeight - halfFishHeightPx - (isNarrow ? 34 : 42)),
+  metrics: ChoreographyMetrics,
+): FishChoreographyPlan {
+  return buildFishChoreographyPlan(
+    camera.position.z,
+    camera.position.y,
+    camera.position.x,
+    camera.fov,
+    width,
+    height,
+    normalizedSize,
+    metrics,
   );
-
-  // Footer viewport Y at initial arrival vs settled bottom scroll (locked directly over the footer link columns)
-  const vpYArrive = THREE.MathUtils.clamp(
-    metrics.footerTopDoc - metrics.footer60InViewScrollY + footerSlotOffsetPx,
-    halfFishHeightPx + 84,
-    height - halfFishHeightPx - 28,
-  );
-  const vpY100 = THREE.MathUtils.clamp(
-    metrics.footerTopDoc - metrics.docMaxScroll + footerSlotOffsetPx,
-    halfFishHeightPx + 84,
-    height - halfFishHeightPx - 24,
-  );
-  const footerWorldY_60 = camera.position.y + (height * 0.5 - vpYArrive) / pxPerUnitH;
-  const footerWorldY_100 = camera.position.y + (height * 0.5 - vpY100) / pxPerUnitH;
-
-  const xPass2PeakRight = Math.min(
-    visibleHalfW0 - fishHalfLen * 0.12,
-    Math.max(footerWorldX + (isNarrow ? 0.55 : 1.05), visibleHalfW0 * 0.52),
-  );
-
-  const sPass1Start = THREE.MathUtils.lerp(sHeroEnd, sFaqEnter, t.pass1StartFrac);
-  const sPass1End = THREE.MathUtils.lerp(sHeroEnd, sFaqEnter, t.pass1EndFrac);
-  const sTurnMid = THREE.MathUtils.lerp(sHeroEnd, sFaqEnter, (t.pass1EndFrac + t.pass2StartFrac) * 0.5);
-  const sPass2Start = THREE.MathUtils.lerp(sHeroEnd, sFaqEnter, t.pass2StartFrac);
-  const sPass2End = THREE.MathUtils.lerp(sHeroEnd, sFaqEnter, t.pass2EndFrac);
-
-  const yawTurnMid = THREE.MathUtils.lerp(BASE_FOOTER_YAW, BASE_RESTING_YAW, 0.5);
-  const approachEase1 = THREE.MathUtils.smoothstep(0.34, 0, 1);
-  const approachEase2 = THREE.MathUtils.smoothstep(0.68, 0, 1);
-  const yFaqStart = isNarrow ? -0.14 : -0.1;
-
-  // Single continuous path over total scroll [0..1] (hero rest -> dive -> Pass 1 R->L -> off-left turn -> Pass 2 L->R -> footer)
-  const keyframes: ScrollKeyframe[] = [
-    {
-      s: 0.0,
-      pos: new THREE.Vector3(xStart, yStart, 0),
-      scale: targetSize,
-      pitch: 0,
-      yaw: BASE_RESTING_YAW,
-      roll: 0,
-    },
-    {
-      s: sHeroEnd * 0.5,
-      pos: new THREE.Vector3(THREE.MathUtils.lerp(xStart, xRightEntry, 0.54), isNarrow ? -0.56 : -0.82, 0.42),
-      scale: targetSize,
-      pitch: t.divePitchRad,
-      yaw: -2.06,
-      roll: 1.02,
-    },
-    {
-      s: sHeroEnd,
-      pos: new THREE.Vector3(xRightEntry + fishHalfLen * 0.14, isNarrow ? -0.66 : -0.88, 0.23),
-      scale: targetSize,
-      pitch: -0.72,
-      yaw: -2.45,
-      roll: 0.89,
-    },
-    {
-      s: sPass1Start,
-      pos: new THREE.Vector3(xRightEntry, isNarrow ? 0.24 : 0.34, 0.16),
-      scale: targetSize,
-      pitch: 0.08,
-      yaw: BASE_FOOTER_YAW,
-      roll: -0.08,
-    },
-    {
-      s: THREE.MathUtils.lerp(sPass1Start, sPass1End, 0.28),
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xRightEntry, xOffLeft, 0.28),
-        (isNarrow ? 0.22 : 0.3) + t.pass1WaveAmpY * 0.72,
-        0.16 + t.pass1WaveAmpZ,
-      ),
-      scale: targetSize,
-      pitch: 0.12,
-      yaw: BASE_FOOTER_YAW + 0.08,
-      roll: 0.14,
-    },
-    {
-      s: THREE.MathUtils.lerp(sPass1Start, sPass1End, 0.58),
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xRightEntry, xOffLeft, 0.58),
-        -0.12 - t.pass1WaveAmpY * 0.55,
-        0.16 + t.pass1WaveAmpZ * 0.45,
-      ),
-      scale: targetSize,
-      pitch: -0.14,
-      yaw: BASE_FOOTER_YAW - 0.06,
-      roll: -0.14,
-    },
-    {
-      s: THREE.MathUtils.lerp(sPass1Start, sPass1End, 0.86),
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xRightEntry, xOffLeft, 0.88),
-        -0.26,
-        0.16,
-      ),
-      scale: targetSize,
-      pitch: -0.08,
-      yaw: BASE_FOOTER_YAW - 0.04,
-      roll: -0.08,
-    },
-    {
-      s: sPass1End,
-      pos: new THREE.Vector3(xOffLeft, -0.18, 0.16),
-      scale: targetSize,
-      pitch: 0,
-      yaw: BASE_FOOTER_YAW,
-      roll: 0,
-    },
-    {
-      s: sTurnMid,
-      pos: new THREE.Vector3(xOffLeft * 1.06, 0.02, 0.18),
-      scale: targetSize,
-      pitch: 0,
-      yaw: yawTurnMid,
-      roll: 0.14,
-    },
-    {
-      s: sPass2Start,
-      pos: new THREE.Vector3(xOffLeft, 0.16, 0.2),
-      scale: targetSize,
-      pitch: -0.04,
-      yaw: BASE_RESTING_YAW,
-      roll: 0.06,
-    },
-    {
-      s: THREE.MathUtils.lerp(sPass2Start, sPass2End, 0.34),
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xOffLeft, xPass2PeakRight, 0.34),
-        0.18 + t.pass2WaveAmpY * 0.65,
-        0.32,
-      ),
-      scale: targetSize,
-      pitch: -0.08,
-      yaw: BASE_RESTING_YAW + 0.06,
-      roll: 0.12,
-    },
-    {
-      s: THREE.MathUtils.lerp(sPass2Start, sPass2End, 0.68),
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xOffLeft, xPass2PeakRight, 0.72),
-        -0.18 - t.pass2WaveAmpY * 0.45,
-        0.36,
-      ),
-      scale: THREE.MathUtils.lerp(targetSize, footerScale, 0.05),
-      pitch: 0.06,
-      yaw: BASE_RESTING_YAW - 0.06,
-      roll: -0.1,
-    },
-    {
-      s: sPass2End,
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xOffLeft, xPass2PeakRight, 0.94),
-        yFaqStart,
-        0.38,
-      ),
-      scale: THREE.MathUtils.lerp(targetSize, footerScale, 0.1),
-      pitch: 0.04,
-      yaw: BASE_RESTING_YAW,
-      roll: 0.04,
-    },
-    {
-      s: sFaqEnter,
-      pos: new THREE.Vector3(xPass2PeakRight, yFaqStart, 0.38),
-      scale: THREE.MathUtils.lerp(targetSize, footerScale, 0.22),
-      pitch: 0.05,
-      yaw: THREE.MathUtils.lerp(BASE_RESTING_YAW, FOOTER_ARRIVE_YAW, 0.16),
-      roll: 0.08,
-    },
-    {
-      s: THREE.MathUtils.lerp(sFaqEnter, sFooterArrive, 0.34),
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xPass2PeakRight, footerWorldX, 0.38),
-        THREE.MathUtils.lerp(yFaqStart, footerWorldY_60, approachEase1),
-        0.4,
-      ),
-      scale: THREE.MathUtils.lerp(targetSize, footerScale, THREE.MathUtils.lerp(0.22, 1, approachEase1)),
-      pitch: 0.05,
-      yaw: THREE.MathUtils.lerp(BASE_RESTING_YAW, FOOTER_ARRIVE_YAW, THREE.MathUtils.lerp(0.16, 1, approachEase1)),
-      roll: 0.14,
-    },
-    {
-      s: THREE.MathUtils.lerp(sFaqEnter, sFooterArrive, 0.68),
-      pos: new THREE.Vector3(
-        THREE.MathUtils.lerp(xPass2PeakRight, footerWorldX, 0.78),
-        THREE.MathUtils.lerp(yFaqStart, footerWorldY_60, approachEase2),
-        0.35,
-      ),
-      scale: THREE.MathUtils.lerp(targetSize, footerScale, THREE.MathUtils.lerp(0.22, 1, approachEase2)),
-      pitch: 0.02,
-      yaw: THREE.MathUtils.lerp(BASE_RESTING_YAW, FOOTER_ARRIVE_YAW, THREE.MathUtils.lerp(0.16, 1, approachEase2)),
-      roll: 0.16,
-    },
-    {
-      s: sFooterArrive,
-      pos: new THREE.Vector3(footerWorldX, footerWorldY_60, footerZ),
-      scale: footerScale,
-      pitch: 0,
-      yaw: FOOTER_ARRIVE_YAW,
-      roll: 0,
-    },
-    {
-      s: 1.0,
-      pos: new THREE.Vector3(footerWorldX, footerWorldY_100, footerZ),
-      scale: footerScale,
-      pitch: 0,
-      yaw: FOOTER_ARRIVE_YAW,
-      roll: 0,
-    },
-  ];
-
-  const globalCurve = new THREE.CatmullRomCurve3(
-    keyframes.map((k) => k.pos),
-    false,
-    "centripetal",
-  );
-
-  return {
-    globalCurve,
-    keyframes,
-    sHeroEnd,
-    sPass1Start,
-    sFaqEnter,
-    sFooterArrive,
-    footerWorldX,
-    footerWorldY_60,
-    footerWorldY_100,
-    footerZ,
-    targetSize,
-    footerScale,
-  };
 }
 
 export default function PeachScene() {
@@ -751,63 +485,42 @@ export default function PeachScene() {
       height: Math.max(host.clientHeight || window.innerHeight, 1),
     });
 
-    const nav = window.navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean };
-    };
-    const isConstrainedDevice =
-      Boolean(nav.connection?.saveData) ||
-      (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) ||
-      (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 2);
+    const getCappedPixelRatio = () => Math.min(window.devicePixelRatio || 1, 2);
 
     const initialDims = getHostDimensions();
     const isInitiallyNarrow = initialDims.width <= 760;
     let reduceMotion = isReducedMotionPreferred();
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: !isConstrainedDevice,
-        powerPreference: isConstrainedDevice || isInitiallyNarrow ? "default" : "high-performance",
-      });
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
     } catch (error) {
       if (process.env.NODE_ENV !== "production") console.warn("Campus 3D scene unavailable; CSS ocean layer remains active.", error);
       return;
     }
-
-    const gl = renderer.getContext();
-    let isSoftwareRenderer = false;
-    try {
-      const debugInfo = gl?.getExtension("WEBGL_debug_renderer_info");
-      const rawRenderer = debugInfo && gl ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) ?? "") : "";
-      isSoftwareRenderer = /swiftshader|llvmpipe|software|angle.*basic|mesa offscreen/i.test(rawRenderer);
-    } catch {
-      // Blocked in hardened privacy browsers (e.g. Brave strict, Firefox RFP) — treat as normal hardware.
-    }
-    const qualityTier = isSoftwareRenderer || isConstrainedDevice ? "lightweight" : isInitiallyNarrow ? "balanced" : "high";
-    const supportsMirrorReflection = qualityTier !== "lightweight";
-    const supportsHalfFloatRT = Boolean(
-      gl &&
-        (renderer.capabilities.isWebGL2
-          ? gl.getExtension("EXT_color_buffer_half_float") || gl.getExtension("EXT_color_buffer_float")
-          : gl.getExtension("OES_texture_half_float") && gl.getExtension("OES_texture_half_float_linear")),
-    );
-
-    const getCappedPixelRatio = () => {
-      const dpr = window.devicePixelRatio || 1;
-      if (qualityTier === "lightweight") return Math.min(dpr, 1.25);
-      if (qualityTier === "balanced") return Math.min(dpr, 1.5);
-      return Math.min(dpr, 2);
-    };
     const initialPr = getCappedPixelRatio();
+    const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     renderer.setPixelRatio(initialPr);
-    renderer.setSize(initialDims.width, initialDims.height);
+    renderer.setSize(initialDims.width, initialDims.height, true);
+    renderer.domElement.dataset.sceneCanvas = "true";
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
     renderer.setClearColor(0x000000, 0);
     renderer.localClippingEnabled = true;
     host.appendChild(renderer.domElement);
+
+    let contextLost = false;
+    const onWebglContextLost = (event: Event) => {
+      event.preventDefault();
+      contextLost = true;
+    };
+    const onWebglContextRestored = () => {
+      contextLost = false;
+      needsRender = true;
+      wakeSceneLoop(true);
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onWebglContextLost);
+    renderer.domElement.addEventListener("webglcontextrestored", onWebglContextRestored);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, initialDims.width / initialDims.height, 0.1, 100);
@@ -831,9 +544,11 @@ export default function PeachScene() {
     reflectionScene.add(reflHemiLight, reflKey, reflFill);
     reflectionScene.environmentIntensity = 1.15;
 
-    const reflectionScale = qualityTier === "high" ? 0.5 : 0.35;
-    const halfWidth = Math.max(1, Math.floor(initialDims.width * initialPr * reflectionScale));
-    const halfHeight = Math.max(1, Math.floor(initialDims.height * initialPr * reflectionScale));
+    const supportsHalfFloatRT = renderer.capabilities.isWebGL2
+      ? Boolean(renderer.extensions.has("EXT_color_buffer_float") || renderer.extensions.has("EXT_color_buffer_half_float"))
+      : Boolean(renderer.extensions.has("EXT_color_buffer_half_float") || renderer.extensions.has("OES_texture_half_float_linear"));
+    const halfWidth = Math.max(1, Math.floor(initialDims.width * initialPr * 0.5));
+    const halfHeight = Math.max(1, Math.floor(initialDims.height * initialPr * 0.5));
     const reflectionRT = new THREE.WebGLRenderTarget(halfWidth, halfHeight, {
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
@@ -872,11 +587,10 @@ export default function PeachScene() {
     const pmrem = new THREE.PMREMGenerator(renderer);
     let environmentTarget: THREE.WebGLRenderTarget | undefined;
     let disposed = false;
-    let contextLost = false;
     let isInViewport = true;
     let needsRender = true;
     let hasActiveFishClip = false;
-    let reflectionCurrentlyActive = supportsMirrorReflection;
+    let reflectionCurrentlyActive = true;
 
     let mixer: THREE.AnimationMixer | undefined;
     const footerJellyMixers: THREE.AnimationMixer[] = [];
@@ -900,7 +614,7 @@ export default function PeachScene() {
     const bubbles: THREE.Mesh[] = [];
     const footerJellyEntries: FooterJellyEntry[] = [];
     let heroNormalizedSize = new THREE.Vector3(0.56, 0.61, 1);
-    let footerMetrics: FooterLayoutMetrics = {
+    let footerMetrics: ChoreographyMetrics = {
       heroEndDoc: Math.max(initialDims.height, 790),
       faqEnterScrollY: Math.max(initialDims.height * 3.2, 2200),
       footer60InViewScrollY: Math.max(initialDims.height * 4.4, 3400),
@@ -929,7 +643,6 @@ export default function PeachScene() {
     let cachedFooterEl: Element | null = null;
     let cachedFaqEl: Element | null = null;
 
-    const scratchPosition = new THREE.Vector3();
     const scratchEuler = new THREE.Euler(0, 0, 0, "YXZ");
     const scratchBoneEuler = new THREE.Euler(0, 0, 0, "XYZ");
     const scratchBoneQuat = new THREE.Quaternion();
@@ -1023,51 +736,27 @@ export default function PeachScene() {
       if (!heroFishRig) return;
       const docMax = Math.max(footerMetrics.docMaxScroll, 1);
       const scrollProgress = THREE.MathUtils.clamp(smoothedScrollY / docMax, 0, 1);
-      const { keyframes, globalCurve, sHeroEnd, sPass1Start, sFaqEnter, sFooterArrive } = heroDiveLayout;
-      let s = scrollProgress;
-      if (reduceMotion && scrollProgress < sFooterArrive) {
-        s = scrollProgress < sHeroEnd ? 0 : sPass1Start;
-      }
-      const n = keyframes.length;
+      const { sHeroEnd, sFaqEnter, sFooterArrive } = heroDiveLayout;
 
-      let idx = 0;
-      while (idx < n - 2 && s > keyframes[idx + 1].s) {
-        idx += 1;
-      }
-      const k0 = keyframes[idx];
-      const k1 = keyframes[idx + 1];
-      const segU = THREE.MathUtils.clamp((s - k0.s) / Math.max(k1.s - k0.s, 1e-5), 0, 1);
-      const smoothSeg = segU * segU * (3 - 2 * segU);
+      const sampled = sampleFishChoreography(heroDiveLayout, scrollProgress, reduceMotion);
+      const idle = computeFooterIdleMotion(elapsedSec, scrollProgress, heroDiveLayout, reduceMotion);
+      SHARED_SWIM_UNIFORM.value = idle.swimPhase;
 
-      // Single continuous parametric curve lookup over total scroll [0..1] (zero discontinuity between FAQ and footer)
-      const curveU = (idx + segU) / Math.max(n - 1, 1);
-      globalCurve.getPoint(THREE.MathUtils.clamp(curveU, 0, 1), scratchPosition);
-
-      const currentScale = THREE.MathUtils.lerp(k0.scale, k1.scale, smoothSeg);
-      const pitch = THREE.MathUtils.lerp(k0.pitch, k1.pitch, smoothSeg);
-      const yaw = THREE.MathUtils.lerp(k0.yaw, k1.yaw, smoothSeg);
-      const roll = THREE.MathUtils.lerp(k0.roll, k1.roll, smoothSeg);
-
-      // Continuous buoyant ocean swim float everywhere along scroll, keeping fish vividly hovering in hero & footer
-      const heroIdleWeight = reduceMotion ? 0 : 1 - THREE.MathUtils.smoothstep(s, 0, sHeroEnd * 0.45);
-      const footerIdleWeight = reduceMotion ? 0 : THREE.MathUtils.smoothstep(s, sFooterArrive - 0.14, sFooterArrive);
-      const bobAmplitude = reduceMotion ? 0 : 0.024 + heroIdleWeight * 0.008 + footerIdleWeight * 0.02;
-      const bobY = reduceMotion ? 0 : Math.sin(elapsedSec * ((Math.PI * 2) / 3.2)) * bobAmplitude;
-      const idleYaw = reduceMotion ? 0 : Math.sin(elapsedSec * ((Math.PI * 2) / 4.0)) * (0.03 + 0.032 * footerIdleWeight);
-      const idleRoll = reduceMotion ? 0 : Math.cos(elapsedSec * ((Math.PI * 2) / 3.7)) * (0.016 + 0.012 * footerIdleWeight);
-
-      heroFishRig.scale.setScalar(currentScale);
-      heroFishRig.position.set(scratchPosition.x, scratchPosition.y + bobY, scratchPosition.z);
-      scratchEuler.set(pitch, yaw + idleYaw, roll + idleRoll, "YXZ");
+      heroFishRig.scale.setScalar(sampled.scale);
+      heroFishRig.position.set(sampled.x + idle.dx, sampled.y + idle.dy, sampled.z);
+      scratchEuler.set(sampled.pitch, sampled.yaw + idle.dYaw, sampled.roll + idle.dRoll, "YXZ");
       heroFishRig.quaternion.setFromEuler(scratchEuler);
 
-      // Blend ambient & footer rim lighting seamlessly from hero sunset into deep marine water
-      const oceanLightMix =
-        THREE.MathUtils.smoothstep(s, sHeroEnd * 0.55, sHeroEnd * 1.45) * 0.72 +
-        THREE.MathUtils.smoothstep(s, sFaqEnter, sFooterArrive) * 0.28;
-      fill.color.copy(HERO_FILL_COLOR).lerp(OCEAN_FILL_COLOR, oceanLightMix);
+      // Blend ambient & footer lighting smoothly from hero sunset -> mid ocean -> warm golden-hour ocean floor
+      const oceanLightMix = THREE.MathUtils.smoothstep(scrollProgress, sHeroEnd * 0.55, sHeroEnd * 1.45);
+      const footerGoldMix = THREE.MathUtils.smoothstep(scrollProgress, sFaqEnter, sFooterArrive);
+      fill.color
+        .copy(HERO_FILL_COLOR)
+        .lerp(OCEAN_FILL_COLOR, oceanLightMix)
+        .lerp(FOOTER_GOLD_FILL_COLOR, footerGoldMix * 0.34);
+      key.color.copy(HERO_KEY_COLOR).lerp(FOOTER_GOLD_KEY_COLOR, footerGoldMix * 0.65);
       hemiLight.groundColor.copy(HERO_GROUND_COLOR).lerp(OCEAN_GROUND_COLOR, oceanLightMix);
-      footerRimLight.intensity = THREE.MathUtils.smoothstep(s, sFaqEnter, sFooterArrive) * 2.25;
+      footerRimLight.intensity = footerGoldMix * 2.15;
 
       // Sync footer jellyfish group vertically with footer section scroll position (one shared WebGL canvas)
       const { height } = getHostDimensions();
@@ -1081,10 +770,10 @@ export default function PeachScene() {
       }
 
       // Water reflection: update ONLY while hero is mostly in view; skip completely elsewhere
-      const heroMostlyInView = s < sHeroEnd * 0.85;
+      const heroMostlyInView = scrollProgress < sHeroEnd * 0.85;
       let surfaceFade = 0;
       if (heroMostlyInView) {
-        const heroExitFade = 1 - THREE.MathUtils.smoothstep(s, sHeroEnd * 0.55, sHeroEnd * 0.85);
+        const heroExitFade = 1 - THREE.MathUtils.smoothstep(scrollProgress, sHeroEnd * 0.55, sHeroEnd * 0.85);
         surfaceFade =
           THREE.MathUtils.smoothstep(
             heroFishRig.position.y,
@@ -1092,7 +781,7 @@ export default function PeachScene() {
             heroWaterlineY - 0.05,
           ) * heroExitFade;
       }
-      reflectionCurrentlyActive = supportsMirrorReflection && heroMostlyInView && surfaceFade > 0.004;
+      reflectionCurrentlyActive = heroMostlyInView && surfaceFade > 0.004;
 
       if (heroReflectionRig && heroReflectionGroup) {
         heroReflectionGroup.visible = reflectionCurrentlyActive;
@@ -1109,10 +798,10 @@ export default function PeachScene() {
       }
 
       // Keep canvas visible across the entire page so the shared fish swims continuously
-      renderer.domElement.style.opacity = contextLost ? "0" : "1";
+      renderer.domElement.style.opacity = "1";
 
       // Fade hero bubbles cleanly as fish dives into dark middle sections
-      const bubbleFade = 1 - THREE.MathUtils.smoothstep(s, sHeroEnd * 0.45, sHeroEnd * 0.85);
+      const bubbleFade = 1 - THREE.MathUtils.smoothstep(scrollProgress, sHeroEnd * 0.45, sHeroEnd * 0.85);
       for (const bubble of bubbles) {
         bubble.visible = bubbleFade > 0.01;
         if (bubble.material instanceof THREE.Material) {
@@ -1173,7 +862,7 @@ export default function PeachScene() {
     };
 
     const renderStaticFrame = () => {
-      if (disposed || contextLost || document.visibilityState === "hidden") return;
+      if (disposed || document.visibilityState === "hidden") return;
       scene.rotation.y = 0;
       reflectionScene.rotation.y = 0;
       if (mixer && mixer.time !== 0) mixer.setTime(0);
@@ -1230,19 +919,22 @@ export default function PeachScene() {
       const aspect = Math.max(width / Math.max(height, 1), 0.32);
       const isNarrow = width <= 760;
       const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(40 / 2));
+      const footerHeightRatio = footerMetrics.footerHeight / Math.max(height, 1);
 
       if (footerJellyEntries.length >= 2) {
-        // Two jellyfish matching 03-current-look/screenshot-footer.png:
-        // [0] larger jellyfish beside/over the footer headline question mark
-        // [1] smaller jellyfish floating behind the fish's upper back
+        // Edge-framed glowing jellyfish matching the reference footer:
+        // [0] left edge (~19% x, ~40% y), [1] bigger right edge (~87.5% x, ~62% y),
+        // [2] small delicate accent to the right of the headline/buttons (desktop only)
         const specs = isNarrow
           ? [
-              { normX: 0.68, normY: 0.23, z: -0.18, desireHeight: 1.15, rotZ: -0.15, visible: true },
-              { normX: 0.28, normY: 0.47, z: -0.58, desireHeight: 0.74, rotZ: 0.22, visible: true },
+              { normX: 0.12, normY: 0.24, z: -0.45, desireHeight: 0.52, rotZ: 0.16, visible: true },
+              { normX: 0.88, normY: 0.34, z: -0.35, desireHeight: 0.66, rotZ: -0.2, visible: true },
+              { normX: 0.85, normY: 0.6, z: -0.65, desireHeight: 0.4, rotZ: -0.1, visible: false },
             ]
           : [
-              { normX: 0.365, normY: 0.37, z: -0.18, desireHeight: 2.34, rotZ: -0.14, visible: true },
-              { normX: 0.615, normY: 0.495, z: -0.62, desireHeight: 1.48, rotZ: 0.21, visible: true },
+              { normX: 0.19, normY: 0.4, z: -0.28, desireHeight: 1.55, rotZ: 0.14, visible: true },
+              { normX: 0.875, normY: 0.62, z: -0.14, desireHeight: 2.5, rotZ: -0.22, visible: true },
+              { normX: 0.725, normY: 0.6, z: -0.65, desireHeight: 0.66, rotZ: -0.12, visible: true },
             ];
 
         footerJellyEntries.forEach((entry, idx) => {
@@ -1254,11 +946,14 @@ export default function PeachScene() {
           entry.mesh.visible = spec.visible;
           const halfHAtZ = (camera.position.z - spec.z) * tanHalfFov;
           const halfWAtZ = halfHAtZ * aspect;
+          entry.normX = spec.normX;
+          entry.normY = spec.normY;
           entry.baseZ = spec.z;
+          entry.rotZ = spec.rotZ;
           entry.baseScale = spec.desireHeight;
           entry.basePos.set(
             (spec.normX - 0.5) * 2 * halfWAtZ,
-            (0.5 - spec.normY) * 2 * halfHAtZ,
+            (0.5 - spec.normY) * footerHeightRatio * 2 * halfHAtZ,
             spec.z,
           );
           entry.baseRot.set(0.08, 0.12, spec.rotZ);
@@ -1284,11 +979,20 @@ export default function PeachScene() {
           const rawCenter = rawBox.getCenter(new THREE.Vector3());
           const unitScale = 1 / Math.max(rawSize.x, rawSize.y, rawSize.z, 1);
 
-          recolorJellyfishModel(rawJelly);
+          const jellySpecs = [
+            { phase: 0, pulsePeriod: 3.6, timeScale: 1.0 },
+            { phase: 1.85, pulsePeriod: 3.3, timeScale: 0.88 },
+            { phase: 3.1, pulsePeriod: 3.9, timeScale: 0.94 },
+          ];
 
-          const makeJellyInstance = (phase: number, pulsePeriod: number, timeScale: number) => {
-            const inner = footerJellyEntries.length === 0 ? rawJelly : cloneSkeleton(rawJelly);
-            recolorJellyfishModel(inner);
+          // Clone untouched skeletons first so recolorJellyfishModel wraps each instance cleanly once
+          const innerInstances = jellySpecs.map((_, idx) =>
+            idx === 0 ? rawJelly : cloneSkeleton(rawJelly),
+          );
+
+          innerInstances.forEach((inner, idx) => {
+            const spec = jellySpecs[idx];
+            recolorJellyfishModel(inner, maxAnisotropy);
             inner.scale.setScalar(unitScale);
             inner.position.copy(rawCenter.clone().negate().multiplyScalar(unitScale));
 
@@ -1307,26 +1011,37 @@ export default function PeachScene() {
               baseScale: 1,
               basePos: pivot.position.clone(),
               baseRot: pivot.rotation.clone(),
-              phase,
-              pulsePeriod,
+              phase: spec.phase,
+              pulsePeriod: spec.pulsePeriod,
               tentacleBones: collectJellyTentacleBones(inner),
             });
 
             if (jellyfishGltf.animations.length) {
               const jellyMixer = new THREE.AnimationMixer(inner);
               const action = jellyMixer.clipAction(jellyfishGltf.animations[0]);
-              action.timeScale = timeScale;
+              action.timeScale = spec.timeScale;
               action.play();
               footerJellyMixers.push(jellyMixer);
             }
-          };
-
-          makeJellyInstance(0, 3.6, 1.0);
-          makeJellyInstance(1.85, 3.3, 0.88);
+          });
 
           const dims = getHostDimensions();
           layoutFooterSceneObjects(dims.width, dims.height);
+          const prevJellyVisible = footerJellyGroup.visible;
+          footerJellyGroup.visible = true;
+          footerJellyGroup.traverse((obj) => {
+            if (obj instanceof THREE.Mesh) {
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              for (const mat of mats) {
+                for (const prop of ["map", "emissiveMap", "roughnessMap", "normalMap", "alphaMap"] as const) {
+                  const tex = (mat as unknown as Record<string, unknown>)[prop];
+                  if (tex instanceof THREE.Texture) renderer.initTexture(tex);
+                }
+              }
+            }
+          });
           renderer.compile(scene, camera);
+          footerJellyGroup.visible = prevJellyVisible;
           needsRender = true;
           if (reduceMotion) renderStaticFrame();
           else wakeSceneLoop(true);
@@ -1382,7 +1097,7 @@ export default function PeachScene() {
           });
 
           // Apply shared palette recoloring once on the hero/edge/footer model before cloning the hero reflection.
-          recolorFishModel(model);
+          recolorFishModel(model, maxAnisotropy);
 
           const rig = new THREE.Group();
           rig.add(model);
@@ -1482,7 +1197,7 @@ export default function PeachScene() {
     }
 
     const isMainSceneActive = (): boolean => {
-      if (disposed || contextLost || reduceMotion || !isInViewport) return false;
+      if (disposed || reduceMotion || !isInViewport) return false;
       if (needsRender) return true;
       if (!heroFishRig) return bubbles.length > 0;
       return true;
@@ -1582,24 +1297,6 @@ export default function PeachScene() {
     let lastHostH = initialDims.height;
     let lastPr = initialPr;
 
-    const onContextLost = (event: Event) => {
-      event.preventDefault();
-      contextLost = true;
-      renderer.domElement.style.opacity = "0";
-    };
-
-    const onContextRestored = () => {
-      contextLost = false;
-      needsRender = true;
-      renderer.domElement.style.opacity = "1";
-      updateCachedHeroMetrics();
-      if (reduceMotion) renderStaticFrame();
-      else wakeSceneLoop(true);
-    };
-
-    renderer.domElement.addEventListener("webglcontextlost", onContextLost);
-    renderer.domElement.addEventListener("webglcontextrestored", onContextRestored);
-
     const handleResizeOrLayout = () => {
       const { width, height } = getHostDimensions();
       const pr = getCappedPixelRatio();
@@ -1612,8 +1309,8 @@ export default function PeachScene() {
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
         reflectionRT.setSize(
-          Math.max(1, Math.floor(width * pr * reflectionScale)),
-          Math.max(1, Math.floor(height * pr * reflectionScale)),
+          Math.max(1, Math.floor(width * pr * 0.5)),
+          Math.max(1, Math.floor(height * pr * 0.5)),
         );
       }
       updateCachedHeroMetrics();
@@ -1660,8 +1357,6 @@ export default function PeachScene() {
     return () => {
       disposed = true;
       unsubscribeLoop();
-      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
-      renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       mixer?.stopAllAction();
@@ -1675,6 +1370,8 @@ export default function PeachScene() {
       disposeObjectResources(reflectionScene);
       disposeObjectResources(reflectionBlitScene);
       disposeObjectResources(scene);
+      renderer.domElement.removeEventListener("webglcontextlost", onWebglContextLost);
+      renderer.domElement.removeEventListener("webglcontextrestored", onWebglContextRestored);
       renderer.dispose();
       renderer.domElement.remove();
     };

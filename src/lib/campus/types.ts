@@ -2,15 +2,15 @@ export const DPDP_NOTICE_VERSION = "DPDP-2026.1";
 
 export const itemCategories = [
   "Electronics",
-  "Keys & Access Cards",
-  "Bags & Backpacks",
-  "IDs & Cards",
-  "Wallets",
-  "Outerwear",
-  "Accessories",
-  "Books & Notes",
-  "Water Bottles",
-  "Lab & Sports Gear",
+  "Keys and Access cards",
+  "Wallet",
+  "IDs and Documents",
+  "Bags and Backpacks",
+  "Clothing and Outerwear",
+  "Books and Notes",
+  "Bottles and Lunch boxes",
+  "Sports and Lab gear",
+  "Accessories and Other",
 ] as const;
 
 export type ItemCategory = (typeof itemCategories)[number];
@@ -73,6 +73,7 @@ export interface PublicItem {
   status: ItemWorkflowStatus;
   brand: string | null;
   color: string | null;
+  subType?: string | null;
   tags: string[];
   location: string;
   building: string;

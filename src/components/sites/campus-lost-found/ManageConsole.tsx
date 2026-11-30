@@ -137,19 +137,19 @@ export default function ManageConsole() {
 
         {tab === "overview" && overview && (
           <div style={{ display: "grid", gap: 22 }}>
-            {/* KPI Count-ups */}
+            {/* Bento KPI Count-ups */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14 }}>
               {[
-                ["Total Reports", overview.kpis.totalReported, "", "#3ab3f8"],
-                ["Open Found", overview.kpis.openFound, "", "#2dd4bf"],
-                ["Returned Items", overview.kpis.returnedCount, "", "#8a6fd7"],
-                ["Return Rate", overview.kpis.returnRate, "%", "#e1b764"],
-                ["Avg Return Time", overview.kpis.avgHoursToReturn, "h", "#bee6fc"],
-                ["Pending Claims", overview.kpis.pendingClaims, "", "#f8858d"],
+                ["Total Reports", overview.kpis.totalReported, "", "#7dd3fc"],
+                ["Open Found", overview.kpis.openFound, "", "#5eead4"],
+                ["Returned Items", overview.kpis.returnedCount, "", "#86efac"],
+                ["Return Rate", overview.kpis.returnRate, "%", "#ffe08a"],
+                ["Avg Return Time", overview.kpis.avgHoursToReturn, "h", "#f5c04a"],
+                ["Pending Claims", overview.kpis.pendingClaims, "", "#fdba74"],
               ].map(([label, val, suffix, color]) => (
-                <SpotlightCard key={String(label)} style={{ padding: 18 }}>
+                <SpotlightCard key={String(label)} style={{ padding: 20, borderRadius: 28 }}>
                   <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 4 }}>{label}</div>
-                  <strong style={{ fontSize: 28, fontWeight: 740, color: String(color) }}>
+                  <strong style={{ fontSize: 30, fontWeight: 760, color: String(color), letterSpacing: "-0.04em" }}>
                     <CountUpNumber value={Number(val)} suffix={String(suffix)} />
                   </strong>
                 </SpotlightCard>
@@ -157,25 +157,25 @@ export default function ManageConsole() {
             </div>
 
             {/* Operational SLA / Near-Expiry / Unmatched Alerts */}
-            <SpotlightCard style={{ padding: 20 }}>
+            <SpotlightCard style={{ padding: 22, borderRadius: 28 }}>
               <h2 style={{ margin: "0 0 12px", fontSize: 18, display: "flex", alignItems: "center", gap: 8 }}>
-                <AlertTriangle size={17} color="#f8858d" /> SLA &amp; Governance Alerts
+                <AlertTriangle size={17} color="#f5c04a" /> SLA &amp; Governance Alerts
               </h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, fontSize: 13 }}>
-                <div style={{ padding: 12, borderRadius: 12, background: "rgb(248 133 141 / 10%)", border: "1px solid rgb(248 133 141 / 25%)" }}>
-                  <strong style={{ color: "#f8858d" }}>{overview.alerts.claimsOver24h.length} Claims &gt; 24h SLA</strong>
+                <div style={{ padding: 14, borderRadius: 18, background: "rgb(251 146 60 / 12%)", border: "1px solid rgb(251 146 60 / 32%)" }}>
+                  <strong style={{ color: "#fdba74" }}>{overview.alerts.claimsOver24h.length} Claims &gt; 24h SLA</strong>
                   <div style={{ color: "var(--text-muted)", marginTop: 4 }}>
                     {overview.alerts.claimsOver24h.slice(0, 3).map((c) => `${c.referenceCode} (${c.ageHours}h)`).join(", ") || "All within SLA"}
                   </div>
                 </div>
-                <div style={{ padding: 12, borderRadius: 12, background: "rgb(225 183 100 / 10%)", border: "1px solid rgb(225 183 100 / 25%)" }}>
-                  <strong style={{ color: "#e1b764" }}>{overview.alerts.nearExpiry.length} Items Near Retention Limit</strong>
+                <div style={{ padding: 14, borderRadius: 18, background: "rgb(245 192 74 / 12%)", border: "1px solid rgb(245 192 74 / 32%)" }}>
+                  <strong style={{ color: "#ffe08a" }}>{overview.alerts.nearExpiry.length} Items Near Retention Limit</strong>
                   <div style={{ color: "var(--text-muted)", marginTop: 4 }}>
                     {overview.alerts.nearExpiry.slice(0, 3).map((i) => `${i.referenceCode} (${i.ageDays}d)`).join(", ") || "None near expiry"}
                   </div>
                 </div>
-                <div style={{ padding: 12, borderRadius: 12, background: "rgb(138 111 215 / 12%)", border: "1px solid rgb(138 111 215 / 26%)" }}>
-                  <strong style={{ color: "#c4b5fd" }}>{overview.alerts.unmatchedOver7d.length} Unmatched &gt; 7 Days</strong>
+                <div style={{ padding: 14, borderRadius: 18, background: "rgb(58 179 248 / 12%)", border: "1px solid rgb(58 179 248 / 32%)" }}>
+                  <strong style={{ color: "#7dd3fc" }}>{overview.alerts.unmatchedOver7d.length} Unmatched &gt; 7 Days</strong>
                   <div style={{ color: "var(--text-muted)", marginTop: 4 }}>
                     {overview.alerts.unmatchedOver7d.slice(0, 3).map((i) => i.referenceCode).join(", ") || "Up to date"}
                   </div>
@@ -183,9 +183,9 @@ export default function ManageConsole() {
               </div>
             </SpotlightCard>
 
-            {/* Real Data Charts */}
+            {/* Bento Charts & Activity Feed */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 18 }}>
-              <SpotlightCard style={{ padding: 20 }}>
+              <SpotlightCard style={{ padding: 22, borderRadius: 28 }}>
                 <h2 style={{ margin: "0 0 12px", fontSize: 17 }}>Building Hotspots</h2>
                 <div style={{ display: "grid", gap: 8 }}>
                   {overview.charts.byBuilding.slice(0, 6).map((b) => (
@@ -193,15 +193,15 @@ export default function ManageConsole() {
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
                         <span>{b.building}</span><strong>{b.count}</strong>
                       </div>
-                      <div style={{ height: 6, borderRadius: 999, background: "rgb(255 255 255 / 8%)" }}>
-                        <div style={{ width: `${Math.round((b.count / maxBld) * 100)}%`, height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #3ab3f8, #8a6fd7)" }} />
+                      <div style={{ height: 6, borderRadius: 999, background: "rgb(255 255 255 / 10%)" }}>
+                        <div style={{ width: `${Math.round((b.count / maxBld) * 100)}%`, height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #ffe08a, #f5c04a)" }} />
                       </div>
                     </div>
                   ))}
                 </div>
               </SpotlightCard>
 
-              <SpotlightCard style={{ padding: 20 }}>
+              <SpotlightCard style={{ padding: 22, borderRadius: 28 }}>
                 <h2 style={{ margin: "0 0 12px", fontSize: 17 }}>Category Volume</h2>
                 <div style={{ display: "grid", gap: 8 }}>
                   {overview.charts.byCategory.slice(0, 6).map((c) => (
@@ -209,7 +209,7 @@ export default function ManageConsole() {
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
                         <span>{c.category}</span><strong>{c.count}</strong>
                       </div>
-                      <div style={{ height: 6, borderRadius: 999, background: "rgb(255 255 255 / 8%)" }}>
+                      <div style={{ height: 6, borderRadius: 999, background: "rgb(255 255 255 / 10%)" }}>
                         <div style={{ width: `${Math.round((c.count / maxCat) * 100)}%`, height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #2dd4bf, #3ab3f8)" }} />
                       </div>
                     </div>
@@ -217,14 +217,14 @@ export default function ManageConsole() {
                 </div>
               </SpotlightCard>
 
-              <SpotlightCard style={{ padding: 20 }}>
+              <SpotlightCard style={{ padding: 22, borderRadius: 28 }}>
                 <h2 style={{ margin: "0 0 12px", fontSize: 17, display: "flex", alignItems: "center", gap: 8 }}>
-                  <Activity size={16} color="#2dd4bf" /> Live Activity Feed
+                  <Activity size={16} color="#5eead4" /> Live Activity Feed
                 </h2>
                 <div style={{ display: "grid", gap: 8, maxHeight: 230, overflowY: "auto" }} data-lenis-prevent>
                   {overview.activityFeed.map((a) => (
-                    <div key={a.id} style={{ padding: "8px 10px", borderRadius: 10, background: "var(--bg-deep)", fontSize: 12 }}>
-                      <strong style={{ color: "#bee6fc" }}>{a.action}</strong> by {a.actorEmail}
+                    <div key={a.id} style={{ padding: "8px 10px", borderRadius: 12, background: "var(--bg-deep)", fontSize: 12 }}>
+                      <strong style={{ color: "#ffe08a" }}>{a.action}</strong> by {a.actorEmail}
                       {a.reason && <div style={{ color: "var(--text-muted)", marginTop: 2 }}>Reason: {a.reason}</div>}
                     </div>
                   ))}

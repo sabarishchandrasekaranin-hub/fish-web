@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CheckCircle2, Clock, FileCheck2, HelpCircle, PackageSearch, ShieldAlert, Sparkles, Tag, X } from "lucide-react";
-import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { getCategoryMeta } from "@/lib/campus/categories";
 import { ROLE_ACCENTS, ROLE_LABELS } from "@/lib/campus/permissions";
 import type { UserRole } from "@/lib/campus/types";
@@ -38,10 +38,10 @@ export function PageHeader({
       </nav>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 18 }}>
         <div style={{ maxWidth: 720 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "5px 12px", borderRadius: 999, background: "rgb(58 179 248 / 12%)", border: "1px solid rgb(58 179 248 / 26%)", color: "#bee6fc", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "5px 12px", borderRadius: 999, background: "rgb(245 192 74 / 15%)", border: "1px solid rgb(245 192 74 / 36%)", color: "#ffe08a", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>
             {eyebrow}
           </div>
-          <h1 style={{ margin: 0, fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 680, letterSpacing: "-0.04em", lineHeight: 1.08, color: "var(--text-primary)" }}>
+          <h1 style={{ margin: 0, fontSize: "clamp(30px, 4.2vw, 48px)", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.06, color: "var(--text-primary)" }}>
             {title}
           </h1>
           <p style={{ margin: "12px 0 0", fontSize: 15.5, lineHeight: 1.65, color: "var(--text-muted)" }}>{subtitle}</p>
@@ -53,28 +53,28 @@ export function PageHeader({
 }
 
 const STATUS_STYLE: Record<string, { bg: string; color: string; label: string }> = {
-  reported: { bg: "rgb(58 179 248 / 14%)", color: "#bee6fc", label: "Reported" },
-  listed: { bg: "rgb(58 179 248 / 16%)", color: "#3ab3f8", label: "Listed" },
-  match_suggested: { bg: "rgb(138 111 215 / 20%)", color: "#c4b5fd", label: "Match suggested" },
-  claim_submitted: { bg: "rgb(225 183 100 / 18%)", color: "#e1b764", label: "Claim submitted" },
-  verifying: { bg: "rgb(225 183 100 / 20%)", color: "#f6d488", label: "Verifying" },
-  under_review: { bg: "rgb(225 183 100 / 18%)", color: "#e1b764", label: "Under review" },
-  verification_required: { bg: "rgb(248 133 141 / 18%)", color: "#f8858d", label: "More info needed" },
-  submitted: { bg: "rgb(58 179 248 / 16%)", color: "#3ab3f8", label: "Submitted" },
-  approved: { bg: "rgb(45 212 191 / 16%)", color: "#2dd4bf", label: "Approved" },
-  ready_for_pickup: { bg: "rgb(45 212 191 / 20%)", color: "#5eead4", label: "Ready for pickup" },
-  handover_scheduled: { bg: "rgb(45 212 191 / 20%)", color: "#5eead4", label: "Pickup scheduled" },
-  collected: { bg: "rgb(45 212 191 / 24%)", color: "#2dd4bf", label: "Collected" },
-  completed: { bg: "rgb(45 212 191 / 24%)", color: "#2dd4bf", label: "Completed" },
-  returned: { bg: "rgb(45 212 191 / 24%)", color: "#2dd4bf", label: "Returned" },
-  rejected: { bg: "rgb(248 133 141 / 18%)", color: "#f8858d", label: "Rejected" },
-  expired: { bg: "rgb(159 176 208 / 16%)", color: "#9fb0d0", label: "Expired" },
-  disposed: { bg: "rgb(159 176 208 / 14%)", color: "#9fb0d0", label: "Donated / Disposed" },
-  open: { bg: "rgb(58 179 248 / 16%)", color: "#3ab3f8", label: "Open" },
-  in_progress: { bg: "rgb(225 183 100 / 18%)", color: "#e1b764", label: "In progress" },
-  resolved: { bg: "rgb(45 212 191 / 18%)", color: "#2dd4bf", label: "Resolved" },
-  lost: { bg: "rgb(248 133 141 / 18%)", color: "#f8858d", label: "Lost" },
-  found: { bg: "rgb(45 212 191 / 18%)", color: "#2dd4bf", label: "Found" },
+  reported: { bg: "rgb(58 179 248 / 20%)", color: "#7dd3fc", label: "Reported" },
+  listed: { bg: "rgb(58 179 248 / 20%)", color: "#7dd3fc", label: "Listed" },
+  match_suggested: { bg: "rgb(138 111 215 / 26%)", color: "#d8b4fe", label: "Matched" },
+  claim_submitted: { bg: "rgb(245 192 74 / 22%)", color: "#ffe08a", label: "Verifying" },
+  verifying: { bg: "rgb(245 192 74 / 22%)", color: "#ffe08a", label: "Verifying" },
+  under_review: { bg: "rgb(245 192 74 / 22%)", color: "#ffe08a", label: "Verifying" },
+  verification_required: { bg: "rgb(244 63 94 / 22%)", color: "#fda4af", label: "More info needed" },
+  submitted: { bg: "rgb(58 179 248 / 20%)", color: "#7dd3fc", label: "Submitted" },
+  approved: { bg: "rgb(45 212 191 / 20%)", color: "#5eead4", label: "Approved" },
+  ready_for_pickup: { bg: "rgb(45 212 191 / 22%)", color: "#5eead4", label: "Ready for pickup" },
+  handover_scheduled: { bg: "rgb(45 212 191 / 22%)", color: "#5eead4", label: "Ready" },
+  collected: { bg: "rgb(34 197 94 / 22%)", color: "#86efac", label: "Collected" },
+  completed: { bg: "rgb(34 197 94 / 22%)", color: "#86efac", label: "Collected" },
+  returned: { bg: "rgb(34 197 94 / 22%)", color: "#86efac", label: "Collected" },
+  rejected: { bg: "rgb(244 63 94 / 22%)", color: "#fda4af", label: "Rejected" },
+  expired: { bg: "rgb(169 184 217 / 18%)", color: "#cbd5e1", label: "Expired" },
+  disposed: { bg: "rgb(169 184 217 / 18%)", color: "#cbd5e1", label: "Donated / Disposed" },
+  open: { bg: "rgb(58 179 248 / 20%)", color: "#7dd3fc", label: "Open" },
+  in_progress: { bg: "rgb(245 192 74 / 22%)", color: "#ffe08a", label: "In progress" },
+  resolved: { bg: "rgb(34 197 94 / 22%)", color: "#86efac", label: "Resolved" },
+  lost: { bg: "rgb(251 146 60 / 22%)", color: "#fdba74", label: "Lost" },
+  found: { bg: "rgb(58 179 248 / 20%)", color: "#7dd3fc", label: "Found" },
 };
 
 export function StatusChip({ status }: { status: string }) {
@@ -280,9 +280,9 @@ export function EmptyState({
             gap: 8,
             padding: "10px 18px",
             borderRadius: 999,
-            background: "var(--accent-azure)",
-            color: "#060b1f",
-            fontWeight: 680,
+            background: "var(--gold-gradient)",
+            color: "#1a1204",
+            fontWeight: 700,
             fontSize: 13.5,
           }}
         >
@@ -299,9 +299,9 @@ export function EmptyState({
             gap: 8,
             padding: "10px 18px",
             borderRadius: 999,
-            background: "var(--accent-azure)",
-            color: "#060b1f",
-            fontWeight: 680,
+            background: "var(--gold-gradient)",
+            color: "#1a1204",
+            fontWeight: 700,
             fontSize: 13.5,
             border: 0,
             cursor: "pointer",
@@ -329,7 +329,7 @@ export function DialogModal({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
+  const headingId = useId();
   const pressedOutsideRef = useRef(false);
 
   useEffect(() => {
@@ -342,11 +342,14 @@ export function DialogModal({
     }
   }, [open]);
 
-  const isOutsideDialog = (clientX: number, clientY: number) => {
-    const dialog = ref.current;
-    if (!dialog) return false;
+  const isOutsideDialogBounds = (event: PointerEvent<HTMLDialogElement>, dialog: HTMLDialogElement) => {
     const rect = dialog.getBoundingClientRect();
-    return clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom;
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
   };
 
   return (
@@ -354,32 +357,42 @@ export function DialogModal({
       ref={ref}
       className="campus-dialog"
       data-lenis-prevent
-      aria-labelledby={titleId}
+      aria-labelledby={headingId}
+      {...({ closedby: "any" } as Record<string, string>)}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
+      onClose={() => {
+        if (open) onClose();
+      }}
       onPointerDown={(event) => {
-        pressedOutsideRef.current = isOutsideDialog(event.clientX, event.clientY);
+        const dialog = ref.current;
+        if (!dialog || "closedBy" in HTMLDialogElement.prototype) {
+          pressedOutsideRef.current = false;
+          return;
+        }
+        pressedOutsideRef.current = isOutsideDialogBounds(event, dialog);
       }}
       onPointerUp={(event) => {
-        if (pressedOutsideRef.current && isOutsideDialog(event.clientX, event.clientY)) {
+        const dialog = ref.current;
+        if (pressedOutsideRef.current && dialog && isOutsideDialogBounds(event, dialog)) {
           onClose();
         }
         pressedOutsideRef.current = false;
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "18px 22px", borderBottom: "1px solid var(--border-subtle)" }}>
-        <h2 id={titleId} style={{ margin: 0, fontSize: 18, fontWeight: 680, color: "var(--text-primary)" }}>
+        <h2 id={headingId} style={{ margin: 0, fontSize: 18, fontWeight: 680, color: "var(--text-primary)" }}>
           {title}
         </h2>
         <button
           type="button"
           aria-label="Close dialog"
           onClick={onClose}
-          style={{ display: "grid", placeItems: "center", width: 32, height: 32, borderRadius: 10, border: "1px solid var(--border-subtle)", background: "rgb(255 255 255 / 5%)", color: "var(--text-primary)", cursor: "pointer" }}
+          style={{ display: "grid", placeItems: "center", minWidth: 36, minHeight: 36, borderRadius: 10, border: "1px solid var(--border-subtle)", background: "rgb(255 255 255 / 5%)", color: "var(--text-primary)", cursor: "pointer" }}
         >
-          <X size={16} />
+          <X size={16} aria-hidden="true" />
         </button>
       </div>
       <div data-lenis-prevent className="campus-dialog-body">
@@ -397,37 +410,34 @@ export function WorkflowStepper({
   currentIndex: number;
 }) {
   return (
-    <ol
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 155px), 1fr))",
-        gap: 10,
-        listStyle: "none",
-        margin: 0,
-        padding: 0,
-      }}
-    >
+    <ol className="campus-workflow-stepper">
       {steps.map((label, idx) => {
-        const done = idx <= currentIndex;
+        const done = idx < currentIndex;
         const active = idx === currentIndex;
         return (
           <li
             key={label}
             style={{
               padding: "10px 12px",
-              borderRadius: 12,
-              background: active ? "rgb(58 179 248 / 16%)" : done ? "rgb(45 212 191 / 10%)" : "rgb(17 28 64 / 60%)",
-              border: `1px solid ${active ? "rgb(58 179 248 / 45%)" : done ? "rgb(45 212 191 / 32%)" : "var(--border-subtle)"}`,
-              color: done ? "var(--text-primary)" : "var(--text-muted)",
-              fontSize: 12.5,
-              fontWeight: active ? 680 : 540,
+              borderRadius: 14,
+              background: active
+                ? "linear-gradient(135deg, rgb(255 224 138 / 22%), rgb(245 192 74 / 14%))"
+                : done
+                  ? "rgb(45 212 191 / 12%)"
+                  : "rgb(10 31 77 / 65%)",
+              border: `1px solid ${active ? "rgb(245 192 74 / 52%)" : done ? "rgb(45 212 191 / 36%)" : "var(--border-subtle)"}`,
+              color: active || done ? "var(--text-primary)" : "var(--text-muted)",
+              fontSize: 12,
+              fontWeight: active ? 700 : 540,
               display: "flex",
               alignItems: "center",
               gap: 8,
+              minWidth: 0,
+              transition: "border-color 220ms ease, background 220ms ease",
             }}
           >
-            <FileCheck2 size={14} color={active ? "#3ab3f8" : done ? "#2dd4bf" : "#9fb0d0"} aria-hidden="true" />
-            <span>{label}</span>
+            <FileCheck2 size={14} color={active ? "#f5c04a" : done ? "#5eead4" : "#a9b8d9"} aria-hidden="true" style={{ flexShrink: 0 }} />
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{label}</span>
           </li>
         );
       })}

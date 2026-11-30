@@ -130,7 +130,7 @@ export default function CampusFrame({ children }: Readonly<{ children: React.Rea
         )}
 
         <header className={styles.header}>
-          <Link className={styles.brand} href="/" aria-label="Fish Web home">
+          <Link className={styles.brand} href="/">
             <span className={styles.brandMark}><Fish size={18} strokeWidth={2.3} aria-hidden="true" /></span>
             <span>Fish Web</span>
           </Link>

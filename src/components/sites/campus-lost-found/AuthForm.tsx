@@ -22,10 +22,10 @@ function passwordStrength(pw: string): { label: string; score: number; color: st
   if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score += 1;
   if (/[0-9]/.test(pw)) score += 1;
   if (/[^A-Za-z0-9]/.test(pw)) score += 1;
-  if (score <= 1) return { label: "Weak — use 10+ chars & number", score, color: "#f8858d" };
-  if (score <= 2) return { label: "Fair — add mixed case or symbol", score, color: "#e1b764" };
-  if (score === 3) return { label: "Good campus password", score, color: "#3ab3f8" };
-  return { label: "Strong passphrase", score, color: "#2dd4bf" };
+  if (score <= 1) return { label: "Weak — use 10+ chars & number", score, color: "#fda4af" };
+  if (score <= 2) return { label: "Fair — add mixed case or symbol", score, color: "#ffe08a" };
+  if (score === 3) return { label: "Good campus password", score, color: "#7dd3fc" };
+  return { label: "Strong passphrase", score, color: "#5eead4" };
 }
 
 export default function AuthForm({ mode }: { mode: "sign-in" | "signup" | "create-account" }) {
@@ -133,21 +133,21 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "signup" | "creat
               </h2>
 
               {isRegister && (
-                <div className="campus-auth-two-col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 12 }}>
-                  <label style={{ display: "grid", gap: 6, fontSize: 13, minWidth: 0 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 12 }}>
+                  <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
                     Full name
-                    <input name="name" required minLength={2} maxLength={80} placeholder="Maya Patel" style={{ width: "100%", minWidth: 0, boxSizing: "border-box", minHeight: 42, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
+                    <input name="name" required minLength={2} maxLength={80} placeholder="Maya Patel" style={{ minHeight: 42, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
                   </label>
-                  <label style={{ display: "grid", gap: 6, fontSize: 13, minWidth: 0 }}>
+                  <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
                     Department (optional)
-                    <input name="department" maxLength={80} placeholder="Computer Science" style={{ width: "100%", minWidth: 0, boxSizing: "border-box", minHeight: 42, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
+                    <input name="department" maxLength={80} placeholder="Computer Science" style={{ minHeight: 42, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
                   </label>
                 </div>
               )}
 
-              <label style={{ display: "grid", gap: 6, fontSize: 13, minWidth: 0 }}>
+              <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
                 Campus email address
-                <input name="email" type="email" autoComplete="email" required placeholder="student@campus.edu" style={{ width: "100%", minWidth: 0, boxSizing: "border-box", minHeight: 42, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
+                <input name="email" type="email" autoComplete="email" required placeholder="student@campus.edu" style={{ minHeight: 42, padding: "0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }} />
               </label>
 
               <div style={{ display: "grid", gap: 6 }}>
@@ -162,12 +162,12 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "signup" | "creat
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={isRegister ? "10+ characters with at least one number" : "Enter your password"}
-                    style={{ width: "100%", minWidth: 0, boxSizing: "border-box", minHeight: 42, padding: "0 42px 0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }}
+                    style={{ width: "100%", minHeight: 42, padding: "0 46px 0 12px", borderRadius: 10, background: "var(--bg-deep)", border: "1px solid var(--border-subtle)", color: "var(--text-primary)" }}
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                     onClick={() => setShowPassword((v) => !v)}
                     style={{
                       position: "absolute",
@@ -224,7 +224,7 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "signup" | "creat
               )}
 
               {error && (
-                <div role="alert" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 12px", borderRadius: 12, background: "rgb(248 133 141 / 14%)", border: "1px solid rgb(248 133 141 / 35%)", color: "#f8858d", fontSize: 13 }}>
+                <div role="alert" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 12px", borderRadius: 12, background: "rgb(244 63 94 / 16%)", border: "1px solid rgb(244 63 94 / 38%)", color: "#fda4af", fontSize: 13 }}>
                   <AlertCircle size={15} /> <span>{error}</span>
                 </div>
               )}
@@ -237,9 +237,9 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "signup" | "creat
 
               <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)", textAlign: "center" }}>
                 {isRegister ? (
-                  <>Already have an account? <Link href="/sign-in" style={{ color: "#3ab3f8", fontWeight: 620 }}>Sign in</Link></>
+                  <>Already have an account? <Link href="/sign-in" style={{ color: "#ffe08a", fontWeight: 650 }}>Sign in</Link></>
                 ) : (
-                  <>New to campus? <Link href="/signup" style={{ color: "#3ab3f8", fontWeight: 620 }}>Join campus</Link></>
+                  <>New to campus? <Link href="/signup" style={{ color: "#ffe08a", fontWeight: 650 }}>Join campus</Link></>
                 )}
               </p>
             </form>
@@ -250,9 +250,6 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "signup" | "creat
       <style>{`
         @media (max-width: 860px) {
           .campus-auth-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 600px) {
-          .campus-auth-two-col { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>

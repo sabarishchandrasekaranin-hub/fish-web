@@ -33,11 +33,11 @@ export const ROLE_LABELS: Record<UserRole, string> = {
 };
 
 export const ROLE_ACCENTS: Record<UserRole, { color: string; tint: string }> = {
-  student: { color: "#3ab3f8", tint: "rgb(58 179 248 / 16%)" },
-  staff: { color: "#2dd4bf", tint: "rgb(45 212 191 / 16%)" },
-  verifier: { color: "#8a6fd7", tint: "rgb(138 111 215 / 16%)" },
-  manager: { color: "#e1b764", tint: "rgb(225 183 100 / 16%)" },
-  admin: { color: "#bc5ae6", tint: "rgb(188 90 230 / 16%)" },
+  student: { color: "#7dd3fc", tint: "rgb(58 179 248 / 18%)" },
+  staff: { color: "#5eead4", tint: "rgb(45 212 191 / 18%)" },
+  verifier: { color: "#ffe08a", tint: "rgb(245 192 74 / 20%)" },
+  manager: { color: "#f5c04a", tint: "rgb(245 192 74 / 22%)" },
+  admin: { color: "#fdba74", tint: "rgb(251 146 60 / 22%)" },
 };
 
 const PERMISSIONS_BY_ROLE: Record<UserRole, ReadonlySet<Permission>> = {

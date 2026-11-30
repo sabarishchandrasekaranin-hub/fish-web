@@ -1,4 +1,5 @@
 import "server-only";
+import { getCategoryAliases } from "@/lib/campus/categories";
 
 const OPEN_PUBLIC_STATUSES = ["reported", "listed", "match_suggested", "claim_submitted", "verifying", "lost", "found"];
 
@@ -25,7 +26,10 @@ export function buildPublicItemQuery(filters: URLSearchParams): Record<string, u
   if (kind === "lost" || kind === "found") query.kind = kind;
 
   const category = filters.get("category");
-  if (category) query.category = category.slice(0, 60);
+  if (category) {
+    const aliases = getCategoryAliases(category.slice(0, 60));
+    query.category = aliases.length > 1 ? { $in: aliases } : aliases[0];
+  }
 
   const location = filters.get("location") ?? filters.get("building");
   if (location) {

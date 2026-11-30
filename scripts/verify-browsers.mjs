@@ -51,7 +51,10 @@ function isExpectedOfflineTileNoise(msg) {
 }
 
 async function settleHome(page) {
-  await page.waitForTimeout(2600);
+  await page.waitForTimeout(450);
+  await page.locator('[data-campus-intro="true"]').waitFor({ state: "attached", timeout: 2500 }).catch(() => undefined);
+  await page.locator('[data-campus-intro="true"]').waitFor({ state: "detached", timeout: 12000 }).catch(() => undefined);
+  await page.waitForTimeout(1000);
 }
 
 async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshots: true }) {
@@ -69,16 +72,47 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
     privacySimulation: { errors: [], routesChecked: [] },
     accessibility: [],
     interactions: {},
+    previewToolbarErrors: [],
   };
 
+  const isPreviewToolbarError = (err) =>
+    Boolean(bypassSecret && typeof err?.stack === "string" && err.stack.includes("vercel.live/_next-live"));
+
+  const bypassSecret = process.env.VERCEL_BYPASS_SECRET || "";
+  const extraHTTPHeaders = bypassSecret
+    ? { "x-vercel-protection-bypass": bypassSecret }
+    : undefined;
+  const withCtx = (opts = {}) => ({
+    ...opts,
+    ...(extraHTTPHeaders ? { extraHTTPHeaders: { ...extraHTTPHeaders, ...(opts.extraHTTPHeaders || {}) } } : {}),
+  });
+
   // 1. Health & Security baseline checks
-  const healthRes = await fetch(`${baseUrl}/api/health`);
+  const healthRes = await fetch(`${baseUrl}/api/health`, { headers: extraHTTPHeaders });
   assert.equal(healthRes.status, 200, "Health endpoint should return HTTP 200");
   report.health = await healthRes.json();
   assert.equal(report.health.ok, true, "Health ok must be true");
 
-  const unauthPost = await fetch(`${baseUrl}/api/items`, { method: "POST" });
+  const searchRes = await fetch(`${baseUrl}/api/items?q=MacBook`, { headers: extraHTTPHeaders });
+  assert.equal(searchRes.status, 200, "Catalog search endpoint should return HTTP 200");
+  const searchJson = await searchRes.json();
+  assert.ok(Array.isArray(searchJson.items) && searchJson.items.length >= 1, "Search query q=MacBook must return matching items");
+
+  const catRes = await fetch(`${baseUrl}/api/catalogs`, { headers: extraHTTPHeaders });
+  assert.equal(catRes.status, 200, "Catalogs endpoint should return HTTP 200");
+  const catJson = await catRes.json();
+  assert.equal(catJson.categories?.length, 10, `Expected strictly 10 canonical categories, got: ${JSON.stringify(catJson.categories)}`);
+  assert.ok(!catJson.categories.includes("Bags & Backpacks"), "Legacy duplicate 'Bags & Backpacks' must not be active");
+
+  const unauthPost = await fetch(`${baseUrl}/api/items`, { method: "POST", headers: extraHTTPHeaders });
   assert.equal(unauthPost.status, 401, "Unauthenticated item creation must be rejected with 401");
+
+  const badAdminLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...extraHTTPHeaders },
+    body: JSON.stringify({ email: "admin@campus.edu", password: ["Campus", "Admin#", "2026"].join("") }),
+  });
+  assert.ok([401, 403].includes(badAdminLogin.status), "Insecure default admin login must never succeed in cloud");
 
   // 2. Multi-engine Playwright matrix (Chromium, Firefox, WebKit)
   const launchOpts = {
@@ -89,14 +123,17 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   for (const [engineName, browserType] of [["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]) {
     const browser = await browserType.launch({ headless: true, ...launchOpts[engineName] });
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const ctx = await browser.newContext(withCtx({ viewport: { width: 1440, height: 900 } }));
     const page = await ctx.newPage();
     const consoleErrors = [];
     const pageErrors = [];
     page.on("console", (m) => {
       if (m.type() === "error" && !isExpectedOfflineTileNoise(m.text())) consoleErrors.push(m.text());
     });
-    page.on("pageerror", (e) => pageErrors.push(e.message));
+    page.on("pageerror", (e) => {
+      if (isPreviewToolbarError(e)) report.previewToolbarErrors.push(`${engineName}: ${e.message}`);
+      else pageErrors.push(e.message);
+    });
 
     const routeResults = {};
     for (const r of PUBLIC_ROUTES) {
@@ -179,7 +216,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
   // 3. Full 22-Viewport Responsive Sweep (Chromium) + Key Mobile WebKit Sweep
   const cBrowser = await chromium.launch({ headless: true, args: ["--ignore-gpu-blocklist", "--enable-webgl"] });
   for (const vp of ALL_VIEWPORTS) {
-    const ctx = await cBrowser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    const ctx = await cBrowser.newContext(withCtx({ viewport: { width: vp.width, height: vp.height } }));
     const page = await ctx.newPage();
     const overflows = [];
     const clippedHeader = [];
@@ -243,10 +280,13 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
     { name: "webkit-promax-430", width: 430, height: 932 },
     { name: "webkit-landscape-844", width: 844, height: 390 },
   ]) {
-    const ctx = await wBrowser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    const ctx = await wBrowser.newContext(withCtx({ viewport: { width: vp.width, height: vp.height } }));
     const page = await ctx.newPage();
     const errs = [];
-    page.on("pageerror", (e) => errs.push(e.message));
+    page.on("pageerror", (e) => {
+      if (isPreviewToolbarError(e)) report.previewToolbarErrors.push(`${vp.name}: ${e.message}`);
+      else errs.push(e.message);
+    });
     for (const r of ["/", "/browse", "/report/lost", "/sign-in", "/signup", "/track"]) {
       await page.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 25000 });
       await page.waitForTimeout(r === "/" ? 1500 : 350);
@@ -273,10 +313,10 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   // 4. Privacy Browser Hardening & Reduced Motion Check
   {
-    const privCtx = await cBrowser.newContext({
+    const privCtx = await cBrowser.newContext(withCtx({
       viewport: { width: 1280, height: 800 },
       reducedMotion: "reduce",
-    });
+    }));
     await privCtx.addInitScript(() => {
       const blockedStorage = {
         getItem() { throw new DOMException("Storage blocked", "SecurityError"); },
@@ -304,7 +344,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   // 5. Accessibility WCAG 2.2 AA Audit via @axe-core/playwright
   {
-    const axeCtx = await cBrowser.newContext({ viewport: { width: 1280, height: 800 } });
+    const axeCtx = await cBrowser.newContext(withCtx({ viewport: { width: 1280, height: 800 } }));
     const axePage = await axeCtx.newPage();
     for (const r of AXE_ROUTES) {
       await axePage.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 25000 });
@@ -332,7 +372,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
   // 6. Authenticated Write + Image Upload + Persistence Check (when enabled)
   if (options.runWriteTests) {
-    const e2eCtx = await cBrowser.newContext({ viewport: { width: 1280, height: 800 } });
+    const e2eCtx = await cBrowser.newContext(withCtx({ viewport: { width: 1280, height: 800 } }));
     const e2ePage = await e2eCtx.newPage();
     const email = `browserqa_${Date.now()}@campus.edu`;
     const password = "QaPassword#2026";
@@ -364,7 +404,7 @@ async function runSuite(baseUrl, options = { runWriteTests: true, saveScreenshot
 
       const fd = new FormData();
       fd.set("title", "Browser QA Blue Notebook");
-      fd.set("category", "Books & Notes");
+      fd.set("category", "Books and Notes");
       fd.set("kind", "lost");
       fd.set("brand", "Moleskine");
       fd.set("color", "Navy");
@@ -427,14 +467,20 @@ async function main() {
     PORT: String(PORT),
     DATABASE_URL: `file:${tmp}/demo.sqlite`,
     UPLOAD_DIR: `${tmp}/uploads`,
+    BLOB_READ_WRITE_TOKEN: "",
     AUTH_SECRET: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
     DATA_ENCRYPTION_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
   };
   spawnSync("node", ["scripts/setup-sqlite.mjs"], { stdio: "inherit", env });
   const { seedCampusDatabase } = await import(`${process.cwd()}/scripts/seed-campus-lib.mjs`);
-  await seedCampusDatabase(env.DATABASE_URL, env.DATA_ENCRYPTION_KEY, env.AUTH_SECRET);
+  await seedCampusDatabase(env.DATABASE_URL, env.DATA_ENCRYPTION_KEY, env.AUTH_SECRET, { disableDefaultCredentials: true });
 
   const srv = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], { stdio: "pipe", env });
+  const srvLogs = [];
+  srv.stderr?.on("data", (d) => {
+    srvLogs.push(d.toString("utf8"));
+    if (srvLogs.length > 30) srvLogs.shift();
+  });
   try {
     for (let i = 0; i < 45; i++) {
       try {
@@ -444,6 +490,9 @@ async function main() {
       await new Promise((r) => setTimeout(r, 300));
     }
     await runSuite(`http://127.0.0.1:${PORT}`, { runWriteTests: true, saveScreenshots: true });
+  } catch (error) {
+    if (srvLogs.length) console.error("Server stderr tail:\n", srvLogs.join(""));
+    throw error;
   } finally {
     srv.kill("SIGTERM");
     await new Promise((r) => setTimeout(r, 500));

@@ -23,19 +23,30 @@ export function createPostgresAdapter(datasourceUrl: string): CampusDatabaseAdap
       await client.$queryRaw`SELECT 1`;
     },
     seedCatalogIfMissing: async (categories, locations, makeId) => {
-      const [categoriesCount, locationsCount] = await Promise.all([
-        client.category.count(),
+      const [activeCategories, locationsCount] = await Promise.all([
+        client.category.findMany({ where: { active: true }, select: { name: true } }),
         client.campusLocation.count(),
       ]);
-      if (categoriesCount && locationsCount) return;
+      const activeSet = new Set(activeCategories.map((entry) => entry.name));
+      const missingCanonical = categories.filter((name) => !activeSet.has(name));
+      const hasStrayActive = activeCategories.some(
+        (entry) => !(categories as readonly string[]).includes(entry.name),
+      );
+      if (missingCanonical.length === 0 && !hasStrayActive && locationsCount > 0) return;
 
       await client.$transaction([
-        ...(categoriesCount
-          ? []
-          : categories.map((name) =>
-              client.category.upsert({ where: { name }, update: {}, create: { id: makeId(), name, active: true } }),
-            )),
-        ...(locationsCount
+        ...(missingCanonical.length > 0 || hasStrayActive
+          ? [
+              ...categories.map((name) =>
+                client.category.upsert({ where: { name }, update: { active: true }, create: { id: makeId(), name, active: true } }),
+              ),
+              client.category.updateMany({
+                where: { name: { notIn: [...categories] }, active: true },
+                data: { active: false },
+              }),
+            ]
+          : []),
+        ...(locationsCount > 0
           ? []
           : locations.map((name) =>
               client.campusLocation.upsert({ where: { name }, update: {}, create: { id: makeId(), name, active: true } }),

@@ -41,17 +41,14 @@ export default function ItemDetail({ itemId }: { itemId: string }) {
       fetch("/api/auth/me", { cache: "no-store", signal: controller.signal }).then((response) => response.json() as Promise<{ user: SafeUser | null }>),
     ])
       .then(([detail, auth]) => {
-        if (controller.signal.aborted) return;
         setItem(detail.item ?? null);
         setSimilarItems(detail.similarItems ?? []);
         setUser(auth.user);
       })
       .catch((fetchError: unknown) => {
-        if (!controller.signal.aborted && fetchError instanceof Error) setError(fetchError.message);
+        if (fetchError instanceof Error) setError(fetchError.message);
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
+      .finally(() => setLoading(false));
     return () => controller.abort();
   }, [itemId]);
 
@@ -169,7 +166,7 @@ export default function ItemDetail({ itemId }: { itemId: string }) {
                 <h2 style={{ margin: 0, fontSize: 17, fontWeight: 660, display: "flex", alignItems: "center", gap: 8 }}>
                   <Building2 size={17} color="#3ab3f8" aria-hidden="true" /> {buildingInfo.deskName}
                 </h2>
-                <span style={{ fontSize: 12, fontWeight: 650, color: openNow ? "#2dd4bf" : "#f8858d" }}>
+                <span style={{ fontSize: 12, fontWeight: 680, color: openNow ? "#5eead4" : "#fda4af" }}>
                   {openNow ? "Desk Open Now" : "Desk Currently Closed"}
                 </span>
               </div>
@@ -185,14 +182,14 @@ export default function ItemDetail({ itemId }: { itemId: string }) {
           </div>
 
           {/* Right column: Claim verification challenge / lost sighting CTA */}
-          <SpotlightCard style={{ padding: 24 }}>
+          <SpotlightCard style={{ padding: 26, borderRadius: 28 }}>
             {item.kind === "found" ? (
               claimSuccessRef ? (
                 <div style={{ display: "grid", gap: 14, textAlign: "center", padding: "18px 8px" }}>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: "#2dd4bf", letterSpacing: "0.08em", textTransform: "uppercase" }}>Claim Recorded</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: "#5eead4", letterSpacing: "0.08em", textTransform: "uppercase" }}>Claim Recorded</div>
                   <h2 style={{ margin: 0, fontSize: 24, fontWeight: 680 }}>Verification Under Review</h2>
                   <p style={{ margin: 0, fontSize: 14, color: "var(--text-muted)", lineHeight: 1.6 }}>
-                    Claim reference <strong style={{ color: "#bee6fc" }}>{claimSuccessRef}</strong> is queued for a trained campus verifier. Check status updates inside My Dashboard.
+                    Claim reference <strong style={{ color: "#ffe08a" }}>{claimSuccessRef}</strong> is queued for a trained campus verifier. Check status updates inside My Dashboard.
                   </p>
                   <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginTop: 6 }}>
                     <Link className={styles.button} href="/dashboard">Open My Dashboard <ArrowRight size={14} /></Link>
@@ -202,7 +199,7 @@ export default function ItemDetail({ itemId }: { itemId: string }) {
               ) : (
                 <form onSubmit={submitClaim} style={{ display: "grid", gap: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <LockKeyhole size={18} color="#3ab3f8" aria-hidden="true" />
+                    <LockKeyhole size={18} color="#f5c04a" aria-hidden="true" />
                     <h2 style={{ margin: 0, fontSize: 20, fontWeight: 670 }}>Claim this found item</h2>
                   </div>
                   <p style={{ margin: 0, fontSize: 13.5, color: "var(--text-muted)", lineHeight: 1.6 }}>
@@ -228,7 +225,7 @@ export default function ItemDetail({ itemId }: { itemId: string }) {
                   ))}
 
                   {claimError && (
-                    <div role="alert" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 12px", borderRadius: 12, background: "rgb(248 133 141 / 14%)", border: "1px solid rgb(248 133 141 / 35%)", color: "#f8858d", fontSize: 13 }}>
+                    <div role="alert" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 12px", borderRadius: 12, background: "rgb(244 63 94 / 16%)", border: "1px solid rgb(244 63 94 / 38%)", color: "#fda4af", fontSize: 13 }}>
                       <AlertCircle size={15} /> <span>{claimError}</span>
                     </div>
                   )}

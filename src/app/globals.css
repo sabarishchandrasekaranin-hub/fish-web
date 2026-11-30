@@ -41,43 +41,45 @@
 }
 
 :root {
-  /* Phase 2 Design Tokens */
-  --bg-deep: #060b1f;
-  --surface-card: #0c1430;
-  --surface-raised: #111c40;
-  --border-subtle: rgb(255 255 255 / 10%);
-  --text-primary: #eaf1ff;
-  --text-muted: #9fb0d0;
+  /* Golden + Blue Design Tokens */
+  --bg-deep: #06122e;
+  --surface-card: #0a1f4d;
+  --surface-raised: #0f2d6b;
+  --border-subtle: rgb(255 255 255 / 12%);
+  --border-hover: #1b4f9a;
+  --text-primary: #f4f7ff;
+  --text-muted: #a9b8d9;
   --accent-azure: #3ab3f8;
-  --accent-violet: #8a6fd7;
-  --accent-peach: #f8858d;
-  --accent-gold: #e1b764;
   --accent-teal: #2dd4bf;
-  --accent-magenta: #bc5ae6;
+  --accent-gold: #f5c04a;
+  --gold-light: #ffe08a;
+  --gold-deep: #d9892b;
+  --text-on-gold: #1a1204;
+  --gold-gradient: linear-gradient(135deg, #ffe08a, #f5c04a 50%, #d9892b);
 
   /* Tailwind / shadcn compatibility tokens */
-  --peach-ink: #060b1f;
-  --peach-coral: #f8858d;
-  --peach-lilac: #8a6fd7;
-  --peach-white: #eaf1ff;
-  --background: #060b1f;
-  --foreground: #eaf1ff;
-  --card: #0c1430;
-  --card-foreground: #eaf1ff;
-  --popover: #111c40;
-  --popover-foreground: #eaf1ff;
-  --primary: #3ab3f8;
-  --primary-foreground: #060b1f;
-  --secondary: #111c40;
-  --secondary-foreground: #eaf1ff;
-  --muted: #111c40;
-  --muted-foreground: #9fb0d0;
-  --accent: #111c40;
-  --accent-foreground: #eaf1ff;
-  --destructive: #f8858d;
-  --border: rgb(255 255 255 / 10%);
-  --input: rgb(255 255 255 / 12%);
-  --ring: #3ab3f8;
+  --peach-ink: #1a1204;
+  --peach-coral: #f5c04a;
+  --peach-lilac: #3ab3f8;
+  --peach-white: #f4f7ff;
+  --background: #06122e;
+  --foreground: #f4f7ff;
+  --card: #0a1f4d;
+  --card-foreground: #f4f7ff;
+  --popover: #0f2d6b;
+  --popover-foreground: #f4f7ff;
+  --primary: #f5c04a;
+  --primary-foreground: #1a1204;
+  --secondary: #0f2d6b;
+  --secondary-foreground: #f4f7ff;
+  --muted: #0f2d6b;
+  --muted-foreground: #a9b8d9;
+  --accent: #1b4f9a;
+  --accent-foreground: #f4f7ff;
+  --destructive: #f43f5e;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #f5c04a;
   --radius: 0.75rem;
 }
 
@@ -90,18 +92,7 @@
     @apply font-sans;
     background: var(--bg-deep);
     color: var(--text-primary);
-    scroll-padding-top: calc(5.25rem + env(safe-area-inset-top, 0px));
-    scroll-padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
+    scroll-padding-top: calc(92px + env(safe-area-inset-top, 0px));
   }
 
   html.lenis,
@@ -122,6 +113,31 @@
     outline: 2px solid var(--accent-azure);
     outline-offset: 2px;
   }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 768px) {
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+  select,
+  textarea {
+    font-size: max(1rem, 16px) !important;
+  }
+}
+
+@media (pointer: coarse) {
+  :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]), select, nav a) {
+    min-block-size: 44px;
+  }
 }
 
 /* Native <dialog> defaults & overscroll containment */
@@ -139,35 +155,23 @@ dialog.campus-dialog {
   overscroll-behavior: contain;
 }
 
-.campus-dialog-body {
-  padding: 20px 22px;
-  overflow-y: auto;
-  max-height: calc(88vh - 76px);
-  max-height: calc(88dvh - 76px);
+dialog.campus-dialog:modal {
   overscroll-behavior: contain;
 }
 
 dialog.campus-dialog::backdrop {
   overflow: hidden;
+  overscroll-behavior: contain;
   background: rgb(4 8 24 / 72%);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  overscroll-behavior: contain;
 }
 
-/* Prevent iOS Safari automatic zoom on focused text/select controls without altering desktop sizing */
-@media (max-width: 768px) {
-  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
-  select,
-  textarea {
-    font-size: max(16px, 1rem) !important;
-  }
-}
-
-@media (pointer: coarse) {
-  :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
-    min-height: 44px;
-  }
+.campus-dialog-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  max-height: calc(88vh - 76px);
+  max-height: calc(88dvh - 76px);
 }
 
 /* View Transitions (250ms smooth cross-fade + slide, zero pointer capture) */
@@ -193,7 +197,7 @@ dialog.campus-dialog::backdrop {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Inner pages lightweight CSS-only underwater backdrop (< 5% CPU, compositor only) */
+/* Inner pages CSS-only Golden + Blue sunbeams & bokeh dust (no blur/video overhead) */
 .campus-inner-bg {
   position: fixed;
   inset: 0;
@@ -201,19 +205,19 @@ dialog.campus-dialog::backdrop {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 68% 48% at 14% 8%, rgb(58 179 248 / 13%), transparent 56%),
-    radial-gradient(ellipse 58% 44% at 86% 18%, rgb(138 111 215 / 13%), transparent 54%),
-    radial-gradient(ellipse 52% 42% at 50% 94%, rgb(45 212 191 / 8%), transparent 60%),
+    radial-gradient(ellipse 68% 48% at 18% 6%, rgb(255 224 138 / 12%), transparent 56%),
+    radial-gradient(ellipse 62% 46% at 84% 14%, rgb(58 179 248 / 14%), transparent 54%),
+    radial-gradient(ellipse 56% 44% at 50% 94%, rgb(45 212 191 / 9%), transparent 60%),
     var(--bg-deep);
 }
 
 .campus-inner-rays {
   position: absolute;
   inset: -12% -10%;
-  opacity: 0.42;
+  opacity: 0.5;
   background:
-    linear-gradient(112deg, transparent 22%, rgb(58 179 248 / 7%) 30%, transparent 40%),
-    linear-gradient(124deg, transparent 54%, rgb(138 111 215 / 6%) 62%, transparent 72%);
+    linear-gradient(112deg, transparent 20%, rgb(255 224 138 / 8%) 29%, transparent 39%),
+    linear-gradient(124deg, transparent 52%, rgb(58 179 248 / 8%) 61%, transparent 72%);
   transform: translate3d(0, 0, 0);
   animation: innerDrift 26s ease-in-out infinite alternate;
 }
@@ -222,8 +226,8 @@ dialog.campus-dialog::backdrop {
   position: absolute;
   bottom: -24px;
   border-radius: 50%;
-  border: 1px solid rgb(190 230 252 / 22%);
-  background: radial-gradient(circle at 35% 30%, rgb(190 230 252 / 28%), rgb(58 179 248 / 4%));
+  border: 1px solid rgb(255 224 138 / 28%);
+  background: radial-gradient(circle at 35% 30%, rgb(255 224 138 / 32%), rgb(58 179 248 / 8%));
   opacity: 0;
   animation: innerBubbleRise 20s linear infinite;
 }
@@ -288,8 +292,8 @@ dialog.campus-dialog::backdrop {
 }
 
 .campus-tab[aria-selected="true"] {
-  color: #fff;
-  background: rgb(58 179 248 / 15%);
+  color: #1a1204;
+  background: var(--gold-gradient);
   anchor-name: --campus-active-tab;
 }
 
@@ -303,7 +307,7 @@ dialog.campus-dialog::backdrop {
     bottom: 4px;
     height: 2px;
     border-radius: 999px;
-    border-block-end: 2px solid var(--accent-azure);
+    border-block-end: 2px solid var(--gold-light);
     pointer-events: none;
     transition: left 220ms cubic-bezier(0.22, 1, 0.36, 1), right 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -311,37 +315,132 @@ dialog.campus-dialog::backdrop {
 
 @supports not (position-anchor: --campus-active-tab) {
   .campus-tab[aria-selected="true"] {
-    box-shadow: inset 0 -2px 0 var(--accent-azure);
+    box-shadow: inset 0 -2px 0 var(--gold-light);
   }
 }
 
-/* Spotlight + subtle 3D tilt card */
-.campus-spotlight {
+/* Spotlight + 12-column Bento Architecture (PeachWeb Features inspired) */
+.campus-spotlight,
+.bento-tile {
   position: relative;
+  overflow: clip;
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgb(17 28 64 / 82%), rgb(12 20 48 / 92%));
-  box-shadow: 0 18px 44px rgb(0 4 18 / 38%);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgb(15 45 107 / 88%), rgb(10 31 77 / 96%));
+  box-shadow: 0 20px 46px rgb(3 10 28 / 40%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms ease;
 }
 
-.campus-spotlight::before {
+.bento-grid > *,
+.bento-tile > * {
+  min-width: 0;
+}
+
+.campus-workflow-stepper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 680px) {
+  .campus-workflow-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+.campus-spotlight::before,
+.bento-tile::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(58 179 248 / 12%), transparent 60%);
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgb(255 224 138 / 14%), transparent 60%);
   transition: opacity 200ms ease;
 }
 
-.campus-spotlight:hover {
-  border-color: rgb(58 179 248 / 34%);
+.campus-spotlight:hover,
+.bento-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: 0 26px 54px rgb(3 10 28 / 50%);
 }
 
-.campus-spotlight:hover::before {
+.campus-spotlight:hover::before,
+.bento-tile:hover::before {
   opacity: 1;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.bento-span-3 { grid-column: span 3; }
+.bento-span-4 { grid-column: span 4; }
+.bento-span-6 { grid-column: span 6; }
+.bento-span-8 { grid-column: span 8; }
+.bento-span-12 { grid-column: span 12; }
+
+.bento-tile[data-expanded="true"] {
+  grid-column: 1 / -1;
+}
+
+.bento-tile[data-tone="navy"] {
+  background: linear-gradient(155deg, rgb(10 31 77 / 94%), rgb(6 18 46 / 98%));
+}
+
+.bento-tile[data-tone="raised"] {
+  background:
+    radial-gradient(ellipse at 90% 8%, rgb(58 179 248 / 14%), transparent 46%),
+    linear-gradient(155deg, rgb(15 45 107 / 94%), rgb(10 31 77 / 97%));
+}
+
+.bento-tile[data-tone="cobalt"] {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgb(245 192 74 / 16%), transparent 48%),
+    linear-gradient(148deg, #1b4f9a, #0f2d6b 75%);
+  border-color: rgb(58 179 248 / 28%);
+}
+
+.bento-tile[data-tone="gold"] {
+  --text-primary: #1a1204;
+  --text-muted: #4a3509;
+  --border-subtle: rgb(26 18 4 / 16%);
+  color: #1a1204;
+  border-color: rgb(255 244 214 / 58%);
+  background: linear-gradient(135deg, #ffe08a, #f5c04a 55%, #d9892b);
+  box-shadow: 0 22px 46px rgb(245 192 74 / 24%);
+}
+
+.bento-tile[data-tone="gold"]::before {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 26%), transparent 60%);
+}
+
+@media (max-width: 1080px) {
+  .bento-span-3 { grid-column: span 6; }
+  .bento-span-4 { grid-column: span 6; }
+  .bento-span-8 { grid-column: span 12; }
+}
+
+@media (max-width: 680px) {
+  .bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bento-span-3,
+  .bento-span-4,
+  .bento-span-6,
+  .bento-span-8,
+  .bento-span-12 {
+    grid-column: span 1;
+  }
 }
 
 /* Responsive table wrapper + container-query mobile card fallback */
@@ -425,24 +524,38 @@ dialog.campus-dialog::backdrop {
 mark.campus-highlight {
   padding: 0 3px;
   border-radius: 4px;
-  color: #060b1f;
-  background: #bee6fc;
+  color: #1a1204;
+  background: #ffe08a;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .campus-inner-rays,
+  .campus-inner-bubbles span,
+  .campus-skeleton,
+  .campus-ticker-track {
+    animation: none !important;
+  }
+  .campus-spotlight,
+  .bento-tile {
+    transition: none !important;
+    transform: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
-html[data-reduce-motion="true"] *,
-html[data-reduce-motion="true"] *::before,
-html[data-reduce-motion="true"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+html[data-reduce-motion="true"] .campus-inner-rays,
+html[data-reduce-motion="true"] .campus-inner-bubbles span,
+html[data-reduce-motion="true"] .campus-skeleton,
+html[data-reduce-motion="true"] .campus-ticker-track {
+  animation: none !important;
+}
+
+html[data-reduce-motion="true"] .campus-spotlight,
+html[data-reduce-motion="true"] .bento-tile {
+  transition: none !important;
+  transform: none !important;
 }

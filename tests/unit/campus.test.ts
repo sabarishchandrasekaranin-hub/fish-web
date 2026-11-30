@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest";
 import { hasPermission, maskEmail, maskPrivateDetail, normalizeRole } from "@/lib/campus/permissions";
 import { canTransitionClaimStatus, canTransitionItemStatus, canUpdateInboxItemStatus, isItemExpiredByAge } from "@/lib/campus/workflow";
 import { registerSchema, unmaskReasonSchema } from "@/lib/campus/validation";
-import { suggestCategoryFromText } from "@/lib/campus/categories";
+import { CATEGORY_META, extractSubTypeFromTags, getCategoryAliases, normalizeCategoryName, suggestCategoryFromText } from "@/lib/campus/categories";
+import { itemCategories } from "@/lib/campus/types";
+import {
+  buildFishChoreographyPlan,
+  computeFooterIdleMotion,
+  MAX_OUTSIDE_DIVE_TILT_RAD,
+  sampleFishChoreography,
+} from "@/lib/campus/fish-choreography";
 import { buildCsvBuffer, buildPdfBuffer, buildXlsxBuffer } from "@/lib/server/exports";
 import { scoreItemPair } from "@/lib/server/items";
 
@@ -148,5 +155,69 @@ describe("DPDP Validation & Export Formats", () => {
     const pdf = buildPdfBuffer("Audit Log", "Generated", ["Line 1"]).toString("utf8");
     expect(pdf.startsWith("%PDF-1.4")).toBe(true);
     expect(pdf.trim().endsWith("%%EOF")).toBe(true);
+  });
+});
+
+describe("Merged Categories & Fish Choreography Physics", () => {
+  it("exposes 10 merged categories with sub-types and legacy alias mapping", () => {
+    expect(itemCategories).toHaveLength(10);
+    expect(CATEGORY_META).toHaveLength(10);
+    for (const meta of CATEGORY_META) {
+      expect(meta.subTypes.length).toBeGreaterThanOrEqual(4);
+    }
+    expect(normalizeCategoryName("Keys & Access Cards")).toBe("Keys and Access cards");
+    expect(normalizeCategoryName("Water Bottles")).toBe("Bottles and Lunch boxes");
+    expect(normalizeCategoryName("Lab & Sports Gear")).toBe("Sports and Lab gear");
+    expect(getCategoryAliases("Bags and Backpacks")).toEqual(
+      expect.arrayContaining(["Bags and Backpacks", "Bags & Backpacks"]),
+    );
+    expect(extractSubTypeFromTags(["lost", "subtype:Earbuds"])).toBe("Earbuds");
+  });
+
+  it("clamps outside-dive pitch/roll to <=15deg, enters footer smoothly without kicks, and animates continuously in footer", () => {
+    const plan = buildFishChoreographyPlan(
+      6.4,
+      0.35,
+      0,
+      36,
+      1440,
+      900,
+      { x: 0.25, y: 0.45, z: 1.0 },
+      {
+        heroEndDoc: 900,
+        faqEnterScrollY: 3200,
+        footer60InViewScrollY: 4200,
+        footerTopDoc: 3900,
+        footerHeight: 920,
+        ctaTopRelFooter: 480,
+        docMaxScroll: 4820,
+      },
+    );
+
+    let maxPitchAfterDive = 0;
+    let maxRollAfterDive = 0;
+    for (let i = 0; i <= 100; i += 1) {
+      const s = i / 100;
+      const pose = sampleFishChoreography(plan, s, false);
+      if (s >= plan.sPass1Start) {
+        maxPitchAfterDive = Math.max(maxPitchAfterDive, Math.abs(pose.pitch));
+        maxRollAfterDive = Math.max(maxRollAfterDive, Math.abs(pose.roll));
+      }
+    }
+    expect(maxPitchAfterDive).toBeLessThanOrEqual(MAX_OUTSIDE_DIVE_TILT_RAD + 1e-4);
+    expect(maxRollAfterDive).toBeLessThanOrEqual(MAX_OUTSIDE_DIVE_TILT_RAD + 1e-4);
+
+    // No discontinuity across footer arrival seam
+    const beforeArrive = sampleFishChoreography(plan, Math.max(0, plan.sFooterArrive - 0.002));
+    const atArrive = sampleFishChoreography(plan, plan.sFooterArrive);
+    expect(Math.abs(beforeArrive.y - atArrive.y)).toBeLessThan(0.08);
+    expect(Math.abs(beforeArrive.scale - atArrive.scale)).toBeLessThan(0.08);
+
+    // Continuous idle motion in footer with bounded bob/drift/roll and advancing swimPhase
+    const t0 = computeFooterIdleMotion(0.0, plan.sFooterArrive, plan, false);
+    const t02 = computeFooterIdleMotion(0.25, plan.sFooterArrive, plan, false);
+    expect(t02.swimPhase - t0.swimPhase).toBeGreaterThan(0.8);
+    expect(Math.hypot(t02.dx - t0.dx, t02.dy - t0.dy)).toBeGreaterThan(0);
+    expect(Math.abs(t02.dRoll)).toBeLessThanOrEqual((3.2 * Math.PI) / 180);
   });
 });

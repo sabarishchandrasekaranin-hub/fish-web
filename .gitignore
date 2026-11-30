@@ -62,3 +62,4 @@ video-production/*.wav
 video-production/raw/
 
 
+.env*
