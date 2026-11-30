@@ -1,7 +1,7 @@
 # Campus Lost & Found — Phase 0 Full Application Audit (`AUDIT.md`)
 
 Generated: 2026-11-28  
-Scope: Every route, UI component, API route, and public asset in `/Users/samdavi/Desktop/what the fish man`.
+Scope: Every route, UI component, API route, and public asset in the Fish Web workspace.
 
 ---
 
