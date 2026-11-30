@@ -1,7 +1,9 @@
 # Fish Web — Lost and Found Management System
 
 > **Lovely Professional University · CSE 326 · Team NDH · Project: LOST & FOUND**
-> Centralized, privacy-preserving Campus Lost & Found Management System featuring an interactive 3D scroll-diving ocean hero scene, Warp Speed browse experience, AES-256-GCM encrypted verification proofs, automated matching, role-governed staff review & handover workflows, and SQLite + Prisma persistence.
+> **Live Website (Vercel Production):** https://fish-web-omega.vercel.app
+>
+> Centralized, privacy-preserving Campus Lost & Found Management System featuring an interactive 3D scroll-diving ocean hero scene (with underwater mirror reflection), Warp Speed `/browse` experience, AES-256-GCM encrypted verification proofs, automated matching, role-governed staff review & handover workflows, and dual SQLite (local) + Neon PostgreSQL & Vercel Blob (cloud) persistence.
 
 ---
 
@@ -86,13 +88,12 @@
 
 ---
 
-## Persistent Docker & Railway Deployment
+## Vercel Cloud & Persistent Local Deployment
 
-For platforms with a persistent storage volume mounted at `/data` (configured via `railway.toml` and `Dockerfile`):
-- `Dockerfile` packages the Next.js standalone server together with `prisma/migrations/` and `scripts/docker-entrypoint.mjs`.
-- On startup, `scripts/docker-entrypoint.mjs` ensures volume permissions for `/data/campus.sqlite` and `/data/uploads` (dropping privileges cleanly to `node` UID `1000` if started with root volume mount), applies pending SQLite migrations idempotently (`scripts/setup-sqlite.mjs`), optionally seeds synthetic demo records when `SEED_DEMO_ON_EMPTY=1` on an empty database, and starts `server.js`.
-- Insecure hardcoded demo passwords and default administrator accounts are automatically disabled in container deployments (`disableDefaultCredentials`); configure private admin credentials at runtime via `CAMPUS_ADMIN_EMAIL` and `CAMPUS_ADMIN_PASSWORD` if needed.
-- `/api/health` verifies active SQLite connectivity and returns HTTP `200` only when the database is initialized.
+- **Production Deployment (Vercel Hobby Plan):** Hosted at [https://fish-web-omega.vercel.app](https://fish-web-omega.vercel.app) backed by **Neon PostgreSQL** (`prisma/schema.postgres.prisma`) and **Vercel Blob** WebP storage (`src/lib/server/uploads.ts`), with `vercel.json` keeping schema migrations and demo seeding isolated from ordinary builds.
+- **Persistent Docker / Local SQLite Deployment:** Configured with `prisma/schema.prisma`, `Dockerfile`, and `scripts/docker-entrypoint.mjs` for `/data/campus.sqlite` and `/data/uploads` volume mounts (`SEED_DEMO_ON_EMPTY=1`).
+- Insecure hardcoded demo passwords and default administrator accounts are automatically disabled in cloud/container deployments (`disableDefaultCredentials`); configure private admin credentials at runtime via `CAMPUS_ADMIN_EMAIL` and `CAMPUS_ADMIN_PASSWORD` if needed.
+- `/api/health` verifies active database connectivity (`postgresql` or `sqlite`) and returns HTTP `200` only when the database is initialized.
 
 ---
 
